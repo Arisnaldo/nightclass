@@ -239,7 +239,7 @@ function nextLesson(){for(var i=0;i<LESSONS.length;i++){if(!S.done[LESSONS[i].id
 
 /* ---------- home ---------- */
 function footer(){
-  return '<footer class="foot"><nav aria-label="Páginas do site"><a href="como-funciona.html">Como funciona</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav><p class="mono">Nightclass · aprenda inglês do zero</p></footer>';
+  return '<footer class="foot"><nav aria-label="Páginas do site"><a href="como-funciona.html">Como funciona</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav><p class="mono">Nightclass · aprenda inglês do zero</p></footer>';
 }
 var justReset=false;
 function resetHtml(ask){
