@@ -2,7 +2,6 @@
 'use strict';
 
 /* ---------- helpers ---------- */
-var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function $(s,el){return (el||document).querySelector(s)}
 function $$(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -18,12 +17,11 @@ function stars(n,total){var h='';for(var i=0;i<(total||3);i++){h+=ICONS.star.rep
 var LEVELS=NC_DATA.levels;
 var LESSONS=NC_DATA.lessons;
 
-/* ---------- random numbers lesson ---------- */
-var NUMS=[[0,'zero','zero'],[1,'one','um'],[2,'two','dois'],[3,'three','três'],[4,'four','quatro'],[5,'five','cinco'],[6,'six','seis'],[7,'seven','sete'],[8,'eight','oito'],[9,'nine','nove'],[10,'ten','dez'],[11,'eleven','onze'],[12,'twelve','doze'],[13,'thirteen','treze'],[14,'fourteen','catorze'],[15,'fifteen','quinze'],[16,'sixteen','dezesseis'],[17,'seventeen','dezessete'],[18,'eighteen','dezoito'],[19,'nineteen','dezenove'],[20,'twenty','vinte'],[30,'thirty','trinta'],[40,'forty','quarenta'],[50,'fifty','cinquenta'],[60,'sixty','sessenta'],[70,'seventy','setenta'],[80,'eighty','oitenta'],[90,'ninety','noventa'],[100,'one hundred','cem']];
-function genNumbers(){
-  return shuffle(NUMS).slice(0,10).sort(function(a,b){return a[0]-b[0]}).map(function(n){return {en:n[1],pt:n[2],e:String(n[0]),num:true}});
+function vis(w){return w.num?'<span class="nm">'+esc(w.e)+'</span>':(w.e?esc(w.e):'<span class="tx">'+esc(w.pt)+'</span>')}
+function phrase(q){
+  if(q.t==='order')return q.words.join(' ');
+  return [q.pre,q.answer,q.post].filter(Boolean).join(' ').replace(/\s+([.!?,])/g,'$1');
 }
-function vis(w){return w.num?'<span class="nm">'+w.e+'</span>':(w.e?w.e:'<span class="tx">'+esc(w.pt)+'</span>')}
 
 /* ---------- storage ---------- */
 var KEY='nightclass-v1';
@@ -38,8 +36,13 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* ---------- revisão de erros ---------- */
 function errKey(q){
   if(q.ek)return q.ek;
-  return q.word?('w:'+q.word.en):('i:'+sess.L.id+':'+(q.t==='order'?q.words.join(' '):q.pre+'|'+q.answer));
+  return q.word?'w:'+q.word.en:phraseKey(sess.L,q);
 }
+function phraseKey(L,q){return 'i:'+L.id+':'+(q.t==='order'?q.words.join(' '):q.pre+'|'+q.answer)}
+var currentItems={};
+LESSONS.forEach(function(L){
+  (L.items||[]).forEach(function(q){currentItems[phraseKey(L,q)]=q});
+});
 function recWord(w){
   if(!S.err)S.err={};
   var k='w:'+w.en,o=S.err[k]||{w:w,n:0};o.n++;S.err[k]=o;save();
@@ -49,7 +52,10 @@ function recItem(q){
   var k=errKey(q),c=Object.assign({},q);delete c.retried;delete c.ek;
   var o=S.err[k]||{q:c,n:0};o.n++;S.err[k]=o;save();
 }
-function errCount(){return S.err?Object.keys(S.err).length:0}
+function reviewKeys(){
+  return Object.keys(S.err||{}).filter(function(k){return S.err[k].w||currentItems[k]});
+}
+function errCount(){return reviewKeys().length}
 
 /* ---------- modo misturado (prévia) ---------- */
 var MIX_MIN=10;   /* lições concluídas para liberar */
@@ -62,12 +68,11 @@ function startMix(){
   var order=shuffle(ls),queue=[];
   for(var i=0;i<MIX_SIZE;i++){
     var L=order[i%order.length],q;
-    if(L.gen||L.kind==='words'){
-      var ws=L.gen==='numbers'?genNumbers():L.words,w=rand(ws);
-      q={t:(w.e&&Math.random()<0.6)?'pick':'see',word:w,pool:ws.filter(function(x){return !!x.e===!!w.e})};
+    if(L.kind==='words'){
+      q={t:'pick',word:rand(L.words),pool:L.words,reverse:Math.random()<0.5};
     }else{
       q=Object.assign({},rand(L.items));
-      q.ek='i:'+L.id+':'+(q.t==='order'?q.words.join(' '):q.pre+'|'+q.answer);
+      q.ek=phraseKey(L,q);
     }
     queue.push(q);
   }
@@ -75,21 +80,20 @@ function startMix(){
   renderQ();
 }
 function startReview(){
-  var keys=Object.keys(S.err||{});if(!keys.length)return;
+  var keys=reviewKeys();if(!keys.length)return;
   keys=shuffle(keys).sort(function(a,b){return S.err[b].n-S.err[a].n}).slice(0,10);
-  var queue=[],pool=[];
+  var queue=[];
   keys.forEach(function(k,i){
     var o=S.err[k];
     if(o.w){
-      if(o.w.e)pool.push(o.w);
-      queue.push({t:(o.w.e&&i%2===0)?'pick':'see',word:o.w,ek:k});
-    }else if(o.q){var c=Object.assign({},o.q);c.ek=k;queue.push(c)}
+      var group=LESSONS.find(function(L){
+        return L.words&&L.words.some(function(w){return w.en===o.w.en&&w.pt===o.w.pt});
+      });
+      queue.push({t:'pick',word:o.w,ek:k,reverse:!group||i%2===0,pool:group?group.words:LESSONS[0].words});
+    }else{queue.push(Object.assign({},currentItems[k],{ek:k}))}
   });
-  var all=[];
-  LESSONS.forEach(function(L){if(L.kind==='words'&&L.words)L.words.forEach(function(w){if(w.e&&!w.num)all.push(w)})});
-  shuffle(all).forEach(function(w){if(pool.length<8&&!pool.some(function(p){return p.en===w.en}))pool.push(w)});
   queue=shuffle(queue);
-  sess={L:{id:'review',title:'Revisão de erros',kind:'words',words:pool},review:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
+  sess={L:{id:'review',title:'Revisão de erros'},review:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
   renderQ();
 }
 function dayStr(d){return d.toLocaleDateString('en-CA')}
@@ -169,9 +173,10 @@ function wordEl(t){
   var m=window.NC_AUDIO,url=(m&&m[k])?b64Url(m[k]):AUDIO_BASE+k+'.mp3';
   var a=new Audio(url);a.preload='auto';wordAudio[k]=a;return a;
 }
-function say(t){
+function say(t,synth){
   try{if(curAudio)curAudio.pause()}catch(e){}
   try{if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
+  if(synth){sayTTS(t);return}
   var a,failed=false;
   var fb=function(){if(failed)return;failed=true;sayTTS(t)};
   try{a=wordEl(t)}catch(e){fb();return}
@@ -189,49 +194,31 @@ function chime(){NCSound.chime(S.mute)}
 function buzz(){NCSound.buzz(S.mute)}
 function sndLabel(){return (S.mute?ICONS.mute:ICONS.speaker)+(S.mute?'Mudo':'Som')}
 
-/* ---------- effects ---------- */
-function sky(){
-  var c=$('#sky'),x=c.getContext('2d'),w=0,h=0,stars=[],raf=0;
-  function size(){
-    if(innerWidth===w&&stars.length)return;
-    var d=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
-    c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
-    var n=Math.max(30,Math.round(w*h/15000));stars=[];
-    for(var i=0;i<n;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.25,p:Math.random()*6.28,s:Math.random()*.7+.2});
-    if(RM)draw(0);
+/* Céu decorativo. Redesenha só quando a janela muda de tamanho. */
+function drawSky(){
+  var canvas=$('#sky');
+  var ctx=canvas&&canvas.getContext('2d');
+  if(!ctx)return;
+  var scale=Math.min(window.devicePixelRatio||1,2),width=innerWidth,height=innerHeight;
+  canvas.width=width*scale;
+  canvas.height=height*scale;
+  ctx.scale(scale,scale);
+  var count=Math.round(width*height/15500);
+  for(var i=0;i<count;i++){
+    ctx.fillStyle='rgba(235,232,225,'+(.15+Math.random()*.4)+')';
+    ctx.beginPath();
+    ctx.arc(Math.random()*width,Math.random()*height,.35+Math.random()*.8,0,2*Math.PI);
+    ctx.fill();
   }
-  function draw(t){
-    x.clearRect(0,0,w,h);
-    for(var i=0;i<stars.length;i++){
-      var s=stars[i];var a=.12+.38*(.5+.5*Math.sin(t/1000*s.s+s.p));
-      x.fillStyle='rgba(235,232,225,'+a.toFixed(3)+')';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();
-    }
-  }
-  size();addEventListener('resize',size);
-  if(RM)return;
-  function loop(t){draw(t);raf=requestAnimationFrame(loop)}
-  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(loop)});
-  raf=requestAnimationFrame(loop);
-}
-function burst(){
-  if(RM)return;
-  var c=document.createElement('canvas');c.className='fx';document.body.appendChild(c);
-  var d=Math.min(window.devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
-  c.width=w*d;c.height=h*d;var x=c.getContext('2d');x.scale(d,d);
-  var cols=['#f4b860','#5fd1a1','#ebe8e1','#ffd999'],ps=[];
-  for(var i=0;i<90;i++)ps.push({x:w/2,y:h*.36,vx:(Math.random()-.5)*11,vy:-Math.random()*11-3,s:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)],l:1});
-  var f=0;
-  (function tick(){
-    x.clearRect(0,0,w,h);
-    ps.forEach(function(p){p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.011;x.save();x.globalAlpha=Math.max(p.l,0);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});
-    f++;if(f<110)requestAnimationFrame(tick);else c.remove();
-  })();
 }
 
 /* ---------- state ---------- */
 var app=$('#app');
 var sess=null;
 var openLv={};
+var linkedLevel=Number(new URLSearchParams(location.search).get('nivel'));
+if(LEVELS.some(function(lv){return lv.n===linkedLevel}))openLv[linkedLevel]=true;
+else linkedLevel=0;
 function idx(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===id)return i;return -1}
 function unlocked(i){return i===0||!!S.done[LESSONS[i-1].id]||!!(S.open&&S.open[LESSONS[i].level])}
 function firstOf(n){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].level===n)return i;return 0}
@@ -239,7 +226,7 @@ function nextLesson(){for(var i=0;i<LESSONS.length;i++){if(!S.done[LESSONS[i].id
 
 /* ---------- home ---------- */
 function footer(){
-  return '<footer class="foot"><nav aria-label="Páginas do site"><a href="como-funciona.html">Como funciona</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav><p class="mono">Nightclass · aprenda inglês do zero</p></footer>';
+  return '<footer class="foot"><nav aria-label="Rodapé"><a href="como-funciona.html">Como funciona</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav></footer>';
 }
 var justReset=false;
 function resetHtml(ask){
@@ -248,69 +235,77 @@ function resetHtml(ask){
   return '<p>'+(justReset?'<b>Progresso zerado.</b> Você pode recomeçar do Nível 1.':'Quer recomeçar do zero? Isso apaga seu progresso só neste aparelho.')+'</p>'+
     '<button class="ghost danger" data-act="reset-ask">Zerar progresso</button>';
 }
-function home(){
+function home(followLink){
   sess=null;
   var nx=nextLesson();
-  var h='<header class="top"><div class="brand"><i></i>Nightclass</div><div class="stats">'+
+  var current=nx||LESSONS[LESSONS.length-1];
+  var word=current.kind==='words'?current.words[0]:null;
+  var example=word||current.example;
+  var nd=Object.keys(S.done).length,ne=errCount();
+  var streak=liveStreak();
+  var h='<header class="top"><a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>'+
+    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a></nav><div class="stats">'+
     '<button class="pill snd" data-act="snd" aria-pressed="'+(S.mute?'false':'true')+'" aria-label="Som de acerto">'+sndLabel()+'</button>'+
-    '<span class="pill" title="Dias seguidos"><span class="fl">'+ICONS.flame+'</span>'+liveStreak()+'</span>'+
+    '<span class="pill" title="Dias seguidos"><span class="fl">'+ICONS.flame+'</span>'+streak+(streak===1?' dia':' dias')+'</span>'+
     '<span class="pill" title="Pontos de XP"><span class="fl">'+ICONS.bolt+'</span>'+S.xp+' XP</span></div></header>';
-  h+='<section class="hero rise"><p class="kicker">Inglês · do zero</p>'+
-    '<h1>Comece pelo básico. Termine <em>montando frases</em>.</h1>'+
-    '<p class="lede">Palavras com imagem, sequências para escrever e frases para completar. Uma lição por vez, no seu ritmo.</p>'+
-    '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(Object.keys(S.done).length?'Continuar':'Começar')+': '+esc(nx.title)+'</button>':'<p class="kicker" style="color:var(--good)">Você fechou todas as lições. Refaça quando quiser.</p>')+
-    '<a class="cta apoiar-btn" href="doar.html">Apoiar</a>'+
-    '<a class="ghost arcade-btn" href="arcade.html" aria-label="Arcade, versão beta: aprender inglês com games">Arcade <b>beta</b></a></div>'+
-    '<p class="saved">Seu progresso fica salvo só neste aparelho e neste navegador.</p>'+
-    '</section>';
-  var ne=errCount();
-  if(ne)h+='<section class="review"><div><h2>Revisão de erros</h2><p>'+ne+(ne===1?' item para rever':' itens para rever')+'</p></div><button class="cta" data-act="review">Revisar</button></section>';
-  var nd=Object.keys(S.done).length;
-  if(nd>=MIX_MIN||MIX_FORCE)h+='<section class="review"><div><h2>Modo misturado</h2><p>'+MIX_SIZE+' exercícios de lições que você já fez</p></div><button class="cta" data-act="mix">Misturar</button></section>';
-  else h+='<section class="review lock"><div><h2>'+ICONS.lock+'Modo misturado</h2><p>Conclua '+MIX_MIN+' lições para liberar · '+nd+'/'+MIX_MIN+'</p></div></section>';
-  if(nx)openLv[nx.level]=true;
+  h+='<main><section class="hero"><div>'+
+    '<h1>Inglês <em>do zero</em></h1>'+
+    '<p class="lede">Ouça palavras do dia a dia e pratique com exercícios curtos. É grátis e dá para começar sem cadastro.</p>'+
+    '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(nd?'Continuar a estudar':'Começar a primeira lição')+'</button>':'<a class="cta" href="#licoes">Rever as lições</a>')+
+    '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a></div></div>'+
+    '<div class="hero-sample"><p class="sample-label">'+(nx?(nd?'Próxima lição':'Primeira lição')+' · '+esc(nx.title):'Você concluiu as 100 lições')+'</p>'+
+    '<div class="sample-body">'+(word?'<span class="sample-picture" aria-hidden="true">'+vis(word)+'</span>':'')+
+    '<div class="sample-text"><strong lang="en">'+esc(example.en)+'</strong><span>'+esc(example.pt)+'</span></div>'+
+    '<button class="icon-btn sample-audio" data-act="play-example" data-text="'+esc(example.en)+'"'+(word?'':' data-synth')+' aria-label="Ouvir '+esc(example.en)+'">'+ICONS.speaker+'</button></div></div></section>';
+  h+='<section id="licoes" class="map" aria-labelledby="map-title"><div class="map-head"><h2 id="map-title" tabindex="-1">Lições</h2>'+
+    '<p>'+nd+' de '+LESSONS.length+' concluídas</p></div>';
+  if(nx&&(!followLink||!linkedLevel))openLv[nx.level]=true;
   LEVELS.forEach(function(lv){
     var ids=[],doneN=0;
     LESSONS.forEach(function(L,i){if(L.level===lv.n){ids.push(i);if(S.done[L.id])doneN++}});
     var isOpen=!!openLv[lv.n],locked=!unlocked(firstOf(lv.n));
-    h+='<section class="level"><h2 class="level-h"><button class="lvbtn" data-lv="'+lv.n+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="lv'+lv.n+'">'+
+    h+='<section class="level" id="nivel-'+lv.n+'"><h3 class="level-h"><button class="lvbtn" data-lv="'+lv.n+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="lv'+lv.n+'">'+
       '<span class="mono">Nível '+lv.n+'</span><span class="lvname">'+esc(lv.name)+'</span>'+
-      '<span class="lvcount">'+(locked?ICONS.lock:'')+doneN+'/'+ids.length+'</span><span class="chev" aria-hidden="true"></span></button></h2>'+
+      '<span class="lvcount">'+(locked?ICONS.lock:'')+doneN+'/'+ids.length+'</span><span class="chev" aria-hidden="true"></span></button></h3>'+
       '<div class="lvbody" id="lv'+lv.n+'"'+(isOpen?'':' hidden')+'><p class="lvblurb">'+esc(lv.blurb)+'</p>'+
       (locked?'<button class="ghost lvopen" data-open="'+lv.n+'">Já sei este nível, liberar</button>':'')+
       '<div class="grid">';
     ids.forEach(function(i){
       var L=LESSONS[i],open=unlocked(i),n=S.done[L.id]||0;
-      var meta=L.gen?'10 números · sempre diferentes':(L.kind==='words'?L.words.length+' palavras':L.items.length+' frases');
-      h+='<button class="lesson" data-start="'+L.id+'"'+(open?'':' disabled')+'>'+
-        (open?'':'<span class="lk">'+ICONS.lock+'</span>')+
-        '<span class="em">'+L.icon+'</span><h3>'+esc(L.title)+'</h3>'+
-        '<span class="meta">'+meta+'</span><span class="starrow">'+stars(n)+'</span></button>';
+      var meta=L.kind==='words'?L.words.length+' palavras':L.items.length+' exercícios';
+      h+='<button class="lesson'+(nx===L?' current':'')+'" data-start="'+L.id+'"'+(open?'':' disabled')+'>'+
+        '<span class="em" aria-hidden="true">'+esc(L.icon)+'</span>'+
+        '<span class="lesson-copy"><strong>'+esc(L.title)+'</strong><span class="meta">'+meta+'</span></span>'+
+        '<span class="starrow"'+(n?' aria-label="'+n+' de 3 estrelas"':' aria-hidden="true"')+'>'+stars(n)+'</span>'+
+        (nx===L?'<span class="lesson-arrow" aria-hidden="true">→</span>':
+        (!open?'<span class="lk">'+ICONS.lock+'</span>':''))+'</button>';
     });
     h+='</div></div></section>';
   });
-  h+='<section class="reset" id="resetbox">'+resetHtml(false)+'</section>';
+  h+='</section>';
+  if(ne)h+='<section class="review" id="revisao"><div><h2>Revisão de erros</h2><p>'+ne+(ne===1?' item para rever':' itens para rever')+'</p></div><button class="ghost" data-act="review">Revisar</button></section>';
+  if(nd>=MIX_MIN||MIX_FORCE)h+='<section class="review"><div><h2>Modo misturado</h2><p>'+MIX_SIZE+' exercícios de lições que você já fez</p></div><button class="ghost" data-act="mix">Misturar</button></section>';
+  else h+='<section class="review lock"><div><h2>'+ICONS.lock+'Modo misturado</h2><p>Conclua '+MIX_MIN+' lições para liberar · '+nd+'/'+MIX_MIN+'</p></div></section>';
+  h+='<p class="saved">O progresso é salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section></main>';
   justReset=false;
   h+=footer();
   app.innerHTML=h;
-  window.scrollTo(0,0);
+  var target=followLink&&(linkedLevel?$('#nivel-'+linkedLevel):location.hash==='#licoes'&&$('#licoes'));
+  if(target)target.scrollIntoView();else window.scrollTo(0,0);
 }
 
 /* ---------- lesson flow ---------- */
 function buildWordQuiz(L){
-  var w=L.words,q=[];
-  shuffle(w).slice(0,4).forEach(function(x){q.push({t:'pick',word:x})});
-  shuffle(w).forEach(function(x){q.push({t:'see',word:x})});
-  q.push({t:'seq',words:shuffle(w).slice(0,3)});
-  q.push({t:'seq',words:shuffle(w).slice(0,4)});
-  return q;
+  return shuffle(L.words).map(function(w,i){
+    return {t:'pick',word:w,pool:L.words,reverse:i>=3};
+  });
 }
 function startLesson(id){
   var L=LESSONS[idx(id)];if(!L)return;
-  if(L.gen==='numbers')L=Object.assign({},L,{words:genNumbers()});
   var queue=L.kind==='words'?buildWordQuiz(L):L.items.map(function(x){return Object.assign({},x)});
-  sess={L:L,phase:L.kind==='words'?'learn':'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
-  if(sess.phase==='learn')renderLearn();else renderQ();
+  sess={L:L,phase:L.kind==='words'?'learn':'example',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
+  window.scrollTo(0,0);
+  if(sess.phase==='learn')renderLearn();else renderExample();
 }
 function topbar(p,label){
   var pc=Math.round(p*100);
@@ -320,76 +315,87 @@ function topbar(p,label){
 }
 function renderLearn(){
   var L=sess.L,i=sess.li,w=L.words[i],last=i===L.words.length-1;
-  app.innerHTML=topbar(i/L.words.length,(i+1)+'/'+L.words.length)+
-   '<section class="learn"><p class="kicker">'+esc(L.title)+' · aprender</p>'+
-   '<div class="card rise"><div class="stage"><div class="orb"></div><div class="big-emoji">'+vis(w)+'</div></div>'+
-   '<button class="say" data-act="say" aria-label="Ouvir '+esc(w.en)+'"><span class="en">'+esc(w.en)+'</span>'+ICONS.speaker+'</button>'+
-   (w.e?'<p class="pt">'+esc(w.pt)+'</p>':'')+'</div>'+
+  app.innerHTML='<main class="lesson-screen">'+topbar((i+1)/L.words.length,(i+1)+'/'+L.words.length)+
+   '<section class="learn"><h1 class="screen-title" tabindex="-1">'+esc(L.title)+'</h1>'+
+   '<div class="exercise-card word-card"><div class="stage" aria-hidden="true"><div class="orb"></div><div class="big-emoji">'+vis(w)+'</div></div>'+
+   '<button class="say" data-act="say" aria-label="Ouvir '+esc(w.en)+'"><span class="en" lang="en">'+esc(w.en)+'</span>'+ICONS.speaker+'</button>'+
+   '<p class="pt">'+esc(w.pt)+'</p></div>'+
    '<div class="nav-row"><button class="ghost" data-act="prev"'+(i===0?' disabled':'')+'>Voltar</button>'+
-   '<button class="cta" data-act="next">'+(last?'Começar exercícios':'Próxima')+'</button></div></section>';
+   '<button class="cta" data-act="next">'+(last?'Começar exercícios':'Próxima palavra')+'</button></div></section></main>';
+  $('.screen-title').focus({preventScroll:true});
+}
+function renderExample(){
+  var L=sess.L;
+  app.innerHTML='<main class="lesson-screen">'+topbar(0,'Exemplo')+
+   '<section class="learn"><h1 class="screen-title" tabindex="-1">'+esc(L.title)+'</h1>'+
+   '<div class="exercise-card example-card"><p class="example-tip">'+esc(L.tip)+'</p>'+
+   '<div class="sample-body"><div class="sample-text"><strong lang="en">'+esc(L.example.en)+'</strong><span>'+esc(L.example.pt)+'</span></div>'+
+   '<button class="icon-btn sample-audio" data-act="play-example" data-text="'+esc(L.example.en)+'" data-synth aria-label="Ouvir o exemplo em inglês">'+ICONS.speaker+'</button></div></div>'+
+   '<button class="cta" data-act="next">Começar exercícios</button></section></main>';
+  $('.screen-title').focus({preventScroll:true});
 }
 function cur(){return sess.queue[sess.qi]}
 function renderQ(){
   if(sess.qi>=sess.queue.length){finish();return}
   var q=cur();sess.answered=false;sess.hinted=false;sess.sel=null;sess.ans=[];sess.bank=[];sess.opts=[];
-  var b='',L=sess.L;
+  var b='',title='';
   var tb=topbar(sess.qi/sess.queue.length,(sess.qi+1)+'/'+sess.queue.length);
-  if(q.t==='see'){
-    b='<p class="kicker">Escreva em inglês</p>'+
-      '<div class="stage rise"><div class="orb"></div><div class="big-emoji">'+vis(q.word)+'</div></div>'+
-      '<input id="ans" class="field" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nome em inglês" placeholder="digite aqui">'+
-      '<p class="hintline mono" id="hintline" aria-live="polite"></p>'+
-      '<div class="actions"><button class="ghost" data-act="hint">Dica</button><button class="cta" data-act="check">Verificar</button></div>';
-  }else if(q.t==='pick'){
-    var others=shuffle((q.pool||L.words).filter(function(x){return x.en!==q.word.en})).slice(0,3);
+  if(q.t==='pick'){
+    var others=shuffle(q.pool.filter(function(x){return x.en!==q.word.en&&x.e!==q.word.e})).slice(0,2);
     sess.opts=shuffle([q.word].concat(others));
-    b='<p class="kicker">'+(q.word.e?'Qual imagem combina com a palavra?':'Qual é a tradução?')+'</p>'+
-      '<div class="center"><button class="say" data-act="say" aria-label="Ouvir"><span class="en">'+esc(q.word.en)+'</span>'+ICONS.speaker+'</button></div>'+
-      '<div class="picks">'+sess.opts.map(function(o,i){return '<button class="pick'+(o.e?'':' tx')+'" data-act="pick" data-i="'+i+'" aria-label="Opção '+(i+1)+'">'+(o.e?vis(o):esc(o.pt))+'</button>'}).join('')+'</div>';
-  }else if(q.t==='seq'){
-    b='<p class="kicker">Escreva o nome de cada um, na ordem</p><div class="seq">'+
-      q.words.map(function(w,i){return '<div class="tile"><span class="n">'+(i+1)+'</span><span class="em">'+vis(w)+'</span><input class="sin seq-in" data-k="'+i+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nome do item '+(i+1)+'"></div>'}).join('')+'</div>'+
-      '<p class="hintline mono" id="hintline" aria-live="polite"></p>'+
-      '<div class="actions"><button class="ghost" data-act="hint">Dica</button><button class="cta" data-act="check">Verificar</button></div>';
+    title=q.reverse?'Como se diz em inglês?':(q.word.num?'Qual é o número?':'Qual imagem combina?');
+    b=(q.reverse?
+      '<div class="pick-prompt"><div class="big-emoji" aria-hidden="true">'+vis(q.word)+'</div>'+ (q.word.e?'<p class="pt">'+esc(q.word.pt)+'</p>':'')+'</div>':
+      '<div class="center"><button class="say" data-act="say" aria-label="Ouvir '+esc(q.word.en)+'"><span class="en" lang="en">'+esc(q.word.en)+'</span>'+ICONS.speaker+'</button></div>')+
+      '<div class="picks">'+sess.opts.map(function(o,i){
+        return '<button class="pick'+(q.reverse?' tx':'')+'" data-act="pick" data-i="'+i+'"'+
+          (q.reverse?' lang="en"':' aria-label="'+esc(o.num?o.e:o.pt)+'"')+'>'+
+          (q.reverse?esc(o.en):vis(o))+'</button>';
+      }).join('')+'</div>';
   }else if(q.t==='fill'&&q.mode==='type'){
-    b='<p class="kicker">Complete a frase</p><div class="emoji-sm rise">'+q.e+'</div>'+
-      '<div class="sentence"><span>'+esc(q.pre)+'</span><input id="ans" class="blank-in" style="width:'+Math.max(5,q.answer.length+2)+'ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Palavra que falta"><span>'+esc(q.post)+'</span></div>'+
-      '<p class="ptline">'+esc(q.pt)+'</p><p class="hintline mono" id="hintline" aria-live="polite"></p>'+
+    title='Digite a palavra que falta';
+    b='<div class="sentence" lang="en">'+sentenceWithBlank(q,'<input id="ans" class="blank-in" style="width:'+Math.max(5,q.answer.length+2)+'ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Palavra que falta" lang="pt-BR">')+'</div>'+
+      '<p class="ptline">'+esc(q.pt)+'</p><p class="hintline" id="hintline" aria-live="polite"></p>'+
       '<div class="actions"><button class="ghost" data-act="hint">Dica</button><button class="cta" data-act="check">Verificar</button></div>';
   }else if(q.t==='fill'){
-    sess.opts=q.options;
-    b='<p class="kicker">Escolha a palavra certa</p><div class="emoji-sm rise">'+q.e+'</div>'+
-      '<div class="sentence"><span>'+esc(q.pre)+'</span><span class="blank" id="blank">&nbsp;</span><span>'+esc(q.post)+'</span></div>'+
+    title='Escolha o que falta';
+    sess.opts=shuffle(q.options);
+    b='<div class="sentence" lang="en">'+sentenceWithBlank(q,'<span class="blank" id="blank">&nbsp;</span>')+'</div>'+
       '<p class="ptline">'+esc(q.pt)+'</p>'+
-      '<div class="opts">'+q.options.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+      '<div class="opts" lang="en">'+sess.opts.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'" aria-pressed="false">'+esc(o)+'</button>'}).join('')+'</div>'+
       '<div class="actions"><button class="cta" data-act="check" id="chk" disabled>Verificar</button></div>';
   }else if(q.t==='order'){
-    b='<p class="kicker">Monte a frase em inglês</p><div class="emoji-sm rise">'+q.e+'</div><p class="ptline">'+esc(q.pt)+'</p>'+
-      '<div class="ansrow" id="ansrow" aria-live="polite"></div><div class="bank" id="bank"></div>'+
-      '<div class="actions"><button class="cta" data-act="check">Verificar</button></div>';
+    title='Monte a frase em inglês';
+    b='<p class="ptline">'+esc(q.pt)+'</p>'+
+      '<div class="ansrow" id="ansrow" aria-live="polite"></div><div class="bank" id="bank" lang="en"></div>'+
+      '<div class="actions"><button class="cta" data-act="check" disabled>Verificar</button></div>';
   }
-  app.innerHTML=tb+'<section class="q" id="q">'+b+'</section>';
+  app.innerHTML='<main class="lesson-screen">'+tb+'<section class="q"><h1 class="screen-title" tabindex="-1">'+title+'</h1>'+
+    '<div class="exercise-card" id="q">'+b+'</div></section></main>';
   if(q.t==='order'){
     var bank=q.words.map(function(w,i){return {w:w,i:i}}),tries=0,same=true;
     var sh=bank;
-    while(same&&tries<8&&bank.length>2){sh=shuffle(bank);same=sh.every(function(x,k){return x.i===k});tries++}
+    while(same&&tries<8){sh=shuffle(bank);same=sh.every(function(x,k){return x.w===bank[k].w});tries++}
     sess.bank=sh;paintOrder();
   }
-  var f=$('#q input');
-  if(f){try{f.focus({preventScroll:true})}catch(e){}}
+  $('.screen-title').focus({preventScroll:true});
+}
+function sentenceWithBlank(q,blank){
+  var spaceAfter=q.post&&!/^[.!?,]/.test(q.post)?' ':'';
+  return (q.pre?esc(q.pre)+' ':'')+blank+spaceAfter+esc(q.post);
 }
 function paintOrder(){
   var used={},fresh=sess.fresh;sess.fresh=-1;
   sess.ans.forEach(function(a){used[a.i]=1});
   $('#ansrow').innerHTML=sess.ans.length?sess.ans.map(function(a){return '<button class="chip'+(a.i===fresh?' new':'')+'" data-act="chipdel" data-i="'+a.i+'">'+esc(a.w)+'</button>'}).join(''):'<span class="ph">Toque nas palavras abaixo</span>';
   $('#bank').innerHTML=sess.bank.map(function(b){return '<button class="chip'+(used[b.i]?' used':'')+'" data-act="chipadd" data-i="'+b.i+'"'+(used[b.i]?' disabled aria-hidden="true" tabindex="-1"':'')+'>'+esc(b.w)+'</button>'}).join('');
+  $('[data-act="check"]').disabled=sess.ans.length<sess.bank.length;
 }
 function shakeEl(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
-var PRAISE=['Correto!','Isso aí!','Boa!','Perfeito!','Mandou bem!'];
 function showFb(ok,msg){
   var old=$('#fb');if(old)old.remove();
   var d=document.createElement('div');d.id='fb';d.className='fb '+(ok?'good':'bad');d.setAttribute('role','status');
-  d.innerHTML='<div class="fb-in"><div class="fb-t"><strong>'+(ok?rand(PRAISE):'Quase lá')+'</strong><span>'+(ok?'':'Resposta: ')+esc(msg)+'</span></div><button class="cta" data-act="continue">Continuar</button></div>';
+  d.innerHTML='<div class="fb-in"><div class="fb-t"><strong>'+(ok?'Correto':'Veja a resposta')+'</strong><span>'+esc(msg)+'</span></div><button class="cta" data-act="continue">Continuar</button></div>';
   app.appendChild(d);
   var b=$('[data-act="continue"]',d);if(b)b.focus();
   if(!ok)shakeEl($('#q'));
@@ -403,7 +409,7 @@ function conclude(ok,msg){
   }else{
     buzz();
     sess.mistakes++;
-    if(q.t!=='seq'){if(q.word)recWord(q.word);else if(q.t==='fill'||q.t==='order')recItem(q)}
+    if(q.word)recWord(q.word);else recItem(q);
     if(!q.retried)sess.queue.push(Object.assign({},q,{retried:true}));
   }
   showFb(ok,msg);
@@ -411,34 +417,23 @@ function conclude(ok,msg){
 function check(){
   if(!sess||sess.answered||sess.phase!=='quiz')return;
   var q=cur(),ok=false,msg='';
-  if(q.t==='see'){
-    var inp=$('#ans'),v=norm(inp.value);
-    if(!v){shakeEl(inp);inp.focus();return}
-    ok=v===norm(q.word.en);msg=q.word.en+' · '+q.word.pt;
-    inp.classList.add(ok?'ok':'bad');inp.readOnly=true;
-  }else if(q.t==='seq'){
-    var ins=$$('.seq-in');
-    if(ins.some(function(i){return !norm(i.value)})){var e=ins.filter(function(i){return !norm(i.value)})[0];shakeEl(e);e.focus();return}
-    ok=true;
-    ins.forEach(function(i,k){var good=norm(i.value)===norm(q.words[k].en);if(!good){ok=false;recWord(q.words[k])}i.classList.add(good?'ok':'bad');i.readOnly=true});
-    msg=q.words.map(function(w){return w.en}).join(' · ');
-  }else if(q.t==='fill'&&q.mode==='type'){
+  if(q.t==='fill'&&q.mode==='type'){
     var bi=$('#ans'),bv=norm(bi.value);
     if(!bv){shakeEl(bi);bi.focus();return}
     var okset=[q.answer].concat(q.alt||[]).map(norm);
     ok=okset.indexOf(bv)>-1;
-    msg=q.pre+' '+q.answer+' '+q.post;
+    msg=phrase(q);
     bi.classList.add(ok?'ok':'bad');bi.readOnly=true;
   }else if(q.t==='fill'){
     if(sess.sel===null)return;
-    ok=q.options[sess.sel]===q.answer;msg=q.pre+' '+q.answer+' '+q.post;
+    ok=sess.opts[sess.sel]===q.answer;msg=phrase(q);
     $('#blank').classList.add(ok?'ok':'bad');
     $$('.opt').forEach(function(o){o.disabled=true});
   }else if(q.t==='order'){
-    if(sess.ans.length<q.words.length){shakeEl($('#ansrow'));return}
-    var given=sess.ans.map(function(a){return a.w}).join(' ').toLowerCase();
-    ok=[q.words.join(' ')].concat(q.alts||[]).some(function(s){return s.toLowerCase()===given});
-    msg=q.words.join(' ')+'.';
+    if(sess.ans.length<q.words.length)return;
+    var given=sess.ans.map(function(a){return a.w}).join(' ');
+    ok=[phrase(q)].concat(q.alts||[]).some(function(s){return norm(s)===norm(given)});
+    msg=ok?given:phrase(q);
     $('#ansrow').classList.add(ok?'ok':'bad');
     $$('#q .chip').forEach(function(c){c.disabled=true});
   }
@@ -448,9 +443,7 @@ function check(){
 function hint(){
   var q=cur(),el=$('#hintline');if(!el||sess.answered)return;
   sess.hinted=true;
-  if(q.t==='see'){el.textContent=q.word.en.length+' letras · começa com "'+q.word.en[0]+'"'}
-  else if(q.t==='seq'){el.textContent='Começam com: '+q.words.map(function(w){return w.en[0]}).join(' · ')}
-  else if(q.t==='fill'){el.textContent=q.answer.length+' letras · começa com "'+q.answer[0]+'"'}
+  el.textContent=q.answer.length+' letras · começa com "'+q.answer[0]+'"';
 }
 function finish(){
   var L=sess.L,total=sess.base,rv=!!(sess.review||sess.mix);
@@ -459,14 +452,15 @@ function finish(){
   S.xp+=gain;if(!rv)S.done[L.id]=Math.max(S.done[L.id]||0,n);bumpStreak();save();
   var nxI=idx(L.id)+1,nx=rv?null:LESSONS[nxI];
   var titles=sess.mix?['Mistura concluída','Mistura concluída','Mistura perfeita']:rv?['Revisão concluída','Revisão concluída','Revisão perfeita']:['Lição concluída','Muito bem','Lição perfeita'];
-  app.innerHTML=topbar(1,'fim')+
-   '<section class="result"><p class="kicker">'+esc(L.title)+'</p><div class="bigstars" aria-label="'+n+' de 3 estrelas">'+stars(n)+'</div>'+
-   '<h2>'+titles[n-1]+'</h2>'+(sess.review?'<p class="lede">'+(errCount()?'Ainda faltam '+errCount()+' para rever. Volte quando quiser.':'Você acertou tudo o que estava na lista.')+'</p>':'')+
+  app.innerHTML='<main class="lesson-screen">'+topbar(1,'Fim')+
+   '<section class="result"><p class="kicker">'+esc(L.title)+'</p>'+
+   '<h1 class="screen-title" tabindex="-1">'+titles[n-1]+'</h1><div class="bigstars" aria-label="'+n+' de 3 estrelas">'+stars(n)+'</div>'+
+   (sess.review?'<p class="lede">'+(errCount()?'Ainda há '+errCount()+' para rever.':'Você acertou tudo o que estava na lista.')+'</p>':'')+
    '<div class="tiles"><div><b>+'+gain+'</b><span>XP</span></div><div><b>'+sess.firstTry+'/'+total+'</b><span>de primeira</span></div><div><b>'+liveStreak()+'</b><span>dias seguidos</span></div></div>'+
    '<div class="actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">Próxima: '+esc(nx.title)+'</button>':'')+
-   '<button class="ghost" data-act="exit">Voltar ao mapa</button></div></section>';
+   '<button class="ghost" data-act="exit">Voltar ao mapa</button></div></section></main>';
   window.scrollTo(0,0);
-  burst();
+  $('.screen-title').focus({preventScroll:true});
 }
 
 /* ---------- events ---------- */
@@ -479,18 +473,28 @@ app.addEventListener('click',function(e){
     return;
   }
   var o=e.target.closest('[data-open]');
-  if(o){S.open[o.getAttribute('data-open')]=true;save();home();return}
+  if(o){
+    var level=o.getAttribute('data-open');
+    S.open[level]=true;save();home();
+    $('#nivel-'+level).scrollIntoView();
+    $('[data-lv="'+level+'"]').focus({preventScroll:true});
+    return;
+  }
   var s=e.target.closest('[data-start]');
   if(s&&!s.disabled){startLesson(s.getAttribute('data-start'));return}
   var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   var act=b.getAttribute('data-act');
-  if(act==='exit'){home();return}
+  if(act==='exit'){home();$('#map-title').focus({preventScroll:true});return}
   if(act==='reset-ask'){var rb=$('#resetbox');rb.innerHTML=resetHtml(true);var no=$('[data-act="reset-no"]',rb);if(no)no.focus();return}
   if(act==='reset-no'){$('#resetbox').innerHTML=resetHtml(false);return}
   if(act==='reset-yes'){var m=S.mute;S=fresh();S.mute=m;save();openLv={};justReset=true;home();return}
   if(act==='snd'){S.mute=!S.mute;save();b.innerHTML=sndLabel();b.setAttribute('aria-pressed',S.mute?'false':'true');if(!S.mute)chime();return}
   if(act==='review'){startReview();return}
   if(act==='mix'){startMix();return}
+  if(act==='play-example'){
+    say(b.getAttribute('data-text'),b.hasAttribute('data-synth'));
+    return;
+  }
   if(!sess)return;
   if(act==='say'){
     if(sess.phase==='learn')say(sess.L.words[sess.li].en);
@@ -499,7 +503,7 @@ app.addEventListener('click',function(e){
   }
   if(act==='prev'){if(sess.li>0){sess.li--;renderLearn()}return}
   if(act==='next'){
-    if(sess.li<sess.L.words.length-1){sess.li++;renderLearn()}
+    if(sess.phase==='learn'&&sess.li<sess.L.words.length-1){sess.li++;renderLearn()}
     else{sess.phase='quiz';renderQ()}
     return;
   }
@@ -510,41 +514,44 @@ app.addEventListener('click',function(e){
   if(act==='pick'){
     var i=+b.getAttribute('data-i'),q2=cur(),ok=sess.opts[i].en===q2.word.en;
     b.classList.add(ok?'ok':'bad');
-    if(!ok){var rightI=sess.opts.map(function(o){return o.en}).indexOf(q2.word.en);var r=$$('.pick')[rightI];if(r)r.classList.add('ok')}
+    if(!ok){
+      var rightI=sess.opts.findIndex(function(o){return o.en===q2.word.en});
+      $$('.pick')[rightI].classList.add('ok');
+    }
     $$('.pick').forEach(function(p){p.disabled=true});
     conclude(ok,q2.word.en+' · '+q2.word.pt);
     return;
   }
   if(act==='opt'){
     var k=+b.getAttribute('data-i');sess.sel=k;
-    $$('.opt').forEach(function(o,n){o.classList.toggle('sel',n===k)});
+    $$('.opt').forEach(function(o,n){o.classList.toggle('sel',n===k);o.setAttribute('aria-pressed',String(n===k))});
     $('#blank').textContent=sess.opts[k];
     var c=$('#chk');if(c)c.disabled=false;
     return;
   }
   if(act==='chipadd'){
     var id=+b.getAttribute('data-i'),it=sess.bank.filter(function(x){return x.i===id})[0];
-    if(it&&!sess.ans.some(function(a){return a.i===id})){sess.ans.push(it);sess.fresh=id;paintOrder()}
+    if(it&&!sess.ans.some(function(a){return a.i===id})){
+      sess.ans.push(it);sess.fresh=id;paintOrder();
+      ($('[data-act="chipadd"]:not(:disabled)')||$('[data-act="check"]')).focus();
+    }
     return;
   }
   if(act==='chipdel'){
     var id2=+b.getAttribute('data-i');
     sess.ans=sess.ans.filter(function(a){return a.i!==id2});paintOrder();
+    $('[data-act="chipadd"][data-i="'+id2+'"]').focus();
     return;
   }
 });
 app.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
-  var t=e.target;
-  if(t.classList&&t.classList.contains('seq-in')){
-    e.preventDefault();
-    var ins=$$('.seq-in'),i=ins.indexOf(t);
-    if(i<ins.length-1)ins[i+1].focus();else check();
-  }else if(t.id==='ans'){
+  if(e.target.id==='ans'){
     e.preventDefault();check();
   }
 });
 
-sky();
-home();
+drawSky();
+window.addEventListener('resize',drawSky);
+home(true);
 })();

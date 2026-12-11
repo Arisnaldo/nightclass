@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Complete o diálogo em inglês | Jogo Nightclass</title>
+<meta name="description" content="Ouça oito falas em inglês e escolha como responder. Jogue grátis, escute devagar, leia a tradução e pratique as respostas que errou.">
+<link rel="canonical" href="https://nightclass.com.br/complete-o-dialogo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Complete o diálogo em inglês | Jogo Nightclass">
+<meta property="og:description" content="Ouça uma fala, escolha como responder e confira a explicação. Oito cenas para praticar inglês no seu ritmo.">
+<meta property="og:url" content="https://nightclass.com.br/complete-o-dialogo.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://nightclass.com.br/img/og-image.png">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pratica.css">
+<link rel="stylesheet" href="css/aviso.css">
+<script src="js/dialogos.js" defer></script>
+<script src="js/jogo-dialogo.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>
+  <nav class="nav" aria-label="Páginas do site">
+    <a href="index.html#licoes">Lições</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a>
+    <a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html" aria-current="page">Jogo</a>
+  </nav>
+</header>
+<main class="dialogue-page">
+  <h1>Complete <em>o diálogo</em></h1>
+  <p class="lead">Ouça uma fala em inglês e escolha como responder. São oito cenas, de dizer seu nome a pedir para alguém repetir.</p>
+
+  <section class="dialogue-panel" id="game-intro" aria-label="Como jogar">
+    <div class="dialogue-preview" aria-label="Exemplo de diálogo">
+      <p><span>Ana</span><b lang="en">Hi! What's your name?</b><small>Oi! Qual é o seu nome?</small></p>
+      <p><span>Você</span><b lang="en">I'm Leo.</b><small>Eu sou o Leo.</small></p>
+    </div>
+    <p>Para treinar a escuta, tente responder antes de abrir a tradução. Você pode ouvir cada fala quantas vezes quiser.</p>
+    <button type="button" class="cta" id="game-start" hidden>Começar o jogo</button>
+    <noscript><p>Ative o JavaScript para jogar. Você também pode praticar com os exercícios do <a href="ingles-do-zero-em-7-dias.html">guia de 7 dias</a>.</p></noscript>
+  </section>
+
+  <section class="dialogue-panel" id="game-round" aria-labelledby="round-title" hidden>
+    <div class="round-progress">
+      <span id="round-count"></span>
+      <progress id="round-bar" value="0" max="8" aria-label="Progresso do jogo"></progress>
+    </div>
+    <h2 id="round-title" tabindex="-1"></h2>
+    <p id="round-context"></p>
+    <div class="speech-box">
+      <div class="audio-buttons">
+        <p id="round-speaker"></p>
+        <button type="button" class="cta" id="round-listen">Ouvir fala</button>
+        <button type="button" class="secondary" id="round-slow">Ouvir devagar</button>
+      </div>
+      <details id="round-transcript">
+        <summary>Ver fala e tradução</summary>
+        <p id="round-line" lang="en"></p>
+        <p id="round-translation"></p>
+      </details>
+      <p id="round-audio-status" class="game-status" role="status"></p>
+    </div>
+
+    <h3 id="choice-title">Como você responde?</h3>
+    <div class="game-choices" id="round-choices" role="group" aria-labelledby="choice-title"></div>
+
+    <div class="game-feedback" id="round-feedback" hidden>
+      <h3 id="feedback-title" tabindex="-1"></h3>
+      <p class="feedback-answer"><b id="feedback-en" lang="en"></b><span id="feedback-pt"></span></p>
+      <p id="feedback-note"></p>
+      <div class="game-actions">
+        <button type="button" class="secondary" id="feedback-listen">Ouvir resposta</button>
+        <button type="button" class="cta" id="round-next">Próxima cena</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="dialogue-panel game-result" id="game-result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1"></h2>
+    <p id="result-score" class="game-score"></p>
+    <p id="result-summary"></p>
+    <div class="game-actions">
+      <button type="button" class="cta" id="game-review" hidden>Rever os erros</button>
+      <button type="button" class="secondary" id="game-restart">Jogar de novo</button>
+      <a href="ingles-do-zero-em-7-dias.html#dia-7">Voltar ao guia</a>
+    </div>
+  </section>
+</main>
+<footer class="pf">
+  <nav aria-label="Rodapé"><a href="como-funciona.html">Como funciona</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav>
+  <span>&copy; 2026 Nightclass</span>
+</footer>
+</div>
+<script src="js/aviso.js" data-privacy="privacidade.html"></script>
+</body>
+</html>

@@ -1,117 +1,1026 @@
-/* Conteúdo: 10 níveis e 100 lições. Para criar ou editar lições, mexa só aqui. */
+/* Mapa de níveis, exemplos e exercícios. Os IDs identificam o progresso salvo. */
 window.NC_DATA = {
-levels: [
-  {n:1,name:"Palavras",blurb:"Veja a imagem, ouça e escreva o nome."},
-  {n:2,name:"Frases simples",blurb:"Complete e monte frases curtas."},
-  {n:3,name:"Escreva sozinho",blurb:"Digite as respostas, sem opções."},
-  {n:4,name:"Dia a dia",blurb:"Dias, meses, horas, clima e rotina."},
-  {n:5,name:"Perguntas",blurb:"Pergunte e responda."},
-  {n:6,name:"Passado",blurb:"Conte o que já aconteceu."},
-  {n:7,name:"Lugares e viagens",blurb:"Cidade, viagem e restaurante."},
-  {n:8,name:"Futuro e planos",blurb:"Fale do que vem pela frente."},
-  {n:9,name:"Conversas",blurb:"Cumprimentos, telefone e opiniões."},
-  {n:10,name:"Quase fluente",blurb:"Comparar, condições e frases longas."}
-],
-lessons: [
-{"id":"animais","level":1,"title":"Animais","icon":"🐾","kind":"words","words":[{"en":"cat","pt":"gato","e":"🐱"},{"en":"dog","pt":"cachorro","e":"🐶"},{"en":"bird","pt":"pássaro","e":"🐦"},{"en":"fish","pt":"peixe","e":"🐟"},{"en":"horse","pt":"cavalo","e":"🐴"},{"en":"pig","pt":"porco","e":"🐷"},{"en":"cow","pt":"vaca","e":"🐄"},{"en":"rabbit","pt":"coelho","e":"🐰"},{"en":"monkey","pt":"macaco","e":"🐵"},{"en":"elephant","pt":"elefante","e":"🐘"}]},
-{"id":"frutas","level":1,"title":"Frutas","icon":"🍓","kind":"words","words":[{"en":"apple","pt":"maçã","e":"🍎"},{"en":"banana","pt":"banana","e":"🍌"},{"en":"orange","pt":"laranja","e":"🍊"},{"en":"grape","pt":"uva","e":"🍇"},{"en":"strawberry","pt":"morango","e":"🍓"},{"en":"watermelon","pt":"melancia","e":"🍉"},{"en":"lemon","pt":"limão","e":"🍋"},{"en":"pear","pt":"pera","e":"🍐"},{"en":"pineapple","pt":"abacaxi","e":"🍍"},{"en":"cherry","pt":"cereja","e":"🍒"}]},
-{"id":"casa","level":1,"title":"Dentro de casa","icon":"🏠","kind":"words","words":[{"en":"book","pt":"livro","e":"📖"},{"en":"chair","pt":"cadeira","e":"🪑"},{"en":"bed","pt":"cama","e":"🛏️"},{"en":"door","pt":"porta","e":"🚪"},{"en":"key","pt":"chave","e":"🔑"},{"en":"phone","pt":"celular","e":"📱"},{"en":"window","pt":"janela","e":"🪟"},{"en":"computer","pt":"computador","e":"💻"},{"en":"clock","pt":"relógio","e":"⏰"},{"en":"television","pt":"televisão","e":"📺"}]},
-{"id":"cores","level":1,"title":"Cores","icon":"🎨","kind":"words","words":[{"en":"red","pt":"vermelho","e":"🔴"},{"en":"blue","pt":"azul","e":"🔵"},{"en":"green","pt":"verde","e":"🟢"},{"en":"yellow","pt":"amarelo","e":"🟡"},{"en":"black","pt":"preto","e":"⚫"},{"en":"white","pt":"branco","e":"⚪"},{"en":"orange","pt":"laranja","e":"🟠"},{"en":"purple","pt":"roxo","e":"🟣"},{"en":"brown","pt":"marrom","e":"🟤"},{"en":"pink","pt":"rosa","e":"🩷"}]},
-{"id":"comida","level":1,"title":"Comida e bebida","icon":"🍕","kind":"words","words":[{"en":"bread","pt":"pão","e":"🍞"},{"en":"milk","pt":"leite","e":"🥛"},{"en":"egg","pt":"ovo","e":"🥚"},{"en":"cheese","pt":"queijo","e":"🧀"},{"en":"water","pt":"água","e":"💧"},{"en":"pizza","pt":"pizza","e":"🍕"},{"en":"rice","pt":"arroz","e":"🍚"},{"en":"meat","pt":"carne","e":"🥩"},{"en":"chicken","pt":"frango","e":"🍗"},{"en":"coffee","pt":"café","e":"☕"}]},
-{"id":"natureza","level":1,"title":"Natureza","icon":"🌳","kind":"words","words":[{"en":"sun","pt":"sol","e":"☀️"},{"en":"moon","pt":"lua","e":"🌙"},{"en":"star","pt":"estrela","e":"⭐"},{"en":"tree","pt":"árvore","e":"🌳"},{"en":"flower","pt":"flor","e":"🌸"},{"en":"cloud","pt":"nuvem","e":"☁️"},{"en":"rain","pt":"chuva","e":"🌧️"},{"en":"mountain","pt":"montanha","e":"⛰️"},{"en":"fire","pt":"fogo","e":"🔥"},{"en":"snow","pt":"neve","e":"❄️"}]},
-{"id":"corpo","level":1,"title":"Corpo","icon":"✋","kind":"words","words":[{"en":"hand","pt":"mão","e":"✋"},{"en":"eye","pt":"olho","e":"👁️"},{"en":"nose","pt":"nariz","e":"👃"},{"en":"ear","pt":"orelha","e":"👂"},{"en":"mouth","pt":"boca","e":"👄"},{"en":"foot","pt":"pé","e":"🦶"},{"en":"tooth","pt":"dente","e":"🦷"},{"en":"leg","pt":"perna","e":"🦵"},{"en":"brain","pt":"cérebro","e":"🧠"},{"en":"arm","pt":"braço","e":"💪"}]},
-{"id":"roupas","level":1,"title":"Roupas","icon":"👕","kind":"words","words":[{"en":"shirt","pt":"camiseta","e":"👕"},{"en":"pants","pt":"calça","e":"👖"},{"en":"shoe","pt":"sapato","e":"👟"},{"en":"socks","pt":"meias","e":"🧦"},{"en":"dress","pt":"vestido","e":"👗"},{"en":"glasses","pt":"óculos","e":"👓"},{"en":"hat","pt":"chapéu","e":"🎩"},{"en":"jacket","pt":"casaco","e":"🧥"},{"en":"bag","pt":"bolsa","e":"👜"},{"en":"watch","pt":"relógio de pulso","e":"⌚"}]},
-{"id":"transporte","level":1,"title":"Transportes","icon":"🚗","kind":"words","words":[{"en":"car","pt":"carro","e":"🚗"},{"en":"bus","pt":"ônibus","e":"🚌"},{"en":"bike","pt":"bicicleta","e":"🚲"},{"en":"train","pt":"trem","e":"🚆"},{"en":"plane","pt":"avião","e":"✈️"},{"en":"boat","pt":"barco","e":"⛵"},{"en":"truck","pt":"caminhão","e":"🚚"},{"en":"taxi","pt":"táxi","e":"🚕"},{"en":"motorcycle","pt":"moto","e":"🏍️"},{"en":"helicopter","pt":"helicóptero","e":"🚁"}]},
-{"id":"numeros","level":1,"title":"Números","icon":"🔢","kind":"words","gen":"numbers","words":[]},
-{"id":"ser","level":2,"title":"Eu sou, você é","icon":"🙋","kind":"phrases","items":[{"t":"fill","pre":"I","post":"a student.","answer":"am","options":["am","is","are"],"pt":"Eu sou estudante.","e":"🎓"},{"t":"fill","pre":"You","post":"my friend.","answer":"are","options":["am","is","are"],"pt":"Você é meu amigo.","e":"🤝"},{"t":"fill","pre":"She","post":"happy.","answer":"is","options":["am","is","are"],"pt":"Ela está feliz.","e":"😊"},{"t":"fill","pre":"We","post":"at home.","answer":"are","options":["am","is","are"],"pt":"Nós estamos em casa.","e":"🏠"},{"t":"fill","pre":"It","post":"a cat.","answer":"is","options":["am","is","are"],"pt":"É um gato.","e":"🐱"},{"t":"fill","pre":"They","post":"tired.","answer":"are","options":["am","is","are"],"pt":"Eles estão cansados.","e":"😴"},{"t":"fill","pre":"He","post":"a doctor.","answer":"is","options":["am","is","are"],"pt":"Ele é médico.","e":"🩺"},{"t":"fill","pre":"I","post":"from Brazil.","answer":"am","options":["am","is","are"],"pt":"Eu sou do Brasil.","e":"🌎"},{"t":"fill","pre":"My mother","post":"a nurse.","answer":"is","options":["am","is","are"],"pt":"Minha mãe é enfermeira.","e":"🏥"},{"t":"fill","pre":"The books","post":"on the table.","answer":"are","options":["am","is","are"],"pt":"Os livros estão sobre a mesa.","e":"📚"}]},
-{"id":"verbos","level":2,"title":"Comer, beber, ler","icon":"🍽️","kind":"phrases","items":[{"t":"fill","pre":"I","post":"an apple.","answer":"eat","options":["eat","drink","read"],"pt":"Eu como uma maçã.","e":"🍎"},{"t":"fill","pre":"She","post":"milk.","answer":"drinks","options":["drink","drinks","drinking"],"pt":"Ela bebe leite.","e":"🥛"},{"t":"fill","pre":"He","post":"a book.","answer":"reads","options":["read","reads","reading"],"pt":"Ele lê um livro.","e":"📖"},{"t":"fill","pre":"They","post":"pizza.","answer":"eat","options":["eat","eats","eating"],"pt":"Eles comem pizza.","e":"🍕"},{"t":"fill","pre":"The dog","post":"water.","answer":"drinks","options":["drink","drinks","drinking"],"pt":"O cachorro bebe água.","e":"🐶"},{"t":"fill","pre":"We","post":"bread.","answer":"eat","options":["eat","eats","eating"],"pt":"Nós comemos pão.","e":"🍞"},{"t":"fill","pre":"The cat","post":"fish.","answer":"eats","options":["eat","eats","eating"],"pt":"O gato come peixe.","e":"🐟"},{"t":"fill","pre":"You","post":"coffee every day.","answer":"drink","options":["drink","drinks","drinking"],"pt":"Você bebe café todo dia.","e":"☕"},{"t":"fill","pre":"My brother","post":"rice.","answer":"eats","options":["eat","eats","eating"],"pt":"Meu irmão come arroz.","e":"🍚"},{"t":"fill","pre":"The girls","post":"books.","answer":"read","options":["read","reads","reading"],"pt":"As meninas leem livros.","e":"📚"}]},
-{"id":"montar1","level":2,"title":"Monte a frase","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["I","like","apples"],"pt":"Eu gosto de maçãs.","e":"🍎"},{"t":"order","words":["She","has","a","dog"],"pt":"Ela tem um cachorro.","e":"🐶"},{"t":"order","words":["We","eat","bread"],"pt":"Nós comemos pão.","e":"🍞"},{"t":"order","words":["He","is","my","friend"],"pt":"Ele é meu amigo.","e":"🤝"},{"t":"order","words":["The","cat","is","happy"],"pt":"O gato está feliz.","e":"🐱"},{"t":"order","words":["I","drink","water"],"pt":"Eu bebo água.","e":"💧"},{"t":"order","words":["You","are","my","teacher"],"pt":"Você é meu professor.","e":"🎓"},{"t":"order","words":["I","have","a","red","car"],"pt":"Eu tenho um carro vermelho.","e":"🚗"},{"t":"order","words":["She","drinks","milk"],"pt":"Ela bebe leite.","e":"🥛"},{"t":"order","words":["We","are","good","friends"],"pt":"Nós somos bons amigos.","e":"🤝"}]},
-{"id":"ter","level":2,"title":"Ter: have e has","icon":"🎁","kind":"phrases","items":[{"t":"fill","pre":"I","post":"a dog.","answer":"have","options":["have","has","having"],"pt":"Eu tenho um cachorro.","e":"🐶"},{"t":"fill","pre":"She","post":"a red bag.","answer":"has","options":["have","has","having"],"pt":"Ela tem uma bolsa vermelha.","e":"👜"},{"t":"fill","pre":"We","post":"two cats.","answer":"have","options":["have","has","haves"],"pt":"Nós temos dois gatos.","e":"🐱"},{"t":"fill","pre":"He","post":"a new phone.","answer":"has","options":["have","has","haves"],"pt":"Ele tem um celular novo.","e":"📱"},{"t":"fill","pre":"You","post":"a big house.","answer":"have","options":["have","has","having"],"pt":"Você tem uma casa grande.","e":"🏠"},{"t":"fill","pre":"They","post":"three books.","answer":"have","options":["have","has","having"],"pt":"Eles têm três livros.","e":"📚"},{"t":"fill","pre":"My brother","post":"a bike.","answer":"has","options":["have","has","having"],"pt":"Meu irmão tem uma bicicleta.","e":"🚲"},{"t":"fill","pre":"The baby","post":"blue eyes.","answer":"has","options":["have","has","having"],"pt":"O bebê tem olhos azuis.","e":"👶"},{"t":"fill","pre":"I","post":"a question.","answer":"have","options":["have","has","am"],"pt":"Eu tenho uma pergunta.","e":"🙋"},{"t":"fill","pre":"Maria","post":"a small car.","answer":"has","options":["have","has","having"],"pt":"A Maria tem um carro pequeno.","e":"🚗"}]},
-{"id":"artigos","level":2,"title":"A, an ou the","icon":"🔤","kind":"phrases","items":[{"t":"fill","pre":"I eat","post":"apple every day.","answer":"an","options":["a","an","the"],"pt":"Eu como uma maçã todo dia.","e":"🍎"},{"t":"fill","pre":"She has","post":"dog.","answer":"a","options":["a","an","the"],"pt":"Ela tem um cachorro.","e":"🐶"},{"t":"fill","pre":"He is","post":"teacher.","answer":"a","options":["a","an","the"],"pt":"Ele é um professor.","e":"🧑‍🏫"},{"t":"fill","pre":"It is","post":"orange.","answer":"an","options":["a","an","the"],"pt":"É uma laranja.","e":"🍊"},{"t":"fill","pre":"I have","post":"umbrella.","answer":"an","options":["a","an","the"],"pt":"Eu tenho um guarda-chuva.","e":"☂️"},{"t":"fill","pre":"The sun is","post":"star.","answer":"a","options":["a","an","the"],"pt":"O sol é uma estrela.","e":"⭐"},{"t":"fill","pre":"She is","post":"engineer.","answer":"an","options":["a","an","the"],"pt":"Ela é uma engenheira.","e":"👷"},{"t":"fill","pre":"Close","post":"door, please.","answer":"the","options":["a","an","the"],"pt":"Feche a porta, por favor.","e":"🚪"},{"t":"fill","pre":"I see","post":"moon.","answer":"the","options":["a","an","the"],"pt":"Eu vejo a lua.","e":"🌙"},{"t":"fill","pre":"He eats","post":"egg for breakfast.","answer":"an","options":["a","an","the"],"pt":"Ele come um ovo no café da manhã.","e":"🥚"}]},
-{"id":"plural","level":2,"title":"Um e vários","icon":"📦","kind":"phrases","items":[{"t":"fill","pre":"One cat, two","post":".","answer":"cats","options":["cat","cats","cates"],"pt":"Um gato, dois gatos.","e":"🐱"},{"t":"fill","pre":"I have three","post":".","answer":"books","options":["book","books","bookes"],"pt":"Eu tenho três livros.","e":"📚"},{"t":"fill","pre":"Two","post":"are on the table.","answer":"apples","options":["apple","apples","applees"],"pt":"Duas maçãs estão na mesa.","e":"🍎"},{"t":"fill","pre":"One box, two","post":".","answer":"boxes","options":["box","boxs","boxes"],"pt":"Uma caixa, duas caixas.","e":"📦"},{"t":"fill","pre":"One child, two","post":".","answer":"children","options":["childs","children","childrens"],"pt":"Uma criança, duas crianças.","e":"🧒"},{"t":"fill","pre":"One man, two","post":".","answer":"men","options":["mans","men","mens"],"pt":"Um homem, dois homens.","e":"👨"},{"t":"fill","pre":"One foot, two","post":".","answer":"feet","options":["foots","feet","feets"],"pt":"Um pé, dois pés.","e":"🦶"},{"t":"fill","pre":"I see five","post":"in the sky.","answer":"birds","options":["bird","birds","birdes"],"pt":"Eu vejo cinco pássaros no céu.","e":"🐦"},{"t":"fill","pre":"One watch, two","post":".","answer":"watches","options":["watchs","watches","watchies"],"pt":"Um relógio, dois relógios.","e":"⌚"},{"t":"fill","pre":"One woman, two","post":".","answer":"women","options":["womans","women","womens"],"pt":"Uma mulher, duas mulheres.","e":"👩"}]},
-{"id":"este","level":2,"title":"This e that","icon":"👉","kind":"phrases","items":[{"t":"fill","pre":"","post":"is my book.","answer":"This","options":["This","That","These"],"pt":"Este (aqui) é o meu livro.","e":"📖"},{"t":"fill","pre":"","post":"is your bag.","answer":"That","options":["This","That","These"],"pt":"Aquela (lá longe) é a sua bolsa.","e":"👜"},{"t":"fill","pre":"","post":"are my shoes.","answer":"These","options":["This","These","That"],"pt":"Estes (aqui) são os meus sapatos.","e":"👟"},{"t":"fill","pre":"","post":"are your keys.","answer":"Those","options":["That","Those","This"],"pt":"Aquelas (lá longe) são as suas chaves.","e":"🔑"},{"t":"fill","pre":"Look at","post":"dog over there!","answer":"that","options":["this","that","these"],"pt":"Olhe aquele cachorro lá!","e":"🐕"},{"t":"fill","pre":"Can I have","post":"apple here?","answer":"this","options":["this","that","those"],"pt":"Posso pegar esta maçã aqui?","e":"🍎"},{"t":"fill","pre":"","post":"is a big house.","answer":"That","options":["This","That","These"],"pt":"Aquela (lá longe) é uma casa grande.","e":"🏠"},{"t":"fill","pre":"","post":"are my friends.","answer":"These","options":["This","These","That"],"pt":"Estes (aqui) são meus amigos.","e":"👫"},{"t":"fill","pre":"Who is","post":"man over there?","answer":"that","options":["this","that","these"],"pt":"Quem é aquele homem lá?","e":"👨"},{"t":"fill","pre":"I like","post":"pizza here.","answer":"this","options":["this","that","those"],"pt":"Eu gosto desta pizza aqui.","e":"🍕"}]},
-{"id":"possessivos","level":2,"title":"Meu, seu, dele","icon":"🧢","kind":"phrases","items":[{"t":"fill","pre":"This is","post":"book.","answer":"my","options":["my","your","her"],"pt":"Este é o meu livro.","e":"📖"},{"t":"fill","pre":"Is this","post":"phone?","answer":"your","options":["my","your","his"],"pt":"Este celular é seu? (de você)","e":"📱"},{"t":"fill","pre":"He loves","post":"mother.","answer":"his","options":["his","her","their"],"pt":"Ele ama a mãe dele.","e":"👩"},{"t":"fill","pre":"She loves","post":"father.","answer":"her","options":["his","her","my"],"pt":"Ela ama o pai dela.","e":"👨"},{"t":"fill","pre":"We love","post":"school.","answer":"our","options":["our","your","their"],"pt":"Nós amamos a nossa escola.","e":"🏫"},{"t":"fill","pre":"They love","post":"country.","answer":"their","options":["our","their","his"],"pt":"Eles amam o país deles.","e":"🌎"},{"t":"fill","pre":"The dog loves","post":"ball.","answer":"its","options":["its","it","is"],"pt":"O cachorro adora a bola dele.","e":"🎾"},{"t":"fill","pre":"I wash","post":"hands.","answer":"my","options":["my","me","mine"],"pt":"Eu lavo as minhas mãos.","e":"🧼"},{"t":"fill","pre":"Maria opens","post":"bag.","answer":"her","options":["his","her","their"],"pt":"A Maria abre a bolsa dela.","e":"👜"},{"t":"fill","pre":"Tom and Ana love","post":"teacher.","answer":"their","options":["her","their","our"],"pt":"Tom e Ana amam o professor deles.","e":"🧑‍🏫"}]},
-{"id":"gostar","level":2,"title":"Gostar e amar","icon":"❤️","kind":"phrases","items":[{"t":"fill","pre":"I","post":"pizza.","answer":"like","options":["like","likes","liking"],"pt":"Eu gosto de pizza.","e":"🍕"},{"t":"fill","pre":"She","post":"music.","answer":"likes","options":["like","likes","liking"],"pt":"Ela gosta de música.","e":"🎵"},{"t":"fill","pre":"We","post":"movies.","answer":"like","options":["like","likes","liking"],"pt":"Nós gostamos de filmes.","e":"🎬"},{"t":"fill","pre":"He","post":"cats.","answer":"likes","options":["like","likes","liking"],"pt":"Ele gosta de gatos.","e":"🐱"},{"t":"fill","pre":"They","post":"soccer.","answer":"love","options":["love","loves","loving"],"pt":"Eles amam futebol.","e":"⚽"},{"t":"fill","pre":"My mother","post":"flowers.","answer":"loves","options":["love","loves","loving"],"pt":"Minha mãe ama flores.","e":"🌸"},{"t":"fill","pre":"I do not","post":"spiders.","answer":"like","options":["like","likes","liking"],"pt":"Eu não gosto de aranhas.","e":"🕷️"},{"t":"fill","pre":"She does not","post":"coffee.","answer":"like","options":["like","likes","liking"],"pt":"Ela não gosta de café.","e":"☕"},{"t":"fill","pre":"You","post":"chocolate.","answer":"like","options":["like","likes","liking"],"pt":"Você gosta de chocolate.","e":"🍫"},{"t":"fill","pre":"The kids","post":"ice cream.","answer":"love","options":["love","loves","loving"],"pt":"As crianças amam sorvete.","e":"🍦"}]},
-{"id":"montar1b","level":2,"title":"Monte a frase 2","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["I","am","a","student"],"pt":"Eu sou estudante.","e":"🎓"},{"t":"order","words":["She","likes","pizza"],"pt":"Ela gosta de pizza.","e":"🍕"},{"t":"order","words":["We","have","a","dog"],"pt":"Nós temos um cachorro.","e":"🐶"},{"t":"order","words":["This","is","my","book"],"pt":"Este é o meu livro.","e":"📖"},{"t":"order","words":["He","eats","an","apple"],"pt":"Ele come uma maçã.","e":"🍎"},{"t":"order","words":["They","are","my","friends"],"pt":"Eles são meus amigos.","e":"🤝"},{"t":"order","words":["My","mother","has","a","car"],"pt":"Minha mãe tem um carro.","e":"🚗"},{"t":"order","words":["The","cat","drinks","milk"],"pt":"O gato bebe leite.","e":"🥛"},{"t":"order","words":["You","are","happy"],"pt":"Você está feliz.","e":"😊"},{"t":"order","words":["I","love","my","family"],"pt":"Eu amo minha família.","e":"❤️"}]},
-{"id":"onde","level":3,"title":"Onde está?","icon":"📍","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"The book is","post":"the table.","answer":"on","pt":"O livro está em cima da mesa.","e":"📖"},{"t":"fill","mode":"type","pre":"The cat is","post":"the box.","answer":"in","pt":"O gato está dentro da caixa.","e":"📦"},{"t":"fill","mode":"type","pre":"The dog is","post":"the bed.","answer":"under","pt":"O cachorro está embaixo da cama.","e":"🐶"},{"t":"fill","mode":"type","pre":"I go","post":"school by bus.","answer":"to","pt":"Eu vou para a escola de ônibus.","e":"🚌"},{"t":"fill","mode":"type","pre":"She lives","post":"Brazil.","answer":"in","pt":"Ela mora no Brasil.","e":"🌎"},{"t":"fill","mode":"type","pre":"He is","post":"his friend.","answer":"with","pt":"Ele está com o amigo dele.","e":"👬"},{"t":"fill","mode":"type","pre":"We are","post":"home.","answer":"at","pt":"Nós estamos em casa.","e":"🏠"},{"t":"fill","mode":"type","pre":"The bird is","post":"the tree.","answer":"in","alt":["on"],"pt":"O pássaro está na árvore.","e":"🌳"},{"t":"fill","mode":"type","pre":"The keys are","post":"my bag.","answer":"in","pt":"As chaves estão na minha bolsa.","e":"🔑"},{"t":"fill","mode":"type","pre":"He walks","post":"the park.","answer":"to","pt":"Ele caminha até o parque.","e":"🏞️"}]},
-{"id":"livre","level":3,"title":"Complete a frase","icon":"✍️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"The sky is","post":".","answer":"blue","pt":"O céu é azul.","e":"🌤️"},{"t":"fill","mode":"type","pre":"A banana is","post":".","answer":"yellow","pt":"A banana é amarela.","e":"🍌"},{"t":"fill","mode":"type","pre":"I drink","post":"in the morning.","answer":"milk","alt":["water","coffee","juice","tea"],"pt":"Eu bebo ___ de manhã.","e":"☕"},{"t":"fill","mode":"type","pre":"A dog is an","post":".","answer":"animal","pt":"Um cachorro é um animal.","e":"🐕"},{"t":"fill","mode":"type","pre":"I sleep in my","post":".","answer":"bed","alt":["room","house","bedroom"],"pt":"Eu durmo na minha cama.","e":"🛏️"},{"t":"fill","mode":"type","pre":"The sun is","post":".","answer":"hot","alt":["yellow","big","bright"],"pt":"O sol é quente.","e":"☀️"},{"t":"fill","mode":"type","pre":"We open the","post":"with a key.","answer":"door","pt":"Nós abrimos a porta com uma chave.","e":"🔑"},{"t":"fill","mode":"type","pre":"Ice is","post":".","answer":"cold","pt":"O gelo é frio.","e":"🧊"},{"t":"fill","mode":"type","pre":"I read a","post":"every night.","answer":"book","alt":["story","magazine"],"pt":"Eu leio um livro toda noite.","e":"📖"},{"t":"fill","mode":"type","pre":"We eat","post":"with bread.","answer":"cheese","alt":["butter","egg","eggs","ham","jam"],"pt":"Nós comemos queijo com pão.","e":"🧀"}]},
-{"id":"montar2","level":3,"title":"Frases maiores","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["The","cat","is","under","the","table"],"pt":"O gato está embaixo da mesa.","e":"🐱"},{"t":"order","words":["I","eat","bread","and","cheese"],"pt":"Eu como pão e queijo.","e":"🧀"},{"t":"order","words":["She","drinks","water","every","day"],"pt":"Ela bebe água todo dia.","e":"💧","alts":["Every day she drinks water"]},{"t":"order","words":["They","are","at","home","now"],"pt":"Eles estão em casa agora.","e":"🏠","alts":["Now they are at home"]},{"t":"order","words":["My","friend","has","a","red","book"],"pt":"Meu amigo tem um livro vermelho.","e":"📕"},{"t":"order","words":["We","like","to","read","books"],"pt":"Nós gostamos de ler livros.","e":"📚"},{"t":"order","words":["The","dog","is","on","the","bed"],"pt":"O cachorro está em cima da cama.","e":"🛏️"},{"t":"order","words":["My","mother","drinks","coffee","every","morning"],"pt":"Minha mãe bebe café toda manhã.","e":"☕","alts":["Every morning my mother drinks coffee"]},{"t":"order","words":["I","read","a","book","every","night"],"pt":"Eu leio um livro toda noite.","e":"📖","alts":["Every night I read a book"]},{"t":"order","words":["They","eat","rice","and","chicken"],"pt":"Eles comem arroz e frango.","e":"🍗"}]},
-{"id":"ser-d","level":3,"title":"Ser e estar (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I","post":"happy today.","answer":"am","pt":"Eu estou feliz hoje.","e":"😊"},{"t":"fill","mode":"type","pre":"She","post":"my sister.","answer":"is","pt":"Ela é minha irmã.","e":"👧"},{"t":"fill","mode":"type","pre":"They","post":"at school.","answer":"are","pt":"Eles estão na escola.","e":"🏫"},{"t":"fill","mode":"type","pre":"You","post":"very kind.","answer":"are","pt":"Você é muito gentil.","e":"💛"},{"t":"fill","mode":"type","pre":"It","post":"a sunny day.","answer":"is","pt":"É um dia de sol.","e":"☀️"},{"t":"fill","mode":"type","pre":"We","post":"good friends.","answer":"are","pt":"Nós somos bons amigos.","e":"🤝"},{"t":"fill","mode":"type","pre":"He","post":"a pilot.","answer":"is","pt":"Ele é piloto.","e":"✈️"},{"t":"fill","mode":"type","pre":"The children","post":"in the park.","answer":"are","pt":"As crianças estão no parque.","e":"🏞️"},{"t":"fill","mode":"type","pre":"I","post":"from Brazil.","answer":"am","pt":"Eu sou do Brasil.","e":"🌎"},{"t":"fill","mode":"type","pre":"My dog","post":"very big.","answer":"is","pt":"Meu cachorro é muito grande.","e":"🐕"}]},
-{"id":"ter-d","level":3,"title":"Ter (digite)","icon":"🎁","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I","post":"a brother.","answer":"have","pt":"Eu tenho um irmão.","e":"👦"},{"t":"fill","mode":"type","pre":"She","post":"two sisters.","answer":"has","pt":"Ela tem duas irmãs.","e":"👧"},{"t":"fill","mode":"type","pre":"We","post":"a big garden.","answer":"have","pt":"Nós temos um jardim grande.","e":"🌳"},{"t":"fill","mode":"type","pre":"He","post":"a blue shirt.","answer":"has","pt":"Ele tem uma camisa azul.","e":"👕"},{"t":"fill","mode":"type","pre":"They","post":"a new car.","answer":"have","pt":"Eles têm um carro novo.","e":"🚗"},{"t":"fill","mode":"type","pre":"You","post":"my keys.","answer":"have","pt":"Você está com as minhas chaves.","e":"🔑"},{"t":"fill","mode":"type","pre":"The cat","post":"four legs.","answer":"has","pt":"O gato tem quatro patas.","e":"🐱"},{"t":"fill","mode":"type","pre":"My parents","post":"a farm.","answer":"have","pt":"Meus pais têm uma fazenda.","e":"🚜"},{"t":"fill","mode":"type","pre":"Ana","post":"long hair.","answer":"has","pt":"A Ana tem cabelo comprido.","e":"👩"},{"t":"fill","mode":"type","pre":"I","post":"a headache.","answer":"have","pt":"Eu estou com dor de cabeça.","e":"🤕"}]},
-{"id":"art-d","level":3,"title":"A, an, the (digite)","icon":"🔤","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I see","post":"elephant.","answer":"an","pt":"Eu vejo um elefante.","e":"🐘"},{"t":"fill","mode":"type","pre":"She eats","post":"banana.","answer":"a","pt":"Ela come uma banana.","e":"🍌"},{"t":"fill","mode":"type","pre":"He has","post":"old car.","answer":"an","pt":"Ele tem um carro velho.","e":"🚗"},{"t":"fill","mode":"type","pre":"Open","post":"window, please.","answer":"the","pt":"Abra a janela, por favor.","e":"🪟"},{"t":"fill","mode":"type","pre":"I need","post":"umbrella.","answer":"an","pt":"Eu preciso de um guarda-chuva.","e":"☂️"},{"t":"fill","mode":"type","pre":"It is","post":"hot day.","answer":"a","pt":"É um dia quente.","e":"🌡️"},{"t":"fill","mode":"type","pre":"The cat is on","post":"roof.","answer":"the","pt":"O gato está no telhado.","e":"🏠"},{"t":"fill","mode":"type","pre":"She is","post":"honest girl.","answer":"an","pt":"Ela é uma menina honesta.","e":"😇"},{"t":"fill","mode":"type","pre":"He wants","post":"ice cream.","answer":"an","pt":"Ele quer um sorvete.","e":"🍦"},{"t":"fill","mode":"type","pre":"I have","post":"hour to wait.","answer":"an","pt":"Eu tenho uma hora para esperar.","e":"⏰"}]},
-{"id":"cores-d","level":3,"title":"Cores em frases","icon":"🌈","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"Grass is","post":".","answer":"green","pt":"A grama é verde.","e":"🌱"},{"t":"fill","mode":"type","pre":"Snow is","post":".","answer":"white","pt":"A neve é branca.","e":"❄️"},{"t":"fill","mode":"type","pre":"A tomato is","post":".","answer":"red","pt":"Um tomate é vermelho.","e":"🍅"},{"t":"fill","mode":"type","pre":"Coal is","post":".","answer":"black","pt":"O carvão é preto.","e":"⚫"},{"t":"fill","mode":"type","pre":"An orange is","post":".","answer":"orange","pt":"Uma laranja é laranja.","e":"🍊"},{"t":"fill","mode":"type","pre":"Chocolate is","post":".","answer":"brown","pt":"O chocolate é marrom.","e":"🍫"},{"t":"fill","mode":"type","pre":"A sunflower is","post":".","answer":"yellow","pt":"Um girassol é amarelo.","e":"🌻"},{"t":"fill","mode":"type","pre":"Grapes are","post":".","answer":"purple","pt":"As uvas são roxas.","e":"🍇","alt":["violet"]},{"t":"fill","mode":"type","pre":"Pigs are","post":".","answer":"pink","pt":"Os porcos são cor-de-rosa.","e":"🐷"},{"t":"fill","mode":"type","pre":"The sea is","post":".","answer":"blue","pt":"O mar é azul.","e":"🌊"}]},
-{"id":"animais-d","level":3,"title":"Animais em frases","icon":"🐾","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"A","post":"says meow.","answer":"cat","pt":"Um gato faz miau.","e":"🐱"},{"t":"fill","mode":"type","pre":"A","post":"says woof.","answer":"dog","pt":"Um cachorro faz au au.","e":"🐶"},{"t":"fill","mode":"type","pre":"A","post":"gives us milk.","answer":"cow","pt":"Uma vaca nos dá leite.","e":"🐄"},{"t":"fill","mode":"type","pre":"A","post":"can fly.","answer":"bird","pt":"Um pássaro sabe voar.","e":"🐦"},{"t":"fill","mode":"type","pre":"A","post":"lives in water.","answer":"fish","pt":"Um peixe vive na água.","e":"🐟"},{"t":"fill","mode":"type","pre":"A","post":"likes carrots.","answer":"rabbit","pt":"Um coelho gosta de cenouras.","e":"🐰"},{"t":"fill","mode":"type","pre":"A","post":"eats bananas.","answer":"monkey","pt":"Um macaco come bananas.","e":"🐵"},{"t":"fill","mode":"type","pre":"An","post":"is very big.","answer":"elephant","pt":"Um elefante é muito grande.","e":"🐘"},{"t":"fill","mode":"type","pre":"A","post":"gives us eggs.","answer":"chicken","pt":"Uma galinha nos dá ovos.","e":"🐔","alt":["hen"]},{"t":"fill","mode":"type","pre":"A","post":"says oink.","answer":"pig","pt":"Um porco faz oinc oinc.","e":"🐷"}]},
-{"id":"comida-d","level":3,"title":"Comida em frases","icon":"🍽️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I eat","post":"with butter.","answer":"bread","pt":"Eu como pão com manteiga.","e":"🍞"},{"t":"fill","mode":"type","pre":"She drinks","post":"every morning.","answer":"coffee","pt":"Ela bebe café toda manhã.","e":"☕"},{"t":"fill","mode":"type","pre":"We make","post":"from milk.","answer":"cheese","pt":"Nós fazemos queijo com leite.","e":"🧀"},{"t":"fill","mode":"type","pre":"He eats","post":"for lunch.","answer":"rice","pt":"Ele come arroz no almoço.","e":"🍚"},{"t":"fill","mode":"type","pre":"A","post":"is a red fruit.","answer":"strawberry","pt":"Um morango é uma fruta vermelha.","e":"🍓"},{"t":"fill","mode":"type","pre":"I put","post":"in my coffee.","answer":"sugar","pt":"Eu coloco açúcar no meu café.","e":"🥄"},{"t":"fill","mode":"type","pre":"Chicken and","post":"are my favorite food.","answer":"rice","pt":"Frango e arroz são minha comida favorita.","e":"🍗"},{"t":"fill","mode":"type","pre":"She cuts the","post":"with a knife.","answer":"meat","pt":"Ela corta a carne com uma faca.","e":"🥩"},{"t":"fill","mode":"type","pre":"He eats an","post":"every day.","answer":"apple","pt":"Ele come uma maçã todo dia.","e":"🍎"},{"t":"fill","mode":"type","pre":"I drink cold","post":"in summer.","answer":"water","pt":"Eu bebo água gelada no verão.","e":"💧"}]},
-{"id":"montar3","level":3,"title":"Frases longas","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["My","brother","has","a","red","bike"],"pt":"Meu irmão tem uma bicicleta vermelha.","e":"🚲"},{"t":"order","words":["She","drinks","coffee","every","morning"],"pt":"Ela bebe café toda manhã.","e":"☕","alts":["Every morning she drinks coffee"]},{"t":"order","words":["We","are","at","the","park","today"],"pt":"Nós estamos no parque hoje.","e":"🏞️","alts":["Today we are at the park"]},{"t":"order","words":["I","eat","bread","with","cheese"],"pt":"Eu como pão com queijo.","e":"🧀"},{"t":"order","words":["The","children","play","in","the","garden"],"pt":"As crianças brincam no jardim.","e":"🌳"},{"t":"order","words":["He","reads","a","book","at","night"],"pt":"Ele lê um livro à noite.","e":"📖","alts":["At night he reads a book"]},{"t":"order","words":["They","have","a","big","white","house"],"pt":"Eles têm uma casa grande e branca.","e":"🏠"},{"t":"order","words":["My","friend","lives","in","Brazil"],"pt":"Meu amigo mora no Brasil.","e":"🌎"},{"t":"order","words":["The","dog","sleeps","on","the","sofa"],"pt":"O cachorro dorme no sofá.","e":"🛋️"},{"t":"order","words":["I","like","to","eat","pizza","on","Sunday"],"pt":"Eu gosto de comer pizza no domingo.","e":"🍕","alts":["On Sunday I like to eat pizza"]}]},
-{"id":"dias","level":4,"title":"Dias da semana","icon":"📅","kind":"words","words":[{"en":"Monday","pt":"segunda-feira","e":""},{"en":"Tuesday","pt":"terça-feira","e":""},{"en":"Wednesday","pt":"quarta-feira","e":""},{"en":"Thursday","pt":"quinta-feira","e":""},{"en":"Friday","pt":"sexta-feira","e":""},{"en":"Saturday","pt":"sábado","e":""},{"en":"Sunday","pt":"domingo","e":""},{"en":"today","pt":"hoje","e":""},{"en":"tomorrow","pt":"amanhã","e":""},{"en":"yesterday","pt":"ontem","e":""}]},
-{"id":"meses1","level":4,"title":"Meses e estações","icon":"🗓️","kind":"words","words":[{"en":"January","pt":"janeiro","e":""},{"en":"February","pt":"fevereiro","e":""},{"en":"March","pt":"março","e":""},{"en":"April","pt":"abril","e":""},{"en":"May","pt":"maio","e":""},{"en":"June","pt":"junho","e":""},{"en":"spring","pt":"primavera","e":""},{"en":"summer","pt":"verão","e":""},{"en":"autumn","pt":"outono","e":""},{"en":"winter","pt":"inverno","e":""}]},
-{"id":"meses2","level":4,"title":"Meses (parte 2)","icon":"📆","kind":"words","words":[{"en":"July","pt":"julho","e":""},{"en":"August","pt":"agosto","e":""},{"en":"September","pt":"setembro","e":""},{"en":"October","pt":"outubro","e":""},{"en":"November","pt":"novembro","e":""},{"en":"December","pt":"dezembro","e":""},{"en":"day","pt":"dia","e":""},{"en":"week","pt":"semana","e":""},{"en":"month","pt":"mês","e":""},{"en":"year","pt":"ano","e":""}]},
-{"id":"horas","level":4,"title":"As horas","icon":"🕐","kind":"words","words":[{"en":"one o'clock","pt":"uma hora","e":"🕐"},{"en":"two o'clock","pt":"duas horas","e":"🕑"},{"en":"three o'clock","pt":"três horas","e":"🕒"},{"en":"four o'clock","pt":"quatro horas","e":"🕓"},{"en":"five o'clock","pt":"cinco horas","e":"🕔"},{"en":"six o'clock","pt":"seis horas","e":"🕕"},{"en":"seven o'clock","pt":"sete horas","e":"🕖"},{"en":"eight o'clock","pt":"oito horas","e":"🕗"},{"en":"nine o'clock","pt":"nove horas","e":"🕘"},{"en":"ten o'clock","pt":"dez horas","e":"🕙"}]},
-{"id":"clima","level":4,"title":"O tempo","icon":"🌦️","kind":"words","words":[{"en":"sunny","pt":"ensolarado","e":"☀️"},{"en":"rainy","pt":"chuvoso","e":"🌧️"},{"en":"cloudy","pt":"nublado","e":"☁️"},{"en":"windy","pt":"ventoso","e":"💨"},{"en":"snowy","pt":"com neve","e":"❄️"},{"en":"stormy","pt":"com tempestade","e":"⛈️"},{"en":"hot","pt":"quente","e":"🌡️"},{"en":"cold","pt":"frio","e":"🥶"},{"en":"rainbow","pt":"arco-íris","e":"🌈"},{"en":"umbrella","pt":"guarda-chuva","e":"☂️"}]},
-{"id":"acoes","level":4,"title":"Ações do dia","icon":"🏃","kind":"words","words":[{"en":"sleep","pt":"dormir","e":"😴"},{"en":"shower","pt":"tomar banho","e":"🚿"},{"en":"cook","pt":"cozinhar","e":"🍳"},{"en":"clean","pt":"limpar","e":"🧹"},{"en":"study","pt":"estudar","e":"📚"},{"en":"work","pt":"trabalhar","e":"💼"},{"en":"run","pt":"correr","e":"🏃"},{"en":"walk","pt":"caminhar","e":"🚶"},{"en":"swim","pt":"nadar","e":"🏊"},{"en":"dance","pt":"dançar","e":"💃"}]},
-{"id":"rotina","level":4,"title":"Rotina","icon":"⏰","kind":"phrases","items":[{"t":"fill","pre":"I","post":"up at six.","answer":"wake","options":["wake","wakes","waking"],"pt":"Eu acordo às seis.","e":"⏰"},{"t":"fill","pre":"She","post":"to work by bus.","answer":"goes","options":["go","goes","going"],"pt":"Ela vai ao trabalho de ônibus.","e":"🚌"},{"t":"fill","pre":"We","post":"breakfast at seven.","answer":"have","options":["have","has","having"],"pt":"Nós tomamos café da manhã às sete.","e":"🥞"},{"t":"fill","pre":"He","post":"his teeth every night.","answer":"brushes","options":["brush","brushes","brushing"],"pt":"Ele escova os dentes toda noite.","e":"🪥"},{"t":"fill","pre":"They","post":"soccer on Saturday.","answer":"play","options":["play","plays","playing"],"pt":"Eles jogam futebol no sábado.","e":"⚽"},{"t":"fill","pre":"I","post":"to bed at ten.","answer":"go","options":["go","goes","going"],"pt":"Eu vou para a cama às dez.","e":"🛏️"},{"t":"fill","pre":"My father","post":"dinner every day.","answer":"cooks","options":["cook","cooks","cooking"],"pt":"Meu pai cozinha o jantar todo dia.","e":"🍳"},{"t":"fill","pre":"She","post":"English on Monday.","answer":"studies","options":["study","studys","studies"],"pt":"Ela estuda inglês na segunda.","e":"📚"},{"t":"fill","pre":"We","post":"TV after dinner.","answer":"watch","options":["watch","watches","watching"],"pt":"Nós assistimos TV depois do jantar.","e":"📺"},{"t":"fill","pre":"The sun","post":"in the morning.","answer":"rises","options":["rise","rises","rising"],"pt":"O sol nasce de manhã.","e":"🌅"}]},
-{"id":"dias-d","level":4,"title":"Dias e meses (digite)","icon":"✍️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"The day after Saturday is","post":".","answer":"Sunday","pt":"O dia depois do sábado é domingo.","e":"📅"},{"t":"fill","mode":"type","pre":"The day before Friday is","post":".","answer":"Thursday","pt":"O dia antes da sexta é quinta.","e":"📅"},{"t":"fill","mode":"type","pre":"The first month of the year is","post":".","answer":"January","pt":"O primeiro mês do ano é janeiro.","e":"🎆"},{"t":"fill","mode":"type","pre":"Christmas is in","post":".","answer":"December","pt":"O Natal é em dezembro.","e":"🎄"},{"t":"fill","mode":"type","pre":"There are seven days in a","post":".","answer":"week","pt":"Há sete dias em uma semana.","e":"📆"},{"t":"fill","mode":"type","pre":"There are twelve months in a","post":".","answer":"year","pt":"Há doze meses em um ano.","e":"🗓️"},{"t":"fill","mode":"type","pre":"Today is Monday. Tomorrow is","post":".","answer":"Tuesday","pt":"Hoje é segunda. Amanhã é terça.","e":"📅"},{"t":"fill","mode":"type","pre":"Yesterday was Sunday. Today is","post":".","answer":"Monday","pt":"Ontem foi domingo. Hoje é segunda.","e":"📅"},{"t":"fill","mode":"type","pre":"Snow falls in","post":".","answer":"winter","pt":"A neve cai no inverno.","e":"⛄"},{"t":"fill","mode":"type","pre":"Saturday and Sunday are the","post":".","answer":"weekend","pt":"Sábado e domingo são o fim de semana.","e":"🎉"}]},
-{"id":"clima-f","level":4,"title":"Clima em frases","icon":"☔","kind":"phrases","items":[{"t":"fill","pre":"It is","post":"today.","answer":"sunny","options":["sunny","rainy","snowy"],"pt":"Hoje está ensolarado.","e":"☀️"},{"t":"fill","pre":"Take an umbrella. It is","post":".","answer":"raining","options":["rain","raining","rained"],"pt":"Leve um guarda-chuva. Está chovendo.","e":"☔"},{"t":"fill","pre":"It is very","post":"in winter.","answer":"cold","options":["cold","hot","warm"],"pt":"Faz muito frio no inverno.","e":"🥶"},{"t":"fill","pre":"The sky is","post":"today.","answer":"cloudy","options":["cloudy","cloud","clouds"],"pt":"O céu está nublado hoje.","e":"☁️"},{"t":"fill","pre":"I can see a","post":"after the rain.","answer":"rainbow","options":["rainbow","snow","storm"],"pt":"Eu vejo um arco-íris depois da chuva.","e":"🌈"},{"t":"fill","pre":"It is","post":"outside. Take a jacket!","answer":"windy","options":["wind","windy","winds"],"pt":"Está ventando lá fora. Leve um casaco!","e":"💨"},{"t":"fill","pre":"In summer it is","post":".","answer":"hot","options":["hot","cold","snowy"],"pt":"No verão faz calor.","e":"🌡️"},{"t":"fill","pre":"Look! It is","post":".","answer":"snowing","options":["snow","snowing","snowed"],"pt":"Olha! Está nevando.","e":"❄️"},{"t":"fill","pre":"What is the","post":"like today?","answer":"weather","options":["weather","whether","water"],"pt":"Como está o tempo hoje?","e":"🌦️"},{"t":"fill","pre":"It","post":"a lot in April.","answer":"rains","options":["rain","rains","raining"],"pt":"Chove muito em abril.","e":"🌧️"}]},
-{"id":"montar4","level":4,"title":"Monte sua rotina","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["I","wake","up","at","six"],"pt":"Eu acordo às seis.","e":"⏰","alts":["At six I wake up"]},{"t":"order","words":["She","goes","to","work","by","bus"],"pt":"Ela vai ao trabalho de ônibus.","e":"🚌"},{"t":"order","words":["We","eat","dinner","at","eight"],"pt":"Nós jantamos às oito.","e":"🍽️","alts":["At eight we eat dinner"]},{"t":"order","words":["Today","is","a","sunny","day"],"pt":"Hoje é um dia de sol.","e":"☀️"},{"t":"order","words":["It","rains","a","lot","in","winter"],"pt":"Chove muito no inverno.","e":"🌧️","alts":["In winter it rains a lot"]},{"t":"order","words":["On","Sunday","I","sleep","late"],"pt":"No domingo eu durmo até tarde.","e":"😴","alts":["I sleep late on Sunday"]},{"t":"order","words":["He","studies","English","every","day"],"pt":"Ele estuda inglês todo dia.","e":"📚","alts":["Every day he studies English"]},{"t":"order","words":["The","shop","opens","at","nine"],"pt":"A loja abre às nove.","e":"🏪","alts":["At nine the shop opens"]},{"t":"order","words":["My","birthday","is","in","June"],"pt":"Meu aniversário é em junho.","e":"🎂"},{"t":"order","words":["I","go","to","bed","at","ten","o'clock"],"pt":"Eu vou dormir às dez horas.","e":"🛏️","alts":["At ten o'clock I go to bed"]}]},
-{"id":"wh","level":5,"title":"What, where, who","icon":"❓","kind":"phrases","items":[{"t":"fill","pre":"","post":"is your name?","answer":"What","options":["What","Where","Who"],"pt":"Qual é o seu nome?","e":"🏷️"},{"t":"fill","pre":"","post":"do you live?","answer":"Where","options":["Where","When","Why"],"pt":"Onde você mora?","e":"🏠"},{"t":"fill","pre":"","post":"is that man?","answer":"Who","options":["Who","What","Where"],"pt":"Quem é aquele homem?","e":"🧑"},{"t":"fill","pre":"","post":"is your birthday?","answer":"When","options":["When","Where","How"],"pt":"Quando é o seu aniversário?","e":"🎂"},{"t":"fill","pre":"","post":"are you sad?","answer":"Why","options":["Why","Who","Which"],"pt":"Por que você está triste?","e":"😢"},{"t":"fill","pre":"","post":"are you?","answer":"How","options":["How","What","Where"],"pt":"Como você está?","e":"👋"},{"t":"fill","pre":"","post":"is your favorite color?","answer":"What","options":["What","Who","When"],"pt":"Qual é a sua cor favorita?","e":"🎨"},{"t":"fill","pre":"","post":"is the bank?","answer":"Where","options":["Where","Who","Why"],"pt":"Onde fica o banco?","e":"🏦"},{"t":"fill","pre":"","post":"is your teacher?","answer":"Who","options":["Who","Where","What"],"pt":"Quem é o seu professor?","e":"🧑‍🏫"},{"t":"fill","pre":"","post":"old are you?","answer":"How","options":["How","What","Who"],"pt":"Quantos anos você tem?","e":"🎈"}]},
-{"id":"isare","level":5,"title":"Is e are","icon":"🙋","kind":"phrases","items":[{"t":"fill","pre":"","post":"she a teacher?","answer":"Is","options":["Is","Are","Am"],"pt":"Ela é professora?","e":"🧑‍🏫"},{"t":"fill","pre":"","post":"you hungry?","answer":"Are","options":["Is","Are","Am"],"pt":"Você está com fome?","e":"🍽️"},{"t":"fill","pre":"","post":"he your brother?","answer":"Is","options":["Is","Are","Am"],"pt":"Ele é seu irmão?","e":"👦"},{"t":"fill","pre":"","post":"they at home?","answer":"Are","options":["Is","Are","Am"],"pt":"Eles estão em casa?","e":"🏠"},{"t":"fill","pre":"","post":"I late?","answer":"Am","options":["Is","Are","Am"],"pt":"Eu estou atrasado?","e":"⏰"},{"t":"fill","pre":"","post":"it cold today?","answer":"Is","options":["Is","Are","Am"],"pt":"Está frio hoje?","e":"🥶"},{"t":"fill","pre":"","post":"we ready?","answer":"Are","options":["Is","Are","Am"],"pt":"Nós estamos prontos?","e":"✅"},{"t":"fill","pre":"","post":"your mother at work?","answer":"Is","options":["Is","Are","Am"],"pt":"Sua mãe está no trabalho?","e":"💼"},{"t":"fill","pre":"","post":"the kids in the park?","answer":"Are","options":["Is","Are","Am"],"pt":"As crianças estão no parque?","e":"🏞️"},{"t":"fill","pre":"","post":"this your bag?","answer":"Is","options":["Is","Are","Am"],"pt":"Esta é a sua bolsa?","e":"👜"}]},
-{"id":"dodoes","level":5,"title":"Do e does","icon":"💬","kind":"phrases","items":[{"t":"fill","pre":"","post":"you like pizza?","answer":"Do","options":["Do","Does","Is"],"pt":"Você gosta de pizza?","e":"🍕"},{"t":"fill","pre":"","post":"she speak English?","answer":"Does","options":["Do","Does","Is"],"pt":"Ela fala inglês?","e":"🗣️"},{"t":"fill","pre":"","post":"they live here?","answer":"Do","options":["Do","Does","Are"],"pt":"Eles moram aqui?","e":"🏠"},{"t":"fill","pre":"","post":"he play soccer?","answer":"Does","options":["Do","Does","Is"],"pt":"Ele joga futebol?","e":"⚽"},{"t":"fill","pre":"","post":"we need a map?","answer":"Do","options":["Do","Does","Are"],"pt":"Nós precisamos de um mapa?","e":"🗺️"},{"t":"fill","pre":"","post":"your dog bark a lot?","answer":"Does","options":["Do","Does","Is"],"pt":"Seu cachorro late muito?","e":"🐕"},{"t":"fill","pre":"","post":"you have a pen?","answer":"Do","options":["Do","Does","Are"],"pt":"Você tem uma caneta?","e":"🖊️"},{"t":"fill","pre":"","post":"the bus stop here?","answer":"Does","options":["Do","Does","Is"],"pt":"O ônibus para aqui?","e":"🚌"},{"t":"fill","pre":"","post":"your parents work?","answer":"Do","options":["Do","Does","Is"],"pt":"Seus pais trabalham?","e":"💼"},{"t":"fill","pre":"","post":"Ana eat meat?","answer":"Does","options":["Do","Does","Is"],"pt":"A Ana come carne?","e":"🥩"}]},
-{"id":"can","level":5,"title":"Can: poder e saber","icon":"💪","kind":"phrases","items":[{"t":"fill","pre":"Can you","post":"?","answer":"swim","options":["swim","swims","swimming"],"pt":"Você sabe nadar?","e":"🏊"},{"t":"fill","pre":"I can","post":"very fast.","answer":"run","options":["run","runs","running"],"pt":"Eu consigo correr muito rápido.","e":"🏃"},{"t":"fill","pre":"She","post":"play the guitar.","answer":"can","options":["can","cans","is"],"pt":"Ela sabe tocar violão.","e":"🎸"},{"t":"fill","pre":"Can I","post":"a pen, please?","answer":"have","options":["have","has","having"],"pt":"Posso pegar uma caneta, por favor?","e":"🖊️"},{"t":"fill","pre":"Birds","post":"fly.","answer":"can","options":["can","cans","are"],"pt":"Pássaros sabem voar.","e":"🐦"},{"t":"fill","pre":"We can","post":"the door.","answer":"open","options":["open","opens","opening"],"pt":"Nós podemos abrir a porta.","e":"🚪"},{"t":"fill","pre":"Can she","post":"a car?","answer":"drive","options":["drive","drives","driving"],"pt":"Ela sabe dirigir um carro?","e":"🚗"},{"t":"fill","pre":"I cannot","post":"you.","answer":"hear","options":["hear","hears","hearing"],"pt":"Eu não consigo te ouvir.","e":"👂"},{"t":"fill","pre":"Can you help","post":"?","answer":"me","options":["I","me","my"],"pt":"Você pode me ajudar?","e":"🙏"},{"t":"fill","pre":"Fish can","post":", but they cannot walk.","answer":"swim","options":["swim","swims","swimming"],"pt":"Peixes sabem nadar, mas não podem andar.","e":"🐟"}]},
-{"id":"short","level":5,"title":"Respostas curtas","icon":"👍","kind":"phrases","items":[{"t":"fill","pre":"Are you a student? Yes, I","post":".","answer":"am","options":["am","is","are"],"pt":"Você é estudante? Sim, eu sou.","e":"🎓"},{"t":"fill","pre":"Is she happy? No, she","post":".","answer":"is not","options":["is not","are not","am not"],"pt":"Ela está feliz? Não, ela não está.","e":"😢"},{"t":"fill","pre":"Do you like coffee? Yes, I","post":".","answer":"do","options":["do","does","am"],"pt":"Você gosta de café? Sim, eu gosto.","e":"☕"},{"t":"fill","pre":"Does he work here? No, he","post":".","answer":"does not","options":["do not","does not","is not"],"pt":"Ele trabalha aqui? Não, ele não trabalha.","e":"💼"},{"t":"fill","pre":"Are they at home? Yes, they","post":".","answer":"are","options":["am","is","are"],"pt":"Eles estão em casa? Sim, estão.","e":"🏠"},{"t":"fill","pre":"Can you swim? Yes, I","post":".","answer":"can","options":["can","do","am"],"pt":"Você sabe nadar? Sim, eu sei.","e":"🏊"},{"t":"fill","pre":"Is it cold? Yes, it","post":".","answer":"is","options":["am","is","does"],"pt":"Está frio? Sim, está.","e":"🥶"},{"t":"fill","pre":"Do they have a car? No, they","post":".","answer":"do not","options":["do not","does not","are not"],"pt":"Eles têm carro? Não, não têm.","e":"🚗"},{"t":"fill","pre":"Can he drive? No, he","post":".","answer":"cannot","options":["cannot","does not","is not"],"pt":"Ele sabe dirigir? Não, não sabe.","e":"🚗"},{"t":"fill","pre":"Are you tired? Yes, I","post":".","answer":"am","options":["am","is","are"],"pt":"Você está cansado? Sim, estou.","e":"😴"}]},
-{"id":"familia","level":5,"title":"Família","icon":"👪","kind":"words","words":[{"en":"mother","pt":"mãe","e":""},{"en":"father","pt":"pai","e":""},{"en":"sister","pt":"irmã","e":""},{"en":"brother","pt":"irmão","e":""},{"en":"grandmother","pt":"avó","e":""},{"en":"grandfather","pt":"avô","e":""},{"en":"aunt","pt":"tia","e":""},{"en":"uncle","pt":"tio","e":""},{"en":"cousin","pt":"primo(a)","e":""},{"en":"parents","pt":"pais","e":""}]},
-{"id":"howmany","level":5,"title":"How many e how much","icon":"🔢","kind":"phrases","items":[{"t":"fill","pre":"","post":"apples do you have?","answer":"How many","options":["How much","How many","How old"],"pt":"Quantas maçãs você tem?","e":"🍎"},{"t":"fill","pre":"","post":"is this shirt?","answer":"How much","options":["How much","How many","How long"],"pt":"Quanto custa esta camisa?","e":"👕"},{"t":"fill","pre":"","post":"people are in the room?","answer":"How many","options":["How much","How many","How far"],"pt":"Quantas pessoas estão na sala?","e":"👥"},{"t":"fill","pre":"","post":"milk do you want?","answer":"How much","options":["How much","How many","How old"],"pt":"Quanto leite você quer?","e":"🥛"},{"t":"fill","pre":"","post":"brothers do you have?","answer":"How many","options":["How much","How many","Who"],"pt":"Quantos irmãos você tem?","e":"👦"},{"t":"fill","pre":"","post":"is a ticket?","answer":"How much","options":["How much","How many","How often"],"pt":"Quanto custa um ingresso?","e":"🎫"},{"t":"fill","pre":"","post":"is your house from here?","answer":"How far","options":["How far","How old","How many"],"pt":"A que distância fica a sua casa daqui?","e":"📍"},{"t":"fill","pre":"","post":"is your sister?","answer":"How old","options":["How old","How much","How many"],"pt":"Quantos anos tem a sua irmã?","e":"👧"},{"t":"fill","pre":"","post":"books are on the shelf?","answer":"How many","options":["How much","How many","How far"],"pt":"Quantos livros há na prateleira?","e":"📚"},{"t":"fill","pre":"","post":"time do you have?","answer":"How much","options":["How much","How many","How old"],"pt":"Quanto tempo você tem?","e":"⏰"}]},
-{"id":"perg-d","level":5,"title":"Perguntas (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"","post":"is your phone number?","answer":"What","pt":"Qual é o seu número de telefone?","e":"📞"},{"t":"fill","mode":"type","pre":"","post":"are you from?","answer":"Where","pt":"De onde você é?","e":"🌎"},{"t":"fill","mode":"type","pre":"","post":"is she? She is my sister.","answer":"Who","pt":"Quem é ela? Ela é minha irmã.","e":"👧"},{"t":"fill","mode":"type","pre":"","post":"do you get up? At six.","answer":"When","pt":"Quando você acorda? Às seis.","e":"⏰","alt":["what time"]},{"t":"fill","mode":"type","pre":"","post":"are you crying?","answer":"Why","pt":"Por que você está chorando?","e":"😢"},{"t":"fill","mode":"type","pre":"","post":"are you today? I am fine.","answer":"How","pt":"Como você está hoje? Estou bem.","e":"😊"},{"t":"fill","mode":"type","pre":"Do you","post":"English?","answer":"speak","pt":"Você fala inglês?","e":"🗣️"},{"t":"fill","mode":"type","pre":"Does he","post":"a car?","answer":"have","pt":"Ele tem um carro?","e":"🚗"},{"t":"fill","mode":"type","pre":"Can you","post":"me?","answer":"help","pt":"Você pode me ajudar?","e":"🙏"},{"t":"fill","mode":"type","pre":"","post":"is the bathroom?","answer":"Where","pt":"Onde fica o banheiro?","e":"🚻"}]},
-{"id":"montar5","level":5,"title":"Monte perguntas","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["What","is","your","name"],"pt":"Qual é o seu nome?","e":"🏷️"},{"t":"order","words":["Where","do","you","live"],"pt":"Onde você mora?","e":"🏠"},{"t":"order","words":["How","old","are","you"],"pt":"Quantos anos você tem?","e":"🎂"},{"t":"order","words":["Do","you","like","pizza"],"pt":"Você gosta de pizza?","e":"🍕"},{"t":"order","words":["Is","she","your","sister"],"pt":"Ela é sua irmã?","e":"👧"},{"t":"order","words":["Can","you","help","me"],"pt":"Você pode me ajudar?","e":"🙏"},{"t":"order","words":["Who","is","that","man"],"pt":"Quem é aquele homem?","e":"👨"},{"t":"order","words":["Are","you","ready"],"pt":"Você está pronto?","e":"✅"},{"t":"order","words":["Does","he","speak","English"],"pt":"Ele fala inglês?","e":"🗣️"},{"t":"order","words":["How","much","is","this"],"pt":"Quanto custa isto?","e":"💲"}]},
-{"id":"montar5b","level":5,"title":"Perguntas longas","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["What","time","do","you","wake","up"],"pt":"A que horas você acorda?","e":"⏰"},{"t":"order","words":["Where","is","the","nearest","bank"],"pt":"Onde fica o banco mais próximo?","e":"🏦"},{"t":"order","words":["Do","you","have","any","brothers","or","sisters"],"pt":"Você tem irmãos ou irmãs?","e":"👫"},{"t":"order","words":["How","many","books","do","you","have"],"pt":"Quantos livros você tem?","e":"📚"},{"t":"order","words":["Can","I","have","a","glass","of","water"],"pt":"Posso tomar um copo de água?","e":"💧"},{"t":"order","words":["Why","are","you","so","tired","today"],"pt":"Por que você está tão cansado hoje?","e":"😴"},{"t":"order","words":["What","is","your","favorite","food"],"pt":"Qual é a sua comida favorita?","e":"🍕"},{"t":"order","words":["Does","your","mother","work","here"],"pt":"A sua mãe trabalha aqui?","e":"💼"},{"t":"order","words":["Who","is","your","best","friend"],"pt":"Quem é o seu melhor amigo?","e":"🤝"},{"t":"order","words":["Where","do","your","parents","live"],"pt":"Onde seus pais moram?","e":"🏠"}]},
-{"id":"waswere","level":6,"title":"Was e were","icon":"⏪","kind":"phrases","items":[{"t":"fill","pre":"I","post":"at home yesterday.","answer":"was","options":["was","were","am"],"pt":"Eu estava em casa ontem.","e":"🏠"},{"t":"fill","pre":"She","post":"happy last night.","answer":"was","options":["was","were","is"],"pt":"Ela estava feliz ontem à noite.","e":"😊"},{"t":"fill","pre":"They","post":"at school on Monday.","answer":"were","options":["was","were","are"],"pt":"Eles estavam na escola na segunda.","e":"🏫"},{"t":"fill","pre":"We","post":"very tired.","answer":"were","options":["was","were","are"],"pt":"Nós estávamos muito cansados.","e":"😴"},{"t":"fill","pre":"It","post":"a cold day.","answer":"was","options":["was","were","is"],"pt":"Foi um dia frio.","e":"🥶"},{"t":"fill","pre":"You","post":"late for class.","answer":"were","options":["was","were","are"],"pt":"Você estava atrasado para a aula.","e":"⏰"},{"t":"fill","pre":"He","post":"a student in 2010.","answer":"was","options":["was","were","is"],"pt":"Ele era estudante em 2010.","e":"🎓"},{"t":"fill","pre":"The kids","post":"in the park.","answer":"were","options":["was","were","are"],"pt":"As crianças estavam no parque.","e":"🏞️"},{"t":"fill","pre":"The movie","post":"great!","answer":"was","options":["was","were","is"],"pt":"O filme foi ótimo!","e":"🎬"},{"t":"fill","pre":"Where","post":"you last night?","answer":"were","options":["was","were","are"],"pt":"Onde você estava ontem à noite?","e":"🌙"}]},
-{"id":"regular","level":6,"title":"Passado com -ed","icon":"📜","kind":"phrases","items":[{"t":"fill","pre":"Yesterday I","post":"soccer.","answer":"played","options":["play","played","plays"],"pt":"Ontem eu joguei futebol.","e":"⚽"},{"t":"fill","pre":"She","post":"the door.","answer":"opened","options":["open","opened","opens"],"pt":"Ela abriu a porta.","e":"🚪"},{"t":"fill","pre":"We","post":"a movie last night.","answer":"watched","options":["watch","watched","watches"],"pt":"Nós assistimos a um filme ontem à noite.","e":"🎬"},{"t":"fill","pre":"He","post":"to music.","answer":"listened","options":["listen","listened","listens"],"pt":"Ele escutou música.","e":"🎧"},{"t":"fill","pre":"They","post":"in Brazil in 2020.","answer":"lived","options":["live","lived","lives"],"pt":"Eles moraram no Brasil em 2020.","e":"🌎"},{"t":"fill","pre":"I","post":"my room yesterday.","answer":"cleaned","options":["clean","cleaned","cleans"],"pt":"Eu limpei meu quarto ontem.","e":"🧹"},{"t":"fill","pre":"She","post":"a cake.","answer":"baked","options":["bake","baked","bakes"],"pt":"Ela assou um bolo.","e":"🎂"},{"t":"fill","pre":"We","post":"the bus.","answer":"missed","options":["miss","missed","misses"],"pt":"Nós perdemos o ônibus.","e":"🚌"},{"t":"fill","pre":"The baby","post":"all night.","answer":"cried","options":["cry","cried","cryed"],"pt":"O bebê chorou a noite toda.","e":"👶"},{"t":"fill","pre":"He","post":"his homework.","answer":"finished","options":["finish","finished","finishs"],"pt":"Ele terminou o dever de casa.","e":"📝"}]},
-{"id":"irr1","level":6,"title":"Passado irregular 1","icon":"🔀","kind":"phrases","items":[{"t":"fill","pre":"Yesterday I","post":"to school.","answer":"went","options":["go","went","goed"],"pt":"Ontem eu fui para a escola.","e":"🏫"},{"t":"fill","pre":"She","post":"an apple.","answer":"ate","options":["eat","ate","eated"],"pt":"Ela comeu uma maçã.","e":"🍎"},{"t":"fill","pre":"We","post":"a big dog.","answer":"saw","options":["see","saw","seed"],"pt":"Nós vimos um cachorro grande.","e":"🐕"},{"t":"fill","pre":"He","post":"a new car.","answer":"bought","options":["buy","bought","buyed"],"pt":"Ele comprou um carro novo.","e":"🚗"},{"t":"fill","pre":"I","post":"my keys.","answer":"lost","options":["lose","lost","losed"],"pt":"Eu perdi minhas chaves.","e":"🔑"},{"t":"fill","pre":"They","post":"to the beach.","answer":"came","options":["come","came","comed"],"pt":"Eles vieram para a praia.","e":"🏖️"},{"t":"fill","pre":"She","post":"a letter.","answer":"wrote","options":["write","wrote","writed"],"pt":"Ela escreveu uma carta.","e":"✉️"},{"t":"fill","pre":"I","post":"water this morning.","answer":"drank","options":["drink","drank","drinked"],"pt":"Eu bebi água esta manhã.","e":"💧"},{"t":"fill","pre":"He","post":"me a gift.","answer":"gave","options":["give","gave","gived"],"pt":"Ele me deu um presente.","e":"🎁"},{"t":"fill","pre":"We","post":"a great time.","answer":"had","options":["have","had","haved"],"pt":"Nós nos divertimos muito.","e":"🎉"}]},
-{"id":"irr2","level":6,"title":"Passado irregular 2","icon":"🔁","kind":"phrases","items":[{"t":"fill","pre":"She","post":"a beautiful song.","answer":"sang","options":["sing","sang","singed"],"pt":"Ela cantou uma linda música.","e":"🎤"},{"t":"fill","pre":"He","post":"very fast.","answer":"ran","options":["run","ran","runned"],"pt":"Ele correu muito rápido.","e":"🏃"},{"t":"fill","pre":"Last week I","post":"a good book.","answer":"read","options":["read","readed","reads"],"pt":"Semana passada eu li um bom livro.","e":"📖"},{"t":"fill","pre":"They","post":"the game.","answer":"won","options":["win","won","winned"],"pt":"Eles ganharam o jogo.","e":"🏆"},{"t":"fill","pre":"We","post":"a taxi.","answer":"took","options":["take","took","taked"],"pt":"Nós pegamos um táxi.","e":"🚕"},{"t":"fill","pre":"She","post":"me the truth.","answer":"told","options":["tell","told","telled"],"pt":"Ela me contou a verdade.","e":"🗣️"},{"t":"fill","pre":"I","post":"a cup of tea.","answer":"made","options":["make","made","maked"],"pt":"Eu fiz uma xícara de chá.","e":"🍵"},{"t":"fill","pre":"He","post":"on the sofa.","answer":"slept","options":["sleep","slept","sleeped"],"pt":"Ele dormiu no sofá.","e":"🛋️"},{"t":"fill","pre":"The bird","post":"away.","answer":"flew","options":["fly","flew","flied"],"pt":"O pássaro voou para longe.","e":"🐦"},{"t":"fill","pre":"I","post":"up at six.","answer":"woke","options":["wake","woke","waked"],"pt":"Eu acordei às seis.","e":"⏰"}]},
-{"id":"pas-d","level":6,"title":"Passado (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"Yesterday I","post":"(go) to the market.","answer":"went","pt":"Ontem eu fui ao mercado.","e":"🛒"},{"t":"fill","mode":"type","pre":"She","post":"(eat) a sandwich.","answer":"ate","pt":"Ela comeu um sanduíche.","e":"🥪"},{"t":"fill","mode":"type","pre":"We","post":"(play) in the park.","answer":"played","pt":"Nós brincamos no parque.","e":"🏞️"},{"t":"fill","mode":"type","pre":"He","post":"(see) a rainbow.","answer":"saw","pt":"Ele viu um arco-íris.","e":"🌈"},{"t":"fill","mode":"type","pre":"They","post":"(buy) new shoes.","answer":"bought","pt":"Eles compraram sapatos novos.","e":"👟"},{"t":"fill","mode":"type","pre":"I","post":"(write) an email.","answer":"wrote","pt":"Eu escrevi um e-mail.","e":"📧"},{"t":"fill","mode":"type","pre":"She","post":"(watch) TV last night.","answer":"watched","pt":"Ela assistiu TV ontem à noite.","e":"📺"},{"t":"fill","mode":"type","pre":"We","post":"(have) pizza for dinner.","answer":"had","pt":"Nós comemos pizza no jantar.","e":"🍕"},{"t":"fill","mode":"type","pre":"He","post":"(drink) all the milk.","answer":"drank","pt":"Ele bebeu todo o leite.","e":"🥛"},{"t":"fill","mode":"type","pre":"I","post":"(clean) the house.","answer":"cleaned","pt":"Eu limpei a casa.","e":"🧹"}]},
-{"id":"did","level":6,"title":"Did: perguntas","icon":"❓","kind":"phrases","items":[{"t":"fill","pre":"","post":"you go to school yesterday?","answer":"Did","options":["Did","Do","Does"],"pt":"Você foi à escola ontem?","e":"🏫"},{"t":"fill","pre":"","post":"she call you last night?","answer":"Did","options":["Did","Do","Does"],"pt":"Ela ligou para você ontem à noite?","e":"📞"},{"t":"fill","pre":"","post":"they eat lunch?","answer":"Did","options":["Did","Do","Does"],"pt":"Eles almoçaram?","e":"🍽️"},{"t":"fill","pre":"Did you","post":"the movie?","answer":"like","options":["like","liked","likes"],"pt":"Você gostou do filme?","e":"🎬"},{"t":"fill","pre":"Did he","post":"the door?","answer":"close","options":["close","closed","closes"],"pt":"Ele fechou a porta?","e":"🚪"},{"t":"fill","pre":"Where did you","post":"last summer?","answer":"go","options":["go","went","goes"],"pt":"Para onde você foi no verão passado?","e":"🏖️"},{"t":"fill","pre":"What did she","post":"for breakfast?","answer":"eat","options":["eat","ate","eats"],"pt":"O que ela comeu no café da manhã?","e":"🥞"},{"t":"fill","pre":"","post":"you see the game?","answer":"Did","options":["Did","Were","Do"],"pt":"Você viu o jogo?","e":"⚽"},{"t":"fill","pre":"When did they","post":"home?","answer":"arrive","options":["arrive","arrived","arrives"],"pt":"Quando eles chegaram em casa?","e":"🏠"},{"t":"fill","pre":"Did we","post":"the keys?","answer":"lose","options":["lose","lost","loses"],"pt":"A gente perdeu as chaves?","e":"🔑"}]},
-{"id":"neg","level":6,"title":"Passado negativo","icon":"🚫","kind":"phrases","items":[{"t":"fill","pre":"I","post":"not go to school yesterday.","answer":"did","options":["did","do","was"],"pt":"Eu não fui à escola ontem.","e":"🏫"},{"t":"fill","pre":"She did not","post":"the door.","answer":"open","options":["open","opened","opens"],"pt":"Ela não abriu a porta.","e":"🚪"},{"t":"fill","pre":"We","post":"not see the movie.","answer":"did","options":["did","do","were"],"pt":"Nós não vimos o filme.","e":"🎬"},{"t":"fill","pre":"He did not","post":"lunch.","answer":"eat","options":["eat","ate","eaten"],"pt":"Ele não almoçou.","e":"🍽️"},{"t":"fill","pre":"They did not","post":"to the party.","answer":"come","options":["come","came","comes"],"pt":"Eles não vieram à festa.","e":"🎉"},{"t":"fill","pre":"I was","post":"at home.","answer":"not","options":["not","no","did"],"pt":"Eu não estava em casa.","e":"🏠"},{"t":"fill","pre":"It was","post":"a good day.","answer":"not","options":["not","no","did"],"pt":"Não foi um bom dia.","e":"😕"},{"t":"fill","pre":"You","post":"not call me.","answer":"did","options":["did","were","do"],"pt":"Você não me ligou.","e":"📞"},{"t":"fill","pre":"She did not","post":"the answer.","answer":"know","options":["know","knew","knows"],"pt":"Ela não sabia a resposta.","e":"❓"},{"t":"fill","pre":"The bus","post":"not stop here.","answer":"did","options":["did","was","does"],"pt":"O ônibus não parou aqui.","e":"🚌"}]},
-{"id":"ago","level":6,"title":"Ontem e atrás","icon":"🕰️","kind":"phrases","items":[{"t":"fill","pre":"I went to the beach","post":".","answer":"yesterday","options":["yesterday","tomorrow","now"],"pt":"Eu fui à praia ontem.","e":"🏖️"},{"t":"fill","pre":"We traveled","post":"week.","answer":"last","options":["last","next","this"],"pt":"Nós viajamos semana passada.","e":"✈️"},{"t":"fill","pre":"She called me two days","post":".","answer":"ago","options":["ago","before","last"],"pt":"Ela me ligou há dois dias.","e":"📞"},{"t":"fill","pre":"","post":"Sunday I visited my aunt.","answer":"Last","options":["Last","Next","Ago"],"pt":"No domingo passado eu visitei minha tia.","e":"👵"},{"t":"fill","pre":"I saw him","post":"night.","answer":"last","options":["last","next","ago"],"pt":"Eu o vi na noite passada.","e":"🌙"},{"t":"fill","pre":"They moved here five years","post":".","answer":"ago","options":["ago","last","before"],"pt":"Eles se mudaram para cá há cinco anos.","e":"🏠"},{"t":"fill","pre":"My birthday was","post":".","answer":"yesterday","options":["yesterday","tomorrow","next"],"pt":"Meu aniversário foi ontem.","e":"🎂"},{"t":"fill","pre":"We had a test","post":"morning.","answer":"this","options":["this","last","ago"],"pt":"Nós tivemos uma prova esta manhã.","e":"📝"},{"t":"fill","pre":"She was a baby ten years","post":".","answer":"ago","options":["ago","last","yesterday"],"pt":"Ela era um bebê há dez anos.","e":"👶"},{"t":"fill","pre":"He called me","post":"morning.","answer":"yesterday","options":["yesterday","tomorrow","next"],"pt":"Ele me ligou ontem de manhã.","e":"☎️"}]},
-{"id":"montar6","level":6,"title":"Conte o que passou","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["I","went","to","the","market"],"pt":"Eu fui ao mercado.","e":"🛒"},{"t":"order","words":["She","ate","an","apple"],"pt":"Ela comeu uma maçã.","e":"🍎"},{"t":"order","words":["We","watched","a","movie","yesterday"],"pt":"Nós assistimos a um filme ontem.","e":"🎬","alts":["Yesterday we watched a movie"]},{"t":"order","words":["He","bought","a","new","phone"],"pt":"Ele comprou um celular novo.","e":"📱"},{"t":"order","words":["They","were","at","home"],"pt":"Eles estavam em casa.","e":"🏠"},{"t":"order","words":["I","did","not","see","her"],"pt":"Eu não a vi.","e":"👀"},{"t":"order","words":["Did","you","like","the","food"],"pt":"Você gostou da comida?","e":"🍽️"},{"t":"order","words":["She","was","very","happy"],"pt":"Ela estava muito feliz.","e":"😊"},{"t":"order","words":["We","played","soccer","on","Sunday"],"pt":"Nós jogamos futebol no domingo.","e":"⚽","alts":["On Sunday we played soccer"]},{"t":"order","words":["He","called","me","last","night"],"pt":"Ele me ligou ontem à noite.","e":"📞","alts":["Last night he called me"]}]},
-{"id":"montar6b","level":6,"title":"Histórias curtas","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["Yesterday","I","went","to","the","beach","with","friends"],"pt":"Ontem eu fui à praia com amigos.","e":"🏖️","alts":["I went to the beach with friends yesterday"]},{"t":"order","words":["She","lost","her","keys","on","the","bus"],"pt":"Ela perdeu as chaves no ônibus.","e":"🔑"},{"t":"order","words":["We","did","not","have","class","last","Friday"],"pt":"Nós não tivemos aula na sexta passada.","e":"🏫","alts":["Last Friday we did not have class"]},{"t":"order","words":["My","father","cooked","dinner","for","us"],"pt":"Meu pai cozinhou o jantar para nós.","e":"🍳"},{"t":"order","words":["They","traveled","to","Rio","two","years","ago"],"pt":"Eles viajaram para o Rio há dois anos.","e":"✈️","alts":["Two years ago they traveled to Rio"]},{"t":"order","words":["Did","you","read","the","book","last","week"],"pt":"Você leu o livro semana passada?","e":"📖"},{"t":"order","words":["He","was","tired","because","he","worked","all","day"],"pt":"Ele estava cansado porque trabalhou o dia todo.","e":"😴"},{"t":"order","words":["I","wrote","a","letter","to","my","friend"],"pt":"Eu escrevi uma carta para meu amigo.","e":"✉️"},{"t":"order","words":["The","children","slept","after","the","party"],"pt":"As crianças dormiram depois da festa.","e":"🎉","alts":["After the party the children slept"]},{"t":"order","words":["We","saw","a","rainbow","after","the","rain"],"pt":"Nós vimos um arco-íris depois da chuva.","e":"🌈","alts":["After the rain we saw a rainbow"]}]},
-{"id":"cidade","level":7,"title":"Na cidade","icon":"🏙️","kind":"words","words":[{"en":"hospital","pt":"hospital","e":"🏥"},{"en":"school","pt":"escola","e":"🏫"},{"en":"bank","pt":"banco","e":"🏦"},{"en":"hotel","pt":"hotel","e":"🏨"},{"en":"church","pt":"igreja","e":"⛪"},{"en":"supermarket","pt":"supermercado","e":"🛒"},{"en":"restaurant","pt":"restaurante","e":"🍽️"},{"en":"park","pt":"parque","e":"🏞️"},{"en":"library","pt":"biblioteca","e":"📚"},{"en":"beach","pt":"praia","e":"🏖️"}]},
-{"id":"viagem","level":7,"title":"Na viagem","icon":"🧳","kind":"words","words":[{"en":"passport","pt":"passaporte","e":"🛂"},{"en":"suitcase","pt":"mala","e":"🧳"},{"en":"ticket","pt":"passagem","e":"🎫"},{"en":"map","pt":"mapa","e":"🗺️"},{"en":"camera","pt":"câmera","e":"📷"},{"en":"airport","pt":"aeroporto","e":"🛫"},{"en":"bridge","pt":"ponte","e":"🌉"},{"en":"tent","pt":"barraca","e":"⛺"},{"en":"backpack","pt":"mochila","e":"🎒"},{"en":"taxi","pt":"táxi","e":"🚕"}]},
-{"id":"rest","level":7,"title":"No restaurante","icon":"🍽️","kind":"words","words":[{"en":"menu","pt":"cardápio","e":"📋"},{"en":"cutlery","pt":"talheres","e":"🍴"},{"en":"spoon","pt":"colher","e":"🥄"},{"en":"glass","pt":"copo","e":"🥛"},{"en":"salad","pt":"salada","e":"🥗"},{"en":"soup","pt":"sopa","e":"🍲"},{"en":"dessert","pt":"sobremesa","e":"🍰"},{"en":"bill","pt":"conta","e":"🧾"},{"en":"burger","pt":"hambúrguer","e":"🍔"},{"en":"juice","pt":"suco","e":"🧃"}]},
-{"id":"dir","level":7,"title":"Direções","icon":"🧭","kind":"phrases","items":[{"t":"fill","pre":"Turn","post":"at the corner.","answer":"left","options":["left","right","straight"],"pt":"Vire à esquerda na esquina.","e":"⬅️"},{"t":"fill","pre":"Turn","post":"at the bank.","answer":"right","options":["left","right","back"],"pt":"Vire à direita no banco.","e":"➡️"},{"t":"fill","pre":"Go","post":"for two blocks.","answer":"straight","options":["straight","round","up"],"pt":"Siga em frente por duas quadras.","e":"⬆️"},{"t":"fill","pre":"The hotel is","post":"to the park.","answer":"next","options":["next","between","under"],"pt":"O hotel fica ao lado do parque.","e":"🏨"},{"t":"fill","pre":"The school is","post":"from the church.","answer":"far","options":["far","next","behind"],"pt":"A escola fica longe da igreja.","e":"🏫"},{"t":"fill","pre":"The bank is","post":"the supermarket and the park.","answer":"between","options":["between","behind","from"],"pt":"O banco fica entre o supermercado e o parque.","e":"🏦"},{"t":"fill","pre":"The library is","post":"the school.","answer":"behind","options":["behind","between","next"],"pt":"A biblioteca fica atrás da escola.","e":"📚"},{"t":"fill","pre":"The park is","post":"the hotel.","answer":"in front of","options":["in front of","between","far"],"pt":"O parque fica em frente ao hotel.","e":"🏞️"},{"t":"fill","pre":"Where is the airport? It is","post":"here.","answer":"near","options":["near","between","behind"],"pt":"Onde fica o aeroporto? Fica perto daqui.","e":"🛫"},{"t":"fill","pre":"Cross the","post":"and turn left.","answer":"street","options":["street","corner","map"],"pt":"Atravesse a rua e vire à esquerda.","e":"🚶"}]},
-{"id":"compras","level":7,"title":"Compras","icon":"🛍️","kind":"phrases","items":[{"t":"fill","pre":"How","post":"is this shirt?","answer":"much","options":["much","many","old"],"pt":"Quanto custa esta camisa?","e":"👕"},{"t":"fill","pre":"It","post":"ten dollars.","answer":"costs","options":["cost","costs","costing"],"pt":"Custa dez dólares.","e":"💵"},{"t":"fill","pre":"I would like to","post":"these shoes.","answer":"buy","options":["buy","bought","buys"],"pt":"Eu gostaria de comprar estes sapatos.","e":"👟"},{"t":"fill","pre":"Can I pay by","post":"?","answer":"card","options":["card","cart","cars"],"pt":"Posso pagar com cartão?","e":"💳"},{"t":"fill","pre":"Do you have this in a bigger","post":"?","answer":"size","options":["size","sale","shop"],"pt":"Você tem isso em um tamanho maior?","e":"📏"},{"t":"fill","pre":"It is too","post":". Do you have a cheaper one?","answer":"expensive","options":["expensive","cheap","small"],"pt":"É caro demais. Você tem um mais barato?","e":"💸"},{"t":"fill","pre":"The store is","post":"on Sundays.","answer":"closed","options":["closed","close","closing"],"pt":"A loja fica fechada aos domingos.","e":"🏪"},{"t":"fill","pre":"I am just","post":", thank you.","answer":"looking","options":["looking","look","looked"],"pt":"Estou só olhando, obrigado.","e":"👀"},{"t":"fill","pre":"Here is your","post":".","answer":"change","options":["change","changes","changed"],"pt":"Aqui está o seu troco.","e":"🪙"},{"t":"fill","pre":"Can I try it","post":"?","answer":"on","options":["on","in","at"],"pt":"Posso experimentar isto?","e":"👗"}]},
-{"id":"pedir","level":7,"title":"Pedindo comida","icon":"🍰","kind":"phrases","items":[{"t":"fill","pre":"I would like a","post":"of water, please.","answer":"glass","options":["glass","plate","fork"],"pt":"Eu gostaria de um copo de água, por favor.","e":"🥛"},{"t":"fill","pre":"Can I see the","post":", please?","answer":"menu","options":["menu","bill","map"],"pt":"Posso ver o cardápio, por favor?","e":"📋"},{"t":"fill","pre":"I would","post":"a coffee, please.","answer":"like","options":["like","likes","liking"],"pt":"Eu gostaria de um café, por favor.","e":"☕"},{"t":"fill","pre":"The","post":", please.","answer":"bill","options":["bill","menu","salad"],"pt":"A conta, por favor.","e":"🧾"},{"t":"fill","pre":"Careful! The soup is very","post":".","answer":"hot","options":["hot","hit","hat"],"pt":"Cuidado! A sopa está muito quente.","e":"🍲"},{"t":"fill","pre":"For dessert, I would like a piece of","post":".","answer":"cake","options":["cake","cakes","cooking"],"pt":"De sobremesa, eu gostaria de um pedaço de bolo.","e":"🍰"},{"t":"fill","pre":"Do you have","post":"vegetarian options?","answer":"any","options":["any","an","a"],"pt":"Você tem opções vegetarianas?","e":"🥗"},{"t":"fill","pre":"A table for","post":", please.","answer":"two","options":["two","too","to"],"pt":"Uma mesa para dois, por favor.","e":"🪑"},{"t":"fill","pre":"Can we have some more","post":"?","answer":"water","options":["water","waters","waterly"],"pt":"Podemos pedir mais água?","e":"💧"},{"t":"fill","pre":"It was delicious. Thank","post":"!","answer":"you","options":["you","your","yours"],"pt":"Estava delicioso. Obrigado!","e":"😋"}]},
-{"id":"lugares-d","level":7,"title":"Lugares (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"You can buy bread at the","post":".","answer":"supermarket","pt":"Você pode comprar pão no supermercado.","e":"🛒","alt":["bakery","market","store","shop"]},{"t":"fill","mode":"type","pre":"We sleep in a","post":"when we travel.","answer":"hotel","pt":"Nós dormimos em um hotel quando viajamos.","e":"🏨"},{"t":"fill","mode":"type","pre":"A doctor works in a","post":".","answer":"hospital","pt":"Um médico trabalha em um hospital.","e":"🏥"},{"t":"fill","mode":"type","pre":"Children study at","post":".","answer":"school","pt":"Crianças estudam na escola.","e":"🏫"},{"t":"fill","mode":"type","pre":"We borrow books from the","post":".","answer":"library","pt":"Nós pegamos livros emprestados na biblioteca.","e":"📚"},{"t":"fill","mode":"type","pre":"You need a","post":"to travel to another country.","answer":"passport","pt":"Você precisa de um passaporte para viajar para outro país.","e":"🛂"},{"t":"fill","mode":"type","pre":"We swim and play on the","post":".","answer":"beach","pt":"Nós nadamos e brincamos na praia.","e":"🏖️"},{"t":"fill","mode":"type","pre":"Planes arrive at the","post":".","answer":"airport","pt":"Aviões chegam ao aeroporto.","e":"🛫"},{"t":"fill","mode":"type","pre":"I keep my money in the","post":".","answer":"bank","pt":"Eu guardo meu dinheiro no banco.","e":"🏦"},{"t":"fill","mode":"type","pre":"We walk and relax in the","post":".","answer":"park","pt":"Nós caminhamos e relaxamos no parque.","e":"🏞️"}]},
-{"id":"viajar-d","level":7,"title":"Viajar (digite)","icon":"🛂","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"Do you have your","post":"?","answer":"passport","pt":"Você está com o seu passaporte?","e":"🛂"},{"t":"fill","mode":"type","pre":"I need to buy a plane","post":".","answer":"ticket","pt":"Eu preciso comprar uma passagem de avião.","e":"🎫"},{"t":"fill","mode":"type","pre":"She packs her","post":"for the trip.","answer":"suitcase","pt":"Ela arruma a mala para a viagem.","e":"🧳","alt":["bag","backpack"]},{"t":"fill","mode":"type","pre":"We use a","post":"to find the way.","answer":"map","pt":"Nós usamos um mapa para achar o caminho.","e":"🗺️"},{"t":"fill","mode":"type","pre":"The plane","post":"at ten.","answer":"leaves","pt":"O avião sai às dez.","e":"✈️","alt":["departs"]},{"t":"fill","mode":"type","pre":"I take photos with my","post":".","answer":"camera","pt":"Eu tiro fotos com a minha câmera.","e":"📷","alt":["phone"]},{"t":"fill","mode":"type","pre":"Where is the","post":"station?","answer":"train","pt":"Onde fica a estação de trem?","e":"🚆"},{"t":"fill","mode":"type","pre":"We want to","post":"a car for three days.","answer":"rent","pt":"Nós queremos alugar um carro por três dias.","e":"🚗"},{"t":"fill","mode":"type","pre":"I am going on","post":"next week.","answer":"vacation","pt":"Eu vou de férias na semana que vem.","e":"🌴","alt":["holiday"]},{"t":"fill","mode":"type","pre":"The hotel has a nice","post":".","answer":"pool","pt":"O hotel tem uma piscina bonita.","e":"🏊"}]},
-{"id":"montar7","level":7,"title":"Monte a viagem","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["Where","is","the","nearest","hotel"],"pt":"Onde fica o hotel mais próximo?","e":"🏨"},{"t":"order","words":["I","need","a","map","of","the","city"],"pt":"Eu preciso de um mapa da cidade.","e":"🗺️"},{"t":"order","words":["The","airport","is","far","from","here"],"pt":"O aeroporto fica longe daqui.","e":"🛫"},{"t":"order","words":["Can","you","help","me","please"],"pt":"Você pode me ajudar, por favor?","e":"🙏"},{"t":"order","words":["I","have","a","reservation","for","two"],"pt":"Eu tenho uma reserva para dois.","e":"📅"},{"t":"order","words":["Turn","left","at","the","bank"],"pt":"Vire à esquerda no banco.","e":"⬅️"},{"t":"order","words":["We","love","traveling","by","train"],"pt":"Nós amamos viajar de trem.","e":"🚆"},{"t":"order","words":["The","beach","is","near","the","hotel"],"pt":"A praia fica perto do hotel.","e":"🏖️"},{"t":"order","words":["How","much","is","the","ticket"],"pt":"Quanto custa a passagem?","e":"🎫"},{"t":"order","words":["My","suitcase","is","very","heavy"],"pt":"Minha mala é muito pesada.","e":"🧳"}]},
-{"id":"montar7b","level":7,"title":"Monte o pedido","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["I","would","like","a","table","for","two"],"pt":"Eu gostaria de uma mesa para dois.","e":"🪑"},{"t":"order","words":["Can","I","see","the","menu","please"],"pt":"Posso ver o cardápio, por favor?","e":"📋"},{"t":"order","words":["The","soup","is","very","hot"],"pt":"A sopa está muito quente.","e":"🍲"},{"t":"order","words":["I","want","a","salad","and","juice"],"pt":"Eu quero uma salada e um suco.","e":"🥗"},{"t":"order","words":["The","food","was","delicious"],"pt":"A comida estava deliciosa.","e":"😋"},{"t":"order","words":["Can","we","have","the","bill","please"],"pt":"Podemos pedir a conta, por favor?","e":"🧾"},{"t":"order","words":["She","does","not","eat","meat"],"pt":"Ela não come carne.","e":"🥦"},{"t":"order","words":["We","ordered","two","burgers","and","fries"],"pt":"Nós pedimos dois hambúrgueres e batatas fritas.","e":"🍔"},{"t":"order","words":["What","do","you","recommend"],"pt":"O que você recomenda?","e":"🤔"},{"t":"order","words":["Thank","you","for","the","dinner"],"pt":"Obrigado pelo jantar.","e":"🙏"}]},
-{"id":"will","level":8,"title":"Will","icon":"🔮","kind":"phrases","items":[{"t":"fill","pre":"I","post":"help you tomorrow.","answer":"will","options":["will","am","did"],"pt":"Eu vou te ajudar amanhã.","e":"🤝"},{"t":"fill","pre":"It","post":"rain tonight.","answer":"will","options":["will","did","does"],"pt":"Vai chover esta noite.","e":"🌧️"},{"t":"fill","pre":"She will","post":"a doctor.","answer":"be","options":["be","is","are"],"pt":"Ela vai ser médica.","e":"🧑‍⚕️"},{"t":"fill","pre":"We will","post":"you next week.","answer":"call","options":["call","called","calls"],"pt":"Nós vamos ligar para você semana que vem.","e":"📞"},{"t":"fill","pre":"They will not","post":"late.","answer":"be","options":["be","is","were"],"pt":"Eles não vão se atrasar.","e":"⏰"},{"t":"fill","pre":"He will","post":"the dishes.","answer":"wash","options":["wash","washes","washed"],"pt":"Ele vai lavar a louça.","e":"🍽️"},{"t":"fill","pre":"I think it","post":"be a good day.","answer":"will","options":["will","did","has"],"pt":"Acho que vai ser um bom dia.","e":"☀️"},{"t":"fill","pre":"You will","post":"the answer soon.","answer":"know","options":["know","knew","knows"],"pt":"Você vai saber a resposta em breve.","e":"❓"},{"t":"fill","pre":"Will you","post":"me?","answer":"help","options":["help","helped","helps"],"pt":"Você vai me ajudar?","e":"🙏"},{"t":"fill","pre":"The bus will","post":"in ten minutes.","answer":"arrive","options":["arrive","arrived","arrives"],"pt":"O ônibus vai chegar em dez minutos.","e":"🚌"}]},
-{"id":"goingto","level":8,"title":"Going to","icon":"🚀","kind":"phrases","items":[{"t":"fill","pre":"I am","post":"to study tonight.","answer":"going","options":["going","go","goes"],"pt":"Eu vou estudar esta noite.","e":"📚"},{"t":"fill","pre":"She is going to","post":"a cake.","answer":"bake","options":["bake","baked","bakes"],"pt":"Ela vai assar um bolo.","e":"🎂"},{"t":"fill","pre":"We","post":"going to travel in July.","answer":"are","options":["is","are","am"],"pt":"Nós vamos viajar em julho.","e":"✈️"},{"t":"fill","pre":"They are going to","post":"soccer.","answer":"play","options":["play","played","plays"],"pt":"Eles vão jogar futebol.","e":"⚽"},{"t":"fill","pre":"He is going to","post":"a new phone.","answer":"buy","options":["buy","bought","buys"],"pt":"Ele vai comprar um celular novo.","e":"📱"},{"t":"fill","pre":"I am not going to","post":"home early.","answer":"go","options":["go","went","goes"],"pt":"Eu não vou para casa cedo.","e":"🏠"},{"t":"fill","pre":"Look at the clouds! It is","post":"to rain.","answer":"going","options":["go","going","gone"],"pt":"Olhe as nuvens! Vai chover.","e":"⛈️"},{"t":"fill","pre":"What are you","post":"to do tomorrow?","answer":"going","options":["going","go","do"],"pt":"O que você vai fazer amanhã?","e":"🤔"},{"t":"fill","pre":"My sister","post":"going to have a baby.","answer":"is","options":["is","are","am"],"pt":"Minha irmã vai ter um bebê.","e":"👶"},{"t":"fill","pre":"Are you going to","post":"to the party?","answer":"go","options":["go","going","goes"],"pt":"Você vai à festa?","e":"🎉"}]},
-{"id":"wantto","level":8,"title":"Want to","icon":"🎯","kind":"phrases","items":[{"t":"fill","pre":"I","post":"to learn English.","answer":"want","options":["want","wants","wanting"],"pt":"Eu quero aprender inglês.","e":"📚"},{"t":"fill","pre":"She wants to","post":"a doctor.","answer":"be","options":["be","is","are"],"pt":"Ela quer ser médica.","e":"🧑‍⚕️"},{"t":"fill","pre":"We want","post":"visit Japan.","answer":"to","options":["to","for","at"],"pt":"Nós queremos visitar o Japão.","e":"🗾"},{"t":"fill","pre":"He","post":"to sleep now.","answer":"wants","options":["want","wants","wanting"],"pt":"Ele quer dormir agora.","e":"😴"},{"t":"fill","pre":"I would like to","post":"a coffee.","answer":"have","options":["have","has","having"],"pt":"Eu gostaria de tomar um café.","e":"☕"},{"t":"fill","pre":"They","post":"to buy a house.","answer":"want","options":["want","wants","wanting"],"pt":"Eles querem comprar uma casa.","e":"🏠"},{"t":"fill","pre":"Do you want to","post":"with me?","answer":"come","options":["come","came","comes"],"pt":"Você quer vir comigo?","e":"🙋"},{"t":"fill","pre":"My son","post":"to play outside.","answer":"wants","options":["want","wants","wanting"],"pt":"Meu filho quer brincar lá fora.","e":"🧒"},{"t":"fill","pre":"I need to","post":"the bus now.","answer":"take","options":["take","took","takes"],"pt":"Eu preciso pegar o ônibus agora.","e":"🚌"},{"t":"fill","pre":"She needs to","post":"more water.","answer":"drink","options":["drink","drank","drinks"],"pt":"Ela precisa beber mais água.","e":"💧"}]},
-{"id":"planos-d","level":8,"title":"Planos (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I am going to","post":"tomorrow.","answer":"study","pt":"Eu vou estudar amanhã.","e":"📚"},{"t":"fill","mode":"type","pre":"She is going to","post":"a cake.","answer":"bake","pt":"Ela vai assar um bolo.","e":"🎂"},{"t":"fill","mode":"type","pre":"We will","post":"the movie on Saturday.","answer":"watch","pt":"Nós vamos assistir ao filme no sábado.","e":"🎬","alt":["see"]},{"t":"fill","mode":"type","pre":"He wants","post":"be a pilot.","answer":"to","pt":"Ele quer ser piloto.","e":"✈️"},{"t":"fill","mode":"type","pre":"I will call you","post":".","answer":"tomorrow","pt":"Eu ligo para você amanhã.","e":"📞"},{"t":"fill","mode":"type","pre":"Next","post":"we are going to the beach.","answer":"Sunday","pt":"No próximo domingo nós vamos à praia.","e":"🏖️"},{"t":"fill","mode":"type","pre":"It is going to","post":".","answer":"rain","pt":"Vai chover.","e":"🌧️"},{"t":"fill","mode":"type","pre":"They are going to","post":"a new house.","answer":"buy","pt":"Eles vão comprar uma casa nova.","e":"🏠"},{"t":"fill","mode":"type","pre":"I am not going to","post":"late.","answer":"be","pt":"Eu não vou me atrasar.","e":"⏰"},{"t":"fill","mode":"type","pre":"Will you","post":"me tomorrow?","answer":"help","pt":"Você vai me ajudar amanhã?","e":"🙏"}]},
-{"id":"hobbies","level":8,"title":"Hobbies","icon":"🎸","kind":"words","words":[{"en":"soccer","pt":"futebol","e":"⚽"},{"en":"basketball","pt":"basquete","e":"🏀"},{"en":"guitar","pt":"violão","e":"🎸"},{"en":"piano","pt":"piano","e":"🎹"},{"en":"painting","pt":"pintura","e":"🎨"},{"en":"movie","pt":"filme","e":"🎬"},{"en":"video game","pt":"videogame","e":"🎮"},{"en":"singing","pt":"cantar","e":"🎤"},{"en":"fishing","pt":"pescaria","e":"🎣"},{"en":"cycling","pt":"ciclismo","e":"🚴"}]},
-{"id":"prof","level":8,"title":"Profissões","icon":"🧑‍⚕️","kind":"words","words":[{"en":"doctor","pt":"médico","e":"🧑‍⚕️"},{"en":"teacher","pt":"professor","e":"🧑‍🏫"},{"en":"farmer","pt":"agricultor","e":"🧑‍🌾"},{"en":"cook","pt":"cozinheiro","e":"🧑‍🍳"},{"en":"singer","pt":"cantor","e":"🧑‍🎤"},{"en":"pilot","pt":"piloto","e":"🧑‍✈️"},{"en":"firefighter","pt":"bombeiro","e":"🧑‍🚒"},{"en":"police officer","pt":"policial","e":"👮"},{"en":"artist","pt":"artista","e":"🧑‍🎨"},{"en":"astronaut","pt":"astronauta","e":"🧑‍🚀"}]},
-{"id":"prof-f","level":8,"title":"Profissões em frases","icon":"💼","kind":"phrases","items":[{"t":"fill","pre":"A","post":"works in a hospital.","answer":"doctor","options":["doctor","farmer","pilot"],"pt":"Um médico trabalha em um hospital.","e":"🧑‍⚕️"},{"t":"fill","pre":"A","post":"teaches children.","answer":"teacher","options":["teacher","cook","singer"],"pt":"Um professor ensina crianças.","e":"🧑‍🏫"},{"t":"fill","pre":"A","post":"flies a plane.","answer":"pilot","options":["pilot","farmer","artist"],"pt":"Um piloto pilota um avião.","e":"🧑‍✈️"},{"t":"fill","pre":"A","post":"puts out fires.","answer":"firefighter","options":["firefighter","singer","cook"],"pt":"Um bombeiro apaga incêndios.","e":"🧑‍🚒"},{"t":"fill","pre":"A","post":"grows vegetables.","answer":"farmer","options":["farmer","pilot","doctor"],"pt":"Um agricultor cultiva vegetais.","e":"🧑‍🌾"},{"t":"fill","pre":"A","post":"cooks in a restaurant.","answer":"cook","options":["cook","singer","teacher"],"pt":"Um cozinheiro cozinha em um restaurante.","e":"🧑‍🍳"},{"t":"fill","pre":"A","post":"sings songs.","answer":"singer","options":["singer","farmer","pilot"],"pt":"Um cantor canta músicas.","e":"🧑‍🎤"},{"t":"fill","pre":"An","post":"paints pictures.","answer":"artist","options":["artist","doctor","cook"],"pt":"Um artista pinta quadros.","e":"🧑‍🎨"},{"t":"fill","pre":"My mother is a","post":". She helps sick people.","answer":"doctor","options":["doctor","pilot","singer"],"pt":"Minha mãe é médica. Ela ajuda pessoas doentes.","e":"🩺"},{"t":"fill","pre":"I want to be an","post":"and travel to space.","answer":"astronaut","options":["astronaut","artist","farmer"],"pt":"Eu quero ser astronauta e viajar para o espaço.","e":"🧑‍🚀"}]},
-{"id":"amanha-d","level":8,"title":"Amanhã (digite)","icon":"🌅","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"Tomorrow I will","post":"to the dentist.","answer":"go","pt":"Amanhã eu vou ao dentista.","e":"🦷"},{"t":"fill","mode":"type","pre":"Next week we will","post":"to Rio.","answer":"travel","pt":"Semana que vem nós vamos viajar para o Rio.","e":"✈️","alt":["go","fly","drive"]},{"t":"fill","mode":"type","pre":"She will be a","post":"one day.","answer":"doctor","pt":"Ela vai ser médica um dia.","e":"🧑‍⚕️"},{"t":"fill","mode":"type","pre":"I will not","post":"you again.","answer":"call","pt":"Eu não vou ligar para você de novo.","e":"📞"},{"t":"fill","mode":"type","pre":"Will it","post":"tomorrow?","answer":"rain","pt":"Vai chover amanhã?","e":"🌧️"},{"t":"fill","mode":"type","pre":"We are going to","post":"dinner at eight.","answer":"have","pt":"Nós vamos jantar às oito.","e":"🍽️","alt":["eat","cook"]},{"t":"fill","mode":"type","pre":"My brother is going to","post":"a car.","answer":"buy","pt":"Meu irmão vai comprar um carro.","e":"🚗"},{"t":"fill","mode":"type","pre":"See you","post":"!","answer":"tomorrow","pt":"Até amanhã!","e":"👋"},{"t":"fill","mode":"type","pre":"I will be home","post":"six.","answer":"at","pt":"Eu estarei em casa às seis.","e":"🏠"},{"t":"fill","mode":"type","pre":"They will","post":"us a gift.","answer":"give","pt":"Eles vão nos dar um presente.","e":"🎁"}]},
-{"id":"montar8","level":8,"title":"Monte seus planos","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["I","will","call","you","tomorrow"],"pt":"Eu vou ligar para você amanhã.","e":"📞","alts":["Tomorrow I will call you"]},{"t":"order","words":["She","is","going","to","study"],"pt":"Ela vai estudar.","e":"📚"},{"t":"order","words":["We","will","travel","in","July"],"pt":"Nós vamos viajar em julho.","e":"✈️","alts":["In July we will travel"]},{"t":"order","words":["It","is","going","to","rain"],"pt":"Vai chover.","e":"🌧️"},{"t":"order","words":["He","wants","to","be","a","pilot"],"pt":"Ele quer ser piloto.","e":"🧑‍✈️"},{"t":"order","words":["They","will","not","come","today"],"pt":"Eles não virão hoje.","e":"🚫"},{"t":"order","words":["I","am","going","to","cook","dinner"],"pt":"Eu vou cozinhar o jantar.","e":"🍳"},{"t":"order","words":["Will","you","help","me","tomorrow"],"pt":"Você vai me ajudar amanhã?","e":"🙏"},{"t":"order","words":["My","sister","is","going","to","dance"],"pt":"Minha irmã vai dançar.","e":"💃"},{"t":"order","words":["We","want","to","visit","Japan"],"pt":"Nós queremos visitar o Japão.","e":"🗾"}]},
-{"id":"montar8b","level":8,"title":"Planos longos","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["Next","year","I","am","going","to","learn","English"],"pt":"Ano que vem eu vou aprender inglês.","e":"📚","alts":["I am going to learn English next year"]},{"t":"order","words":["She","will","be","a","great","teacher","one","day"],"pt":"Ela vai ser uma ótima professora um dia.","e":"🧑‍🏫"},{"t":"order","words":["We","are","going","to","have","a","party"],"pt":"Nós vamos fazer uma festa.","e":"🎉"},{"t":"order","words":["He","will","not","go","to","school","tomorrow"],"pt":"Ele não vai à escola amanhã.","e":"🏫","alts":["Tomorrow he will not go to school"]},{"t":"order","words":["What","are","you","going","to","do","tonight"],"pt":"O que você vai fazer hoje à noite?","e":"🌙"},{"t":"order","words":["My","parents","want","to","buy","a","house"],"pt":"Meus pais querem comprar uma casa.","e":"🏠"},{"t":"order","words":["Will","it","be","sunny","this","weekend"],"pt":"Vai fazer sol neste fim de semana?","e":"☀️"},{"t":"order","words":["I","am","going","to","wake","up","early"],"pt":"Eu vou acordar cedo.","e":"⏰"},{"t":"order","words":["They","are","going","to","travel","by","bus"],"pt":"Eles vão viajar de ônibus.","e":"🚌"},{"t":"order","words":["She","wants","to","play","the","guitar"],"pt":"Ela quer tocar violão.","e":"🎸"}]},
-{"id":"expr","level":9,"title":"Expressões úteis","icon":"👋","kind":"words","words":[{"en":"hello","pt":"olá","e":""},{"en":"goodbye","pt":"tchau","e":""},{"en":"please","pt":"por favor","e":""},{"en":"thank you","pt":"obrigado","e":""},{"en":"sorry","pt":"desculpa","e":""},{"en":"welcome","pt":"bem-vindo","e":""},{"en":"yes","pt":"sim","e":""},{"en":"no","pt":"não","e":""},{"en":"excuse me","pt":"com licença","e":""},{"en":"see you","pt":"até logo","e":""}]},
-{"id":"cump","level":9,"title":"Cumprimentos","icon":"🌅","kind":"phrases","items":[{"t":"fill","pre":"Good","post":"!","answer":"morning","options":["morning","night","evening"],"pt":"Bom dia!","e":"🌅"},{"t":"fill","pre":"Good","post":"!","answer":"afternoon","options":["afternoon","morning","night"],"pt":"Boa tarde!","e":"🌞"},{"t":"fill","pre":"Good","post":"!","answer":"night","options":["night","morning","afternoon"],"pt":"Boa noite! (para dormir)","e":"🌙"},{"t":"fill","pre":"Hello! How are","post":"?","answer":"you","options":["you","your","is"],"pt":"Olá! Como vai você?","e":"👋"},{"t":"fill","pre":"I am fine,","post":"you.","answer":"thank","options":["thank","think","thing"],"pt":"Estou bem, obrigado.","e":"😊"},{"t":"fill","pre":"Nice to","post":"you.","answer":"meet","options":["meet","meat","met"],"pt":"Prazer em conhecer você.","e":"🤝"},{"t":"fill","pre":"See you","post":"!","answer":"later","options":["later","before","ago"],"pt":"Até mais tarde!","e":"👋"},{"t":"fill","pre":"Have a nice","post":"!","answer":"day","options":["day","dog","door"],"pt":"Tenha um bom dia!","e":"☀️"},{"t":"fill","pre":"How is it","post":"?","answer":"going","options":["going","go","goes"],"pt":"Como vai?","e":"🙂"},{"t":"fill","pre":"Good","post":"! Welcome to our home.","answer":"evening","options":["evening","morning","afternoon"],"pt":"Boa noite! Bem-vindo à nossa casa. (ao chegar, à noite)","e":"🌆"}]},
-{"id":"apres","level":9,"title":"Apresentações","icon":"🤝","kind":"phrases","items":[{"t":"fill","pre":"My","post":"is Carlos.","answer":"name","options":["name","call","names"],"pt":"Meu nome é Carlos.","e":"🏷️"},{"t":"fill","pre":"I","post":"from Brazil.","answer":"am","options":["am","is","are"],"pt":"Eu sou do Brasil.","e":"🌎"},{"t":"fill","pre":"I am","post":"years old.","answer":"twenty","options":["twenty","twelve","thirty"],"pt":"Eu tenho vinte anos.","e":"🎂"},{"t":"fill","pre":"I","post":"in Fortaleza.","answer":"live","options":["live","lives","living"],"pt":"Eu moro em Fortaleza.","e":"🏙️"},{"t":"fill","pre":"I am a","post":".","answer":"student","options":["student","studies","study"],"pt":"Eu sou estudante.","e":"🎓"},{"t":"fill","pre":"Nice to meet","post":"!","answer":"you","options":["you","your","yours"],"pt":"Prazer em conhecer você!","e":"🤝"},{"t":"fill","pre":"This is my","post":"Ana.","answer":"friend","options":["friend","friends","friendly"],"pt":"Esta é minha amiga Ana.","e":"👩"},{"t":"fill","pre":"What do you","post":"?","answer":"do","options":["do","does","did"],"pt":"O que você faz? (de trabalho)","e":"💼"},{"t":"fill","pre":"I speak Portuguese and a little","post":".","answer":"English","options":["English","England","Englisch"],"pt":"Eu falo português e um pouco de inglês.","e":"🗣️"},{"t":"fill","pre":"I like to play","post":".","answer":"soccer","options":["soccer","soccers","soccering"],"pt":"Eu gosto de jogar futebol.","e":"⚽"}]},
-{"id":"agrad","level":9,"title":"Obrigado e desculpa","icon":"🙏","kind":"phrases","items":[{"t":"fill","pre":"","post":"you very much!","answer":"Thank","options":["Thank","Thanks","Thinks"],"pt":"Muito obrigado!","e":"🙏"},{"t":"fill","pre":"Thank you! You are","post":".","answer":"welcome","options":["welcome","well","welcomed"],"pt":"Obrigado! De nada.","e":"😊"},{"t":"fill","pre":"","post":"me, where is the bathroom?","answer":"Excuse","options":["Excuse","Excused","Excusing"],"pt":"Com licença, onde fica o banheiro?","e":"🚻"},{"t":"fill","pre":"I am","post":". I am late.","answer":"sorry","options":["sorry","sad","sorely"],"pt":"Desculpe, estou atrasado.","e":"🙇"},{"t":"fill","pre":"Can you help me,","post":"?","answer":"please","options":["please","pleases","pleased"],"pt":"Pode me ajudar, por favor?","e":"🙏"},{"t":"fill","pre":"That is OK. No","post":".","answer":"problem","options":["problem","probable","prompt"],"pt":"Tudo bem. Sem problema.","e":"👍"},{"t":"fill","pre":"I am very","post":"for your help.","answer":"grateful","options":["grateful","great","grater"],"pt":"Eu sou muito grato pela sua ajuda.","e":"💛"},{"t":"fill","pre":"Sorry, I did not","post":"that.","answer":"understand","options":["understand","understood","understands"],"pt":"Desculpe, eu não entendi isso.","e":"🤔"},{"t":"fill","pre":"Can you say it","post":"?","answer":"again","options":["again","against","agent"],"pt":"Pode repetir?","e":"🔁"},{"t":"fill","pre":"Please speak more","post":".","answer":"slowly","options":["slowly","slow","slowing"],"pt":"Por favor, fale mais devagar.","e":"🐢"}]},
-{"id":"tel","level":9,"title":"Ao telefone","icon":"📞","kind":"phrases","items":[{"t":"fill","pre":"","post":"? Who is this?","answer":"Hello","options":["Hello","Goodbye","Thanks"],"pt":"Alô? Quem fala?","e":"📞"},{"t":"fill","pre":"Can I speak","post":"Ana, please?","answer":"to","options":["to","at","on"],"pt":"Posso falar com a Ana, por favor?","e":"📞"},{"t":"fill","pre":"One","post":", please.","answer":"moment","options":["moment","monkey","month"],"pt":"Um momento, por favor.","e":"⏳"},{"t":"fill","pre":"I will call you","post":".","answer":"back","options":["back","up","out"],"pt":"Eu ligo de volta.","e":"🔄"},{"t":"fill","pre":"Sorry, wrong","post":".","answer":"number","options":["number","name","room"],"pt":"Desculpe, número errado.","e":"❌"},{"t":"fill","pre":"Please leave a","post":".","answer":"message","options":["message","massage","mesh"],"pt":"Por favor, deixe um recado.","e":"✉️"},{"t":"fill","pre":"I cannot hear you. The line is","post":".","answer":"bad","options":["bad","bag","bed"],"pt":"Eu não consigo te ouvir. A linha está ruim.","e":"📶"},{"t":"fill","pre":"What is your phone","post":"?","answer":"number","options":["number","name","numbers"],"pt":"Qual é o seu número de telefone?","e":"📱"},{"t":"fill","pre":"Call me","post":".","answer":"later","options":["later","latter","lately"],"pt":"Me ligue mais tarde.","e":"⏰"},{"t":"fill","pre":"Thanks for","post":"!","answer":"calling","options":["calling","called","call"],"pt":"Obrigado por ligar!","e":"📞"}]},
-{"id":"opin","level":9,"title":"Opiniões","icon":"💭","kind":"phrases","items":[{"t":"fill","pre":"I","post":"this song.","answer":"love","options":["love","loves","loving"],"pt":"Eu amo esta música.","e":"🎵"},{"t":"fill","pre":"I think it is","post":".","answer":"great","options":["great","grate","greet"],"pt":"Eu acho que é ótimo.","e":"👍"},{"t":"fill","pre":"I do not","post":"this movie.","answer":"like","options":["like","likes","liked"],"pt":"Eu não gosto deste filme.","e":"🎬"},{"t":"fill","pre":"In my","post":", English is easy.","answer":"opinion","options":["opinion","open","option"],"pt":"Na minha opinião, inglês é fácil.","e":"💭"},{"t":"fill","pre":"I agree with","post":".","answer":"you","options":["you","your","yours"],"pt":"Eu concordo com você.","e":"🤝"},{"t":"fill","pre":"I","post":"agree. It is not true.","answer":"do not","options":["do not","am not","does not"],"pt":"Eu não concordo. Não é verdade.","e":"🙅"},{"t":"fill","pre":"This food is","post":"!","answer":"delicious","options":["delicious","deliberate","delicate"],"pt":"Esta comida está deliciosa!","e":"😋"},{"t":"fill","pre":"What do you","post":"of this book?","answer":"think","options":["think","thing","thank"],"pt":"O que você acha deste livro?","e":"📖"},{"t":"fill","pre":"That is a very good","post":".","answer":"idea","options":["idea","ideal","eye"],"pt":"Essa é uma ótima ideia.","e":"💡"},{"t":"fill","pre":"I really enjoy","post":"English.","answer":"learning","options":["learning","learn","learned"],"pt":"Eu gosto muito de aprender inglês.","e":"📚"}]},
-{"id":"conv-d","level":9,"title":"Conversa (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"Good","post":"!","answer":"morning","pt":"Bom dia!","e":"🌅"},{"t":"fill","mode":"type","pre":"How are","post":"?","answer":"you","pt":"Como você está?","e":"👋"},{"t":"fill","mode":"type","pre":"Nice to","post":"you.","answer":"meet","pt":"Prazer em conhecer você.","e":"🤝"},{"t":"fill","mode":"type","pre":"Thank you! You are","post":".","answer":"welcome","pt":"Obrigado! De nada.","e":"😊"},{"t":"fill","mode":"type","pre":"Excuse","post":". Where is the station?","answer":"me","pt":"Com licença. Onde fica a estação?","e":"🚉"},{"t":"fill","mode":"type","pre":"I am","post":". I am late.","answer":"sorry","pt":"Desculpe. Estou atrasado.","e":"🙇"},{"t":"fill","mode":"type","pre":"My","post":"is Ana.","answer":"name","pt":"Meu nome é Ana.","e":"🏷️"},{"t":"fill","mode":"type","pre":"I do not","post":". Can you repeat?","answer":"understand","pt":"Eu não entendo. Pode repetir?","e":"🤔"},{"t":"fill","mode":"type","pre":"See you","post":"!","answer":"tomorrow","pt":"Até amanhã!","e":"👋"},{"t":"fill","mode":"type","pre":"Have a nice","post":"!","answer":"day","pt":"Tenha um bom dia!","e":"☀️"}]},
-{"id":"origem-d","level":9,"title":"Idade e origem","icon":"🌎","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"I am from","post":".","answer":"Brazil","pt":"Eu sou do Brasil.","e":"🌎"},{"t":"fill","mode":"type","pre":"I am twenty","post":"old.","answer":"years","pt":"Eu tenho vinte anos.","e":"🎂"},{"t":"fill","mode":"type","pre":"I live","post":"Fortaleza.","answer":"in","pt":"Eu moro em Fortaleza.","e":"🏙️"},{"t":"fill","mode":"type","pre":"Where are you","post":"?","answer":"from","pt":"De onde você é?","e":"🌍"},{"t":"fill","mode":"type","pre":"I speak","post":".","answer":"Portuguese","pt":"Eu falo português.","e":"🗣️"},{"t":"fill","mode":"type","pre":"How","post":"are you?","answer":"old","pt":"Quantos anos você tem?","e":"🎈"},{"t":"fill","mode":"type","pre":"I work","post":"a bank.","answer":"at","pt":"Eu trabalho em um banco.","e":"🏦","alt":["in"]},{"t":"fill","mode":"type","pre":"I study at the","post":".","answer":"university","pt":"Eu estudo na universidade.","e":"🎓"},{"t":"fill","mode":"type","pre":"My favorite","post":"is blue.","answer":"color","pt":"Minha cor favorita é azul.","e":"🎨","alt":["colour"]},{"t":"fill","mode":"type","pre":"I have two","post":".","answer":"brothers","pt":"Eu tenho dois irmãos.","e":"👦"}]},
-{"id":"montar9","level":9,"title":"Monte a conversa","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["Nice","to","meet","you"],"pt":"Prazer em conhecer você.","e":"🤝"},{"t":"order","words":["My","name","is","Carlos"],"pt":"Meu nome é Carlos.","e":"🏷️"},{"t":"order","words":["How","are","you","today"],"pt":"Como você está hoje?","e":"👋"},{"t":"order","words":["I","am","fine","thank","you"],"pt":"Eu estou bem, obrigado.","e":"😊"},{"t":"order","words":["Where","are","you","from"],"pt":"De onde você é?","e":"🌍"},{"t":"order","words":["I","am","from","Brazil"],"pt":"Eu sou do Brasil.","e":"🌎"},{"t":"order","words":["Can","you","repeat","that","please"],"pt":"Pode repetir isso, por favor?","e":"🔁"},{"t":"order","words":["I","do","not","understand"],"pt":"Eu não entendo.","e":"🤔"},{"t":"order","words":["Thank","you","very","much"],"pt":"Muito obrigado.","e":"🙏"},{"t":"order","words":["Have","a","nice","day"],"pt":"Tenha um bom dia.","e":"☀️"}]},
-{"id":"montar9b","level":9,"title":"Conversas longas","icon":"🧠","kind":"phrases","items":[{"t":"order","words":["Excuse","me","where","is","the","bathroom"],"pt":"Com licença, onde fica o banheiro?","e":"🚻"},{"t":"order","words":["I","would","like","to","speak","with","Ana"],"pt":"Eu gostaria de falar com a Ana.","e":"📞"},{"t":"order","words":["Sorry","I","am","late","for","class"],"pt":"Desculpe, estou atrasado para a aula.","e":"⏰"},{"t":"order","words":["Can","you","speak","more","slowly","please"],"pt":"Pode falar mais devagar, por favor?","e":"🐢"},{"t":"order","words":["I","think","English","is","very","important"],"pt":"Eu acho que o inglês é muito importante.","e":"🌍"},{"t":"order","words":["Do","you","want","to","have","lunch","with","me"],"pt":"Você quer almoçar comigo?","e":"🍽️"},{"t":"order","words":["It","was","nice","talking","to","you"],"pt":"Foi bom conversar com você.","e":"💬"},{"t":"order","words":["I","am","learning","English","every","day"],"pt":"Eu estou aprendendo inglês todo dia.","e":"📚","alts":["Every day I am learning English"]},{"t":"order","words":["What","do","you","do","on","weekends"],"pt":"O que você faz nos fins de semana?","e":"🎉"},{"t":"order","words":["Please","call","me","when","you","arrive"],"pt":"Por favor, me ligue quando você chegar.","e":"📞"}]},
-{"id":"comp","level":10,"title":"Comparativos","icon":"⚖️","kind":"phrases","items":[{"t":"fill","pre":"An elephant is","post":"than a dog.","answer":"bigger","options":["big","bigger","biggest"],"pt":"Um elefante é maior que um cachorro.","e":"🐘"},{"t":"fill","pre":"This book is","post":"than that one.","answer":"better","options":["good","better","best"],"pt":"Este livro é melhor que aquele.","e":"📖"},{"t":"fill","pre":"A car is","post":"than a bike.","answer":"faster","options":["fast","faster","fastest"],"pt":"Um carro é mais rápido que uma bicicleta.","e":"🚗"},{"t":"fill","pre":"Summer is","post":"than winter.","answer":"hotter","options":["hot","hotter","hottest"],"pt":"O verão é mais quente que o inverno.","e":"☀️"},{"t":"fill","pre":"This test is","post":"than the last one.","answer":"easier","options":["easy","easier","easiest"],"pt":"Este teste é mais fácil que o último.","e":"📝"},{"t":"fill","pre":"My sister is","post":"than me.","answer":"taller","options":["tall","taller","tallest"],"pt":"Minha irmã é mais alta que eu.","e":"🧍"},{"t":"fill","pre":"A plane is","post":"than a train.","answer":"more expensive","options":["expensive","more expensive","most expensive"],"pt":"Um avião é mais caro que um trem.","e":"✈️"},{"t":"fill","pre":"Today is","post":"than yesterday.","answer":"colder","options":["cold","colder","coldest"],"pt":"Hoje está mais frio que ontem.","e":"🥶"},{"t":"fill","pre":"This movie is","post":"than the book.","answer":"more interesting","options":["interesting","more interesting","most interesting"],"pt":"Este filme é mais interessante que o livro.","e":"🎬"},{"t":"fill","pre":"She is","post":"than her brother.","answer":"younger","options":["young","younger","youngest"],"pt":"Ela é mais nova que o irmão dela.","e":"👧"}]},
-{"id":"sup","level":10,"title":"Superlativos","icon":"🏆","kind":"phrases","items":[{"t":"fill","pre":"Mount Everest is the","post":"mountain in the world.","answer":"highest","options":["high","higher","highest"],"pt":"O Everest é a montanha mais alta do mundo.","e":"🏔️"},{"t":"fill","pre":"He is the","post":"player in the team.","answer":"best","options":["good","better","best"],"pt":"Ele é o melhor jogador do time.","e":"⚽"},{"t":"fill","pre":"It is the","post":"day of the year.","answer":"longest","options":["long","longer","longest"],"pt":"É o dia mais longo do ano.","e":"☀️"},{"t":"fill","pre":"She is the","post":"student in class.","answer":"smartest","options":["smart","smarter","smartest"],"pt":"Ela é a aluna mais inteligente da turma.","e":"🧠"},{"t":"fill","pre":"This is the","post":"hotel in town.","answer":"cheapest","options":["cheap","cheaper","cheapest"],"pt":"Este é o hotel mais barato da cidade.","e":"🏨"},{"t":"fill","pre":"The blue whale is the","post":"animal on Earth.","answer":"biggest","options":["big","bigger","biggest"],"pt":"A baleia-azul é o maior animal da Terra.","e":"🐋"},{"t":"fill","pre":"Today is the","post":"day of my life!","answer":"happiest","options":["happy","happier","happiest"],"pt":"Hoje é o dia mais feliz da minha vida!","e":"😄"},{"t":"fill","pre":"This is the","post":"book I have read.","answer":"most interesting","options":["interesting","more interesting","most interesting"],"pt":"Este é o livro mais interessante que já li.","e":"📖"},{"t":"fill","pre":"Who is the","post":"person in your family?","answer":"oldest","options":["old","older","oldest"],"pt":"Quem é a pessoa mais velha da sua família?","e":"👴"},{"t":"fill","pre":"Winter is the","post":"season of the year.","answer":"coldest","options":["cold","colder","coldest"],"pt":"O inverno é a estação mais fria do ano.","e":"🥶"}]},
-{"id":"cont","level":10,"title":"Presente contínuo","icon":"▶️","kind":"phrases","items":[{"t":"fill","pre":"I am","post":"a book now.","answer":"reading","options":["read","reading","reads"],"pt":"Eu estou lendo um livro agora.","e":"📖"},{"t":"fill","pre":"She is","post":"in the kitchen.","answer":"cooking","options":["cook","cooking","cooks"],"pt":"Ela está cozinhando na cozinha.","e":"🍳"},{"t":"fill","pre":"They are","post":"soccer.","answer":"playing","options":["play","playing","plays"],"pt":"Eles estão jogando futebol.","e":"⚽"},{"t":"fill","pre":"We are","post":"to music.","answer":"listening","options":["listen","listening","listens"],"pt":"Nós estamos ouvindo música.","e":"🎧"},{"t":"fill","pre":"He is","post":"a letter.","answer":"writing","options":["write","writing","writeing"],"pt":"Ele está escrevendo uma carta.","e":"✉️"},{"t":"fill","pre":"It is","post":"outside.","answer":"raining","options":["rain","raining","rains"],"pt":"Está chovendo lá fora.","e":"🌧️"},{"t":"fill","pre":"The baby is","post":".","answer":"sleeping","options":["sleep","sleeping","sleeps"],"pt":"O bebê está dormindo.","e":"😴"},{"t":"fill","pre":"What are you","post":"?","answer":"doing","options":["do","doing","does"],"pt":"O que você está fazendo?","e":"🤔"},{"t":"fill","pre":"I am not","post":"TV.","answer":"watching","options":["watch","watching","watches"],"pt":"Eu não estou assistindo TV.","e":"📺"},{"t":"fill","pre":"The kids are","post":"in the pool.","answer":"swimming","options":["swim","swimming","swiming"],"pt":"As crianças estão nadando na piscina.","e":"🏊"}]},
-{"id":"perf","level":10,"title":"Present perfect","icon":"✅","kind":"phrases","items":[{"t":"fill","pre":"I have","post":"that movie.","answer":"seen","options":["see","saw","seen"],"pt":"Eu já vi esse filme.","e":"🎬"},{"t":"fill","pre":"She has","post":"to Paris.","answer":"been","options":["be","been","was"],"pt":"Ela já esteve em Paris.","e":"🗼"},{"t":"fill","pre":"We have","post":"lunch already.","answer":"eaten","options":["eat","ate","eaten"],"pt":"Nós já almoçamos.","e":"🍽️"},{"t":"fill","pre":"He has","post":"his keys.","answer":"lost","options":["lose","lost","losing"],"pt":"Ele perdeu as chaves.","e":"🔑"},{"t":"fill","pre":"They have","post":"here for five years.","answer":"lived","options":["live","lived","living"],"pt":"Eles moram aqui há cinco anos.","e":"🏠"},{"t":"fill","pre":"I have never","post":"sushi.","answer":"eaten","options":["eat","ate","eaten"],"pt":"Eu nunca comi sushi.","e":"🍣"},{"t":"fill","pre":"Have you ever","post":"a horse?","answer":"ridden","options":["ride","rode","ridden"],"pt":"Você já andou a cavalo?","e":"🐴"},{"t":"fill","pre":"She has just","post":"home.","answer":"arrived","options":["arrive","arrived","arriving"],"pt":"Ela acabou de chegar em casa.","e":"🏠"},{"t":"fill","pre":"I have","post":"my homework.","answer":"finished","options":["finish","finished","finishing"],"pt":"Eu já terminei o dever de casa.","e":"📝"},{"t":"fill","pre":"We have known each other","post":"2010.","answer":"since","options":["since","for","from"],"pt":"Nós nos conhecemos desde 2010.","e":"👫"}]},
-{"id":"should","level":10,"title":"Should e must","icon":"⚠️","kind":"phrases","items":[{"t":"fill","pre":"You","post":"drink more water.","answer":"should","options":["should","are","do"],"pt":"Você deveria beber mais água.","e":"💧"},{"t":"fill","pre":"He should","post":"to the doctor.","answer":"go","options":["go","goes","going"],"pt":"Ele deveria ir ao médico.","e":"🧑‍⚕️"},{"t":"fill","pre":"You must","post":"your seat belt.","answer":"wear","options":["wear","wears","wearing"],"pt":"Você precisa usar o cinto de segurança.","e":"🚗"},{"t":"fill","pre":"We","post":"not be late.","answer":"must","options":["must","do","are"],"pt":"Nós não podemos nos atrasar.","e":"⏰"},{"t":"fill","pre":"She should","post":"more.","answer":"sleep","options":["sleep","sleeps","slept"],"pt":"Ela deveria dormir mais.","e":"😴"},{"t":"fill","pre":"You must not","post":"here.","answer":"smoke","options":["smoke","smokes","smoking"],"pt":"Você não pode fumar aqui.","e":"🚭"},{"t":"fill","pre":"I think you","post":"study every day.","answer":"should","options":["should","are","did"],"pt":"Acho que você deveria estudar todo dia.","e":"📚"},{"t":"fill","pre":"Children must","post":"to school.","answer":"go","options":["go","goes","going"],"pt":"Crianças precisam ir à escola.","e":"🏫"},{"t":"fill","pre":"You","post":"not touch that. It is hot!","answer":"must","options":["must","do","are"],"pt":"Você não pode tocar nisso. Está quente!","e":"🔥"},{"t":"fill","pre":"Should I","post":"an umbrella?","answer":"take","options":["take","took","takes"],"pt":"Eu devo levar um guarda-chuva?","e":"☂️"}]},
-{"id":"cond","level":10,"title":"Se... então","icon":"🔀","kind":"phrases","items":[{"t":"fill","pre":"If it rains, I","post":"stay home.","answer":"will","options":["will","did","am"],"pt":"Se chover, eu vou ficar em casa.","e":"🌧️"},{"t":"fill","pre":"If you study, you","post":"pass the test.","answer":"will","options":["will","did","are"],"pt":"Se você estudar, você vai passar na prova.","e":"📝"},{"t":"fill","pre":"If she","post":", we will go to the beach.","answer":"comes","options":["come","comes","came"],"pt":"Se ela vier, nós vamos à praia.","e":"🏖️"},{"t":"fill","pre":"If I have time, I","post":"call you.","answer":"will","options":["will","did","am"],"pt":"Se eu tiver tempo, eu ligo para você.","e":"📞"},{"t":"fill","pre":"If it is sunny, we","post":"play outside.","answer":"will","options":["will","did","are"],"pt":"Se fizer sol, nós vamos brincar lá fora.","e":"☀️"},{"t":"fill","pre":"If you","post":"hungry, eat something.","answer":"are","options":["are","will","do"],"pt":"Se você estiver com fome, coma algo.","e":"🍽️"},{"t":"fill","pre":"If he","post":"late, we will leave.","answer":"is","options":["is","will","does"],"pt":"Se ele se atrasar, nós vamos embora.","e":"⏰"},{"t":"fill","pre":"I will help you if you","post":"me.","answer":"ask","options":["ask","will ask","asked"],"pt":"Eu te ajudo se você me pedir.","e":"🙏"},{"t":"fill","pre":"If we miss the bus, we","post":"late.","answer":"will be","options":["will be","are","were"],"pt":"Se perdermos o ônibus, vamos nos atrasar.","e":"🚌"},{"t":"fill","pre":"If you heat ice, it","post":".","answer":"melts","options":["melt","melts","melted"],"pt":"Se você esquentar o gelo, ele derrete.","e":"🧊"}]},
-{"id":"phrasal","level":10,"title":"Phrasal verbs","icon":"🔧","kind":"phrases","items":[{"t":"fill","pre":"Please turn","post":"the light.","answer":"on","options":["on","off","up"],"pt":"Por favor, ligue a luz.","e":"💡"},{"t":"fill","pre":"Turn","post":"the TV, please. I am sleeping.","answer":"off","options":["on","off","up"],"pt":"Desligue a TV, por favor. Estou dormindo.","e":"📺"},{"t":"fill","pre":"I get","post":"at six every day.","answer":"up","options":["up","down","on"],"pt":"Eu levanto às seis todo dia.","e":"⏰"},{"t":"fill","pre":"Please sit","post":".","answer":"down","options":["down","up","off"],"pt":"Por favor, sente-se.","e":"🪑"},{"t":"fill","pre":"He put","post":"his jacket.","answer":"on","options":["on","off","at"],"pt":"Ele vestiu o casaco.","e":"🧥"},{"t":"fill","pre":"Look","post":"! A car is coming.","answer":"out","options":["out","in","at"],"pt":"Cuidado! Vem um carro.","e":"🚗"},{"t":"fill","pre":"I am looking","post":"my keys.","answer":"for","options":["for","at","to"],"pt":"Eu estou procurando minhas chaves.","e":"🔑"},{"t":"fill","pre":"Please take","post":"your shoes.","answer":"off","options":["off","on","up"],"pt":"Por favor, tire os sapatos.","e":"👟"},{"t":"fill","pre":"They came","post":"from Rio yesterday.","answer":"back","options":["back","out","down"],"pt":"Eles voltaram do Rio ontem.","e":"🏠"},{"t":"fill","pre":"Do not give","post":"! You can do it.","answer":"up","options":["up","in","down"],"pt":"Não desista! Você consegue.","e":"💪"}]},
-{"id":"misto-d","level":10,"title":"Revisão (digite)","icon":"✏️","kind":"phrases","items":[{"t":"fill","mode":"type","pre":"She is","post":"than her sister.","answer":"taller","pt":"Ela é mais alta que a irmã.","e":"🧍"},{"t":"fill","mode":"type","pre":"I have never","post":"to Japan.","answer":"been","pt":"Eu nunca fui ao Japão.","e":"🗾"},{"t":"fill","mode":"type","pre":"If it rains, we will","post":"home.","answer":"stay","pt":"Se chover, nós vamos ficar em casa.","e":"🏠"},{"t":"fill","mode":"type","pre":"You should","post":"more fruit.","answer":"eat","pt":"Você deveria comer mais frutas.","e":"🍎"},{"t":"fill","mode":"type","pre":"He is the","post":"boy in the class.","answer":"tallest","pt":"Ele é o menino mais alto da turma.","e":"🧍"},{"t":"fill","mode":"type","pre":"They are","post":"a movie right now.","answer":"watching","pt":"Eles estão assistindo a um filme agora.","e":"🎬"},{"t":"fill","mode":"type","pre":"Please turn","post":"the music. It is too loud.","answer":"down","pt":"Por favor, abaixe a música. Está alto demais.","e":"🎵"},{"t":"fill","mode":"type","pre":"I have","post":"here for two years.","answer":"lived","pt":"Eu moro aqui há dois anos.","e":"🏠"},{"t":"fill","mode":"type","pre":"Yesterday we","post":"(go) to the zoo.","answer":"went","pt":"Ontem nós fomos ao zoológico.","e":"🦁"},{"t":"fill","mode":"type","pre":"What are you","post":"to do next year?","answer":"going","pt":"O que você vai fazer ano que vem?","e":"🤔"}]},
-{"id":"montar10","level":10,"title":"Frases avançadas","icon":"🧩","kind":"phrases","items":[{"t":"order","words":["She","has","lived","here","for","ten","years"],"pt":"Ela mora aqui há dez anos.","e":"🏠"},{"t":"order","words":["If","it","rains","we","will","stay","home"],"pt":"Se chover, nós vamos ficar em casa.","e":"🌧️"},{"t":"order","words":["This","is","the","best","pizza","in","town"],"pt":"Esta é a melhor pizza da cidade.","e":"🍕"},{"t":"order","words":["You","should","drink","more","water"],"pt":"Você deveria beber mais água.","e":"💧"},{"t":"order","words":["He","is","taller","than","his","father"],"pt":"Ele é mais alto que o pai.","e":"🧍"},{"t":"order","words":["I","have","never","seen","that","movie"],"pt":"Eu nunca vi esse filme.","e":"🎬"},{"t":"order","words":["They","are","waiting","for","the","bus"],"pt":"Eles estão esperando o ônibus.","e":"🚌"},{"t":"order","words":["Please","turn","off","your","phone"],"pt":"Por favor, desligue o celular.","e":"📱"},{"t":"order","words":["We","have","been","friends","since","childhood"],"pt":"Somos amigos desde a infância.","e":"👫"},{"t":"order","words":["Can","you","tell","me","the","time"],"pt":"Você pode me dizer as horas?","e":"⏰"}]},
-{"id":"montar10b","level":10,"title":"O grande final","icon":"🎓","kind":"phrases","items":[{"t":"order","words":["I","have","studied","English","for","two","months"],"pt":"Eu estudo inglês há dois meses.","e":"📚"},{"t":"order","words":["If","you","practice","every","day","you","will","improve"],"pt":"Se você praticar todo dia, vai melhorar.","e":"💪"},{"t":"order","words":["She","is","the","most","talented","singer","in","Brazil"],"pt":"Ela é a cantora mais talentosa do Brasil.","e":"🎤"},{"t":"order","words":["My","brother","is","faster","than","all","his","friends"],"pt":"Meu irmão é mais rápido que todos os amigos dele.","e":"🏃"},{"t":"order","words":["We","should","leave","early","to","avoid","the","traffic"],"pt":"Deveríamos sair cedo para evitar o trânsito.","e":"🚗"},{"t":"order","words":["They","have","not","finished","their","homework","yet"],"pt":"Eles ainda não terminaram o dever de casa.","e":"📝"},{"t":"order","words":["I","played","soccer","as","a","child"],"pt":"Eu jogava futebol quando criança.","e":"⚽"},{"t":"order","words":["What","are","you","going","to","do","this","weekend"],"pt":"O que você vai fazer neste fim de semana?","e":"🎉"},{"t":"order","words":["She","told","me","she","was","very","happy"],"pt":"Ela me disse que estava muito feliz.","e":"😊"},{"t":"order","words":["Congratulations","you","finished","all","ten","levels"],"pt":"Parabéns, você terminou todos os dez níveis!","e":"🏆"}]}
-]
+  levels: [
+    {"n":1,"name":"Primeiras palavras","blurb":"Veja a imagem, ouça a palavra e escolha a resposta."},
+    {"n":2,"name":"Frases simples","blurb":"Use palavras conhecidas em frases de três a cinco palavras."},
+    {"n":3,"name":"Complete a frase","blurb":"Pratique primeiro com opções. Depois, digite só a palavra que falta."},
+    {"n":4,"name":"Dia a dia","blurb":"Fale de rotina, dias, horas e clima."},
+    {"n":5,"name":"Perguntas","blurb":"Pergunte onde, o que e quem. Pratique respostas curtas."},
+    {"n":6,"name":"Passado","blurb":"Conte o que fez ontem e faça perguntas sobre o que aconteceu."},
+    {"n":7,"name":"Lugares e viagens","blurb":"Peça informações, encontre um lugar e faça um pedido."},
+    {"n":8,"name":"Futuro e planos","blurb":"Diga o que quer fazer e combine horários."},
+    {"n":9,"name":"Conversas","blurb":"Apresente-se, peça para repetir e dê sua opinião."},
+    {"n":10,"name":"Mais formas de dizer","blurb":"Compare, dê conselhos e diga o que pode acontecer."}
+  ],
+  lessons: [
+    {"id":"animais","level":1,"title":"Animais","icon":"🐾","kind":"words",
+      "words": [
+        {"en":"cat","pt":"gato","e":"🐱"},
+        {"en":"dog","pt":"cachorro","e":"🐶"},
+        {"en":"fish","pt":"peixe","e":"🐟"},
+        {"en":"bird","pt":"pássaro","e":"🐦"},
+        {"en":"cow","pt":"vaca","e":"🐄"},
+        {"en":"horse","pt":"cavalo","e":"🐴"}
+      ]
+    },
+
+    {"id":"frutas","level":1,"title":"Frutas","icon":"🍓","kind":"words",
+      "words": [
+        {"en":"apple","pt":"maçã","e":"🍎"},
+        {"en":"banana","pt":"banana","e":"🍌"},
+        {"en":"orange","pt":"laranja","e":"🍊"},
+        {"en":"lemon","pt":"limão","e":"🍋"},
+        {"en":"grape","pt":"uva","e":"🍇"},
+        {"en":"pear","pt":"pera","e":"🍐"}
+      ]
+    },
+
+    {"id":"casa","level":1,"title":"Dentro de casa","icon":"🏠","kind":"words",
+      "words": [
+        {"en":"book","pt":"livro","e":"📖"},
+        {"en":"bed","pt":"cama","e":"🛏️"},
+        {"en":"door","pt":"porta","e":"🚪"},
+        {"en":"key","pt":"chave","e":"🔑"},
+        {"en":"chair","pt":"cadeira","e":"🪑"},
+        {"en":"phone","pt":"celular","e":"📱"}
+      ]
+    },
+
+    {"id":"cores","level":1,"title":"Cores","icon":"🎨","kind":"words",
+      "words": [
+        {"en":"red","pt":"vermelho","e":"🔴"},
+        {"en":"blue","pt":"azul","e":"🔵"},
+        {"en":"green","pt":"verde","e":"🟢"},
+        {"en":"yellow","pt":"amarelo","e":"🟡"},
+        {"en":"black","pt":"preto","e":"⚫"},
+        {"en":"white","pt":"branco","e":"⚪"}
+      ]
+    },
+
+    {"id":"comida","level":1,"title":"Comida e bebida","icon":"🍕","kind":"words",
+      "words": [
+        {"en":"water","pt":"água","e":"💧"},
+        {"en":"milk","pt":"leite","e":"🥛"},
+        {"en":"bread","pt":"pão","e":"🍞"},
+        {"en":"rice","pt":"arroz","e":"🍚"},
+        {"en":"egg","pt":"ovo","e":"🥚"},
+        {"en":"cheese","pt":"queijo","e":"🧀"}
+      ]
+    },
+
+    {"id":"natureza","level":1,"title":"Natureza","icon":"🌳","kind":"words",
+      "words": [
+        {"en":"sun","pt":"sol","e":"☀️"},
+        {"en":"moon","pt":"lua","e":"🌙"},
+        {"en":"star","pt":"estrela","e":"⭐"},
+        {"en":"tree","pt":"árvore","e":"🌳"},
+        {"en":"rain","pt":"chuva","e":"🌧️"},
+        {"en":"flower","pt":"flor","e":"🌸"}
+      ]
+    },
+
+    {"id":"corpo","level":1,"title":"Corpo","icon":"✋","kind":"words",
+      "words": [
+        {"en":"hand","pt":"mão","e":"✋"},
+        {"en":"eye","pt":"olho","e":"👁️"},
+        {"en":"nose","pt":"nariz","e":"👃"},
+        {"en":"ear","pt":"orelha","e":"👂"},
+        {"en":"mouth","pt":"boca","e":"👄"},
+        {"en":"arm","pt":"braço","e":"💪"}
+      ]
+    },
+
+    {"id":"roupas","level":1,"title":"Roupas","icon":"👕","kind":"words",
+      "words": [
+        {"en":"shirt","pt":"camiseta","e":"👕"},
+        {"en":"pants","pt":"calça","e":"👖"},
+        {"en":"shoe","pt":"sapato","e":"👟"},
+        {"en":"dress","pt":"vestido","e":"👗"},
+        {"en":"hat","pt":"chapéu","e":"🎩"},
+        {"en":"bag","pt":"bolsa","e":"👜"}
+      ]
+    },
+
+    {"id":"transporte","level":1,"title":"Transportes","icon":"🚗","kind":"words",
+      "words": [
+        {"en":"car","pt":"carro","e":"🚗"},
+        {"en":"bus","pt":"ônibus","e":"🚌"},
+        {"en":"bike","pt":"bicicleta","e":"🚲"},
+        {"en":"train","pt":"trem","e":"🚆"},
+        {"en":"boat","pt":"barco","e":"⛵"},
+        {"en":"plane","pt":"avião","e":"✈️"}
+      ]
+    },
+
+    {"id":"numeros","level":1,"title":"Números de 1 a 6","icon":"🔢","kind":"words",
+      "words": [
+        {"en":"one","pt":"um","e":"1","num":true},
+        {"en":"two","pt":"dois","e":"2","num":true},
+        {"en":"three","pt":"três","e":"3","num":true},
+        {"en":"four","pt":"quatro","e":"4","num":true},
+        {"en":"five","pt":"cinco","e":"5","num":true},
+        {"en":"six","pt":"seis","e":"6","num":true}
+      ]
+    },
+
+    {"id":"ser","level":2,"icon":"🙋","kind":"phrases","title":"Eu sou, você é","tip":"Com I, use am. Com you, use are.","example":{"en":"I am Ana.","pt":"Eu sou a Ana."},
+      "items": [
+        {"t":"fill","pre":"I","post":"Leo.","answer":"am","pt":"Eu sou o Leo.","options":["am","are"]},
+        {"t":"fill","pre":"You","post":"Ana.","answer":"are","pt":"Você é a Ana.","options":["am","are"]},
+        {"t":"fill","pre":"I","post":"happy.","answer":"am","pt":"Eu estou feliz.","options":["am","are"]},
+        {"t":"fill","pre":"You","post":"happy.","answer":"are","pt":"Você está feliz.","options":["am","are"]},
+        {"t":"fill","pre":"I","post":"here.","answer":"am","pt":"Eu estou aqui.","options":["am","are"]}
+      ]
+    },
+
+    {"id":"verbos","level":2,"icon":"🍽️","kind":"phrases","title":"Comer, beber e ler","tip":"Eat é comer, drink é beber e read é ler. Depois de I, use o verbo assim.","example":{"en":"I drink water.","pt":"Eu bebo água."},
+      "items": [
+        {"t":"fill","pre":"I","post":"bread.","answer":"eat","pt":"Eu como pão.","options":["eat","drink","read"]},
+        {"t":"fill","pre":"I","post":"milk.","answer":"drink","pt":"Eu bebo leite.","options":["eat","drink","read"]},
+        {"t":"fill","pre":"I","post":"books.","answer":"read","pt":"Eu leio livros.","options":["eat","drink","read"]},
+        {"t":"fill","pre":"I","post":"pizza.","answer":"eat","pt":"Eu como pizza.","options":["eat","drink","read"]},
+        {"t":"fill","pre":"I","post":"coffee.","answer":"drink","pt":"Eu bebo café.","options":["eat","drink","read"]}
+      ]
+    },
+
+    {"id":"montar1","level":2,"icon":"🧩","kind":"phrases","title":"Monte sua primeira frase","tip":"Comece por I e coloque a ação logo depois.","example":{"en":"I drink water.","pt":"Eu bebo água."},
+      "items": [
+        {"t":"order","words":["I","eat","rice."],"pt":"Eu como arroz."},
+        {"t":"order","words":["I","drink","milk."],"pt":"Eu bebo leite."},
+        {"t":"order","words":["I","read","books."],"pt":"Eu leio livros."},
+        {"t":"order","words":["I","eat","bread."],"pt":"Eu como pão."},
+        {"t":"order","words":["I","am","happy."],"pt":"Eu estou feliz."}
+      ]
+    },
+
+    {"id":"ter","level":2,"icon":"🎁","kind":"phrases","title":"Eu tenho, você tem","tip":"Use have depois de I ou you.","example":{"en":"I have a cat.","pt":"Eu tenho um gato."},
+      "items": [
+        {"t":"fill","pre":"I","post":"a dog.","answer":"have","pt":"Eu tenho um cachorro.","options":["have","like"]},
+        {"t":"fill","pre":"You","post":"a bike.","answer":"have","pt":"Você tem uma bicicleta.","options":["have","like"]},
+        {"t":"fill","pre":"I","post":"a book.","answer":"have","pt":"Eu tenho um livro.","options":["have","like"]},
+        {"t":"fill","pre":"I","post":"your book.","answer":"like","pt":"Eu gosto do seu livro.","options":["have","like"]},
+        {"t":"fill","pre":"You","post":"a key.","answer":"have","pt":"Você tem uma chave.","options":["have","like"]}
+      ]
+    },
+
+    {"id":"artigos","level":2,"icon":"🔤","kind":"phrases","title":"Um ou uma","tip":"A vira an antes de um som de vogal, como em apple.","example":{"en":"I have an apple.","pt":"Eu tenho uma maçã."},
+      "items": [
+        {"t":"fill","pre":"I have","post":"dog.","answer":"a","pt":"Eu tenho um cachorro.","options":["a","an"]},
+        {"t":"fill","pre":"I have","post":"egg.","answer":"an","pt":"Eu tenho um ovo.","options":["a","an"]},
+        {"t":"fill","pre":"You have","post":"book.","answer":"a","pt":"Você tem um livro.","options":["a","an"]},
+        {"t":"fill","pre":"I have","post":"orange.","answer":"an","pt":"Eu tenho uma laranja.","options":["a","an"]},
+        {"t":"fill","pre":"You have","post":"phone.","answer":"a","pt":"Você tem um celular.","options":["a","an"]}
+      ]
+    },
+
+    {"id":"plural","level":2,"icon":"📦","kind":"phrases","title":"Um e vários","tip":"Neste grupo de palavras, acrescente s para indicar mais de um.","example":{"en":"I have two cats.","pt":"Eu tenho dois gatos."},
+      "items": [
+        {"t":"fill","pre":"I have one","post":".","answer":"cat","pt":"Eu tenho um gato.","options":["cat","cats"]},
+        {"t":"fill","pre":"I have two","post":".","answer":"dogs","pt":"Eu tenho dois cachorros.","options":["dogs","dog"]},
+        {"t":"fill","pre":"I have three","post":".","answer":"books","pt":"Eu tenho três livros.","options":["books","book"]},
+        {"t":"fill","pre":"I have one","post":".","answer":"key","pt":"Eu tenho uma chave.","options":["key","keys"]},
+        {"t":"fill","pre":"I have two","post":".","answer":"apples","pt":"Eu tenho duas maçãs.","options":["apples","apple"]}
+      ]
+    },
+
+    {"id":"este","level":2,"icon":"👉","kind":"phrases","title":"Este e aquele","tip":"This é este aqui. That é aquele ali.","example":{"en":"This is a cat.","pt":"Este aqui é um gato."},
+      "items": [
+        {"t":"fill","pre":"","post":"is a dog.","answer":"That","pt":"Aquele ali é um cachorro.","options":["This","That"]},
+        {"t":"fill","pre":"","post":"is a bus.","answer":"This","pt":"Este aqui é um ônibus.","options":["This","That"]},
+        {"t":"fill","pre":"","post":"is a car.","answer":"That","pt":"Aquele ali é um carro.","options":["This","That"]},
+        {"t":"fill","pre":"","post":"is a book.","answer":"This","pt":"Este aqui é um livro.","options":["This","That"]},
+        {"t":"fill","pre":"","post":"is a chair.","answer":"That","pt":"Aquela ali é uma cadeira.","options":["This","That"]}
+      ]
+    },
+
+    {"id":"possessivos","level":2,"icon":"🧢","kind":"phrases","title":"Meu e seu","tip":"My significa meu ou minha. Your significa seu ou sua.","example":{"en":"This is my book.","pt":"Este é o meu livro."},
+      "items": [
+        {"t":"fill","pre":"This is","post":"phone.","answer":"your","pt":"Este é o seu celular.","options":["my","your"]},
+        {"t":"fill","pre":"This is","post":"key.","answer":"my","pt":"Esta é a minha chave.","options":["my","your"]},
+        {"t":"fill","pre":"That is","post":"car.","answer":"your","pt":"Aquele é o seu carro.","options":["my","your"]},
+        {"t":"fill","pre":"This is","post":"bag.","answer":"my","pt":"Esta é a minha bolsa.","options":["my","your"]},
+        {"t":"fill","pre":"That is","post":"dog.","answer":"your","pt":"Aquele é o seu cachorro.","options":["my","your"]}
+      ]
+    },
+
+    {"id":"gostar","level":2,"icon":"❤️","kind":"phrases","title":"Do que eu gosto","tip":"Like significa gostar. Dá para usar I like com uma comida ou outra coisa de que você gosta.","example":{"en":"I like pizza.","pt":"Eu gosto de pizza."},
+      "items": [
+        {"t":"fill","pre":"I","post":"milk.","answer":"like","pt":"Eu gosto de leite.","options":["like","have"]},
+        {"t":"fill","pre":"I","post":"an apple.","answer":"have","pt":"Eu tenho uma maçã.","options":["like","have"]},
+        {"t":"fill","pre":"I","post":"cheese.","answer":"like","pt":"Eu gosto de queijo.","options":["like","have"]},
+        {"t":"fill","pre":"I","post":"a cat.","answer":"have","pt":"Eu tenho um gato.","options":["like","have"]},
+        {"t":"fill","pre":"I","post":"cats.","answer":"like","pt":"Eu gosto de gatos.","options":["like","have"]}
+      ]
+    },
+
+    {"id":"montar1b","level":2,"icon":"🧩","kind":"phrases","title":"Revise suas primeiras frases","tip":"Leia a tradução e monte frases com as palavras que você já viu.","example":{"en":"I like apples.","pt":"Eu gosto de maçãs."},
+      "items": [
+        {"t":"order","words":["I","have","a","cat."],"pt":"Eu tenho um gato."},
+        {"t":"order","words":["You","are","happy."],"pt":"Você está feliz."},
+        {"t":"order","words":["This","is","my","book."],"pt":"Este é o meu livro."},
+        {"t":"order","words":["I","eat","an","egg."],"pt":"Eu como um ovo."},
+        {"t":"order","words":["That","is","your","car."],"pt":"Aquele é o seu carro."}
+      ]
+    },
+
+    {"id":"onde","level":3,"icon":"📍","kind":"phrases","title":"Onde fica?","tip":"Use in para dentro, on para em cima e under para embaixo.","example":{"en":"The key is in the bag.","pt":"A chave está dentro da bolsa."},
+      "items": [
+        {"t":"fill","pre":"The cat is","post":"the bed.","answer":"under","pt":"O gato está debaixo da cama.","options":["in","on","under"]},
+        {"t":"fill","pre":"The book is","post":"the chair.","answer":"on","pt":"O livro está em cima da cadeira.","options":["in","on","under"]},
+        {"t":"fill","pre":"The phone is","post":"the bag.","answer":"in","pt":"O celular está dentro da bolsa.","options":["in","on","under"]},
+        {"t":"fill","pre":"The dog is","post":"the chair.","answer":"under","pt":"O cachorro está debaixo da cadeira.","options":["in","on","under"]},
+        {"t":"fill","pre":"The bag is","post":"the bed.","answer":"on","pt":"A bolsa está em cima da cama.","options":["in","on","under"]}
+      ]
+    },
+
+    {"id":"livre","level":3,"icon":"✍️","kind":"phrases","title":"Ele e ela","tip":"He significa ele. She significa ela. Em ambos os casos, use is.","example":{"en":"He is here.","pt":"Ele está aqui."},
+      "items": [
+        {"t":"fill","pre":"","post":"is at home.","answer":"She","pt":"Ela está em casa.","options":["He","She"]},
+        {"t":"fill","pre":"","post":"is happy.","answer":"He","pt":"Ele está feliz.","options":["He","She"]},
+        {"t":"fill","pre":"","post":"is here.","answer":"She","pt":"Ela está aqui.","options":["He","She"]},
+        {"t":"fill","pre":"","post":"is at home.","answer":"He","pt":"Ele está em casa.","options":["He","She"]},
+        {"t":"fill","pre":"","post":"is happy.","answer":"She","pt":"Ela está feliz.","options":["He","She"]}
+      ]
+    },
+
+    {"id":"montar2","level":3,"icon":"🧠","kind":"phrases","title":"Em casa e por perto","tip":"Monte a frase a partir de quem ou do que aparece na tradução.","example":{"en":"She is at home.","pt":"Ela está em casa."},
+      "items": [
+        {"t":"order","words":["He","is","happy."],"pt":"Ele está feliz."},
+        {"t":"order","words":["She","is","here."],"pt":"Ela está aqui."},
+        {"t":"order","words":["The","cat","is","under","the","bed."],"pt":"O gato está debaixo da cama."},
+        {"t":"order","words":["The","book","is","on","the","chair."],"pt":"O livro está em cima da cadeira."},
+        {"t":"order","words":["The","key","is","in","the","bag."],"pt":"A chave está dentro da bolsa."}
+      ]
+    },
+
+    {"id":"ser-d","level":3,"icon":"✏️","kind":"phrases","title":"Complete com am, is ou are","tip":"I am, you are, he is e she is. Você vai digitar só a palavra que falta.","example":{"en":"She is happy.","pt":"Ela está feliz."},
+      "items": [
+        {"t":"fill","pre":"He","post":"here.","answer":"is","pt":"Ele está aqui.","options":["am","is","are"]},
+        {"t":"fill","pre":"I","post":"Ana.","answer":"am","pt":"Eu sou a Ana.","options":["am","is","are"]},
+        {"t":"fill","pre":"You","post":"here.","answer":"are","pt":"Você está aqui.","mode":"type"},
+        {"t":"fill","pre":"I","post":"happy.","answer":"am","pt":"Eu estou feliz.","mode":"type"},
+        {"t":"fill","pre":"She","post":"at home.","answer":"is","pt":"Ela está em casa.","mode":"type"}
+      ]
+    },
+
+    {"id":"ter-d","level":3,"icon":"🎁","kind":"phrases","title":"Have e has","tip":"Use have com I ou you e has com he ou she.","example":{"en":"He has a dog.","pt":"Ele tem um cachorro."},
+      "items": [
+        {"t":"fill","pre":"I","post":"a bike.","answer":"have","pt":"Eu tenho uma bicicleta.","options":["have","has"]},
+        {"t":"fill","pre":"She","post":"a cat.","answer":"has","pt":"Ela tem um gato.","options":["have","has"]},
+        {"t":"fill","pre":"You","post":"a bag.","answer":"have","pt":"Você tem uma bolsa.","mode":"type"},
+        {"t":"fill","pre":"He","post":"a book.","answer":"has","pt":"Ele tem um livro.","mode":"type"},
+        {"t":"fill","pre":"She","post":"an apple.","answer":"has","pt":"Ela tem uma maçã.","mode":"type"}
+      ]
+    },
+
+    {"id":"art-d","level":3,"icon":"🔤","kind":"phrases","title":"A ou an, sem olhar","tip":"Use an quando a palavra seguinte começar com som de vogal.","example":{"en":"She has an egg.","pt":"Ela tem um ovo."},
+      "items": [
+        {"t":"fill","pre":"He has","post":"bike.","answer":"a","pt":"Ele tem uma bicicleta.","options":["a","an"]},
+        {"t":"fill","pre":"She has","post":"apple.","answer":"an","pt":"Ela tem uma maçã.","options":["a","an"]},
+        {"t":"fill","pre":"I have","post":"book.","answer":"a","pt":"Eu tenho um livro.","mode":"type"},
+        {"t":"fill","pre":"He has","post":"orange.","answer":"an","pt":"Ele tem uma laranja.","mode":"type"},
+        {"t":"fill","pre":"You have","post":"phone.","answer":"a","pt":"Você tem um celular.","mode":"type"}
+      ]
+    },
+
+    {"id":"cores-d","level":3,"icon":"🌈","kind":"phrases","title":"Como dizer a cor","tip":"Quando a cor descreve um objeto, ela vem antes dele.","example":{"en":"I have a red bag.","pt":"Eu tenho uma bolsa vermelha."},
+      "items": [
+        {"t":"fill","pre":"She has a","post":"car.","answer":"blue","pt":"Ela tem um carro azul.","options":["red","blue","green"]},
+        {"t":"fill","pre":"He has a","post":"shirt.","answer":"green","pt":"Ele tem uma camiseta verde.","options":["red","blue","green"]},
+        {"t":"fill","pre":"I have a","post":"bag.","answer":"blue","pt":"Eu tenho uma bolsa azul.","mode":"type"},
+        {"t":"fill","pre":"She has a","post":"bike.","answer":"red","pt":"Ela tem uma bicicleta vermelha.","mode":"type"},
+        {"t":"fill","pre":"You have a","post":"bag.","answer":"green","pt":"Você tem uma bolsa verde.","mode":"type"}
+      ]
+    },
+
+    {"id":"animais-d","level":3,"icon":"🐾","kind":"phrases","title":"O que eles comem","tip":"Com he, she ou um animal no singular, eat vira eats e drink vira drinks.","example":{"en":"The cat eats fish.","pt":"O gato come peixe."},
+      "items": [
+        {"t":"fill","pre":"The dog","post":"water.","answer":"drinks","pt":"O cachorro bebe água.","options":["eats","drinks"]},
+        {"t":"fill","pre":"The dog","post":"meat.","answer":"eats","pt":"O cachorro come carne.","options":["eats","drinks"]},
+        {"t":"fill","pre":"The cat","post":"water.","answer":"drinks","pt":"O gato bebe água.","mode":"type"},
+        {"t":"fill","pre":"She","post":"fish.","answer":"eats","pt":"Ela come peixe.","mode":"type"},
+        {"t":"fill","pre":"He","post":"milk.","answer":"drinks","pt":"Ele bebe leite.","mode":"type"}
+      ]
+    },
+
+    {"id":"comida-d","level":3,"icon":"🍽️","kind":"phrases","title":"Eu gosto, ela gosta","tip":"Use like com I e likes com he ou she.","example":{"en":"She likes pizza.","pt":"Ela gosta de pizza."},
+      "items": [
+        {"t":"fill","pre":"I","post":"coffee.","answer":"like","pt":"Eu gosto de café.","options":["like","likes"]},
+        {"t":"fill","pre":"He","post":"rice.","answer":"likes","pt":"Ele gosta de arroz.","options":["like","likes"]},
+        {"t":"fill","pre":"You","post":"cheese.","answer":"like","pt":"Você gosta de queijo.","mode":"type"},
+        {"t":"fill","pre":"She","post":"apples.","answer":"likes","pt":"Ela gosta de maçãs.","mode":"type"},
+        {"t":"fill","pre":"He","post":"bread.","answer":"likes","pt":"Ele gosta de pão.","mode":"type"}
+      ]
+    },
+
+    {"id":"montar3","level":3,"icon":"🧠","kind":"phrases","title":"Revise as frases do nível","tip":"Procure o sujeito e o verbo antes de acrescentar o resto da frase.","example":{"en":"He has a blue bike.","pt":"Ele tem uma bicicleta azul."},
+      "items": [
+        {"t":"order","words":["She","has","a","red","bag."],"pt":"Ela tem uma bolsa vermelha."},
+        {"t":"order","words":["The","cat","drinks","water."],"pt":"O gato bebe água."},
+        {"t":"order","words":["He","likes","apples."],"pt":"Ele gosta de maçãs."},
+        {"t":"order","words":["It","is","in","my","bag."],"pt":"Está dentro da minha bolsa."},
+        {"t":"order","words":["She","has","an","orange."],"pt":"Ela tem uma laranja."}
+      ]
+    },
+
+    {"id":"dias","level":4,"icon":"📅","kind":"phrases","title":"Dias da semana","tip":"Use on antes do dia e comece o nome com letra maiúscula.","example":{"en":"I work on Monday.","pt":"Eu trabalho na segunda-feira."},
+      "items": [
+        {"t":"fill","pre":"I study on","post":".","answer":"Tuesday","pt":"Eu estudo na terça-feira.","options":["Monday","Tuesday","Friday"]},
+        {"t":"fill","pre":"I work on","post":".","answer":"Friday","pt":"Eu trabalho na sexta-feira.","options":["Monday","Tuesday","Friday"]},
+        {"t":"fill","pre":"I study on","post":".","answer":"Monday","pt":"Eu estudo na segunda-feira.","options":["Monday","Tuesday","Friday"]},
+        {"t":"fill","pre":"I work on","post":".","answer":"Tuesday","pt":"Eu trabalho na terça-feira.","options":["Monday","Tuesday","Friday"]},
+        {"t":"fill","pre":"I study on","post":".","answer":"Friday","pt":"Eu estudo na sexta-feira.","options":["Monday","Tuesday","Friday"]}
+      ]
+    },
+
+    {"id":"meses1","level":4,"icon":"🗓️","kind":"phrases","title":"Janeiro, fevereiro e março","tip":"Use in antes do mês e escreva o nome com letra maiúscula.","example":{"en":"My birthday is in January.","pt":"Meu aniversário é em janeiro."},
+      "items": [
+        {"t":"fill","pre":"I travel in","post":".","answer":"February","pt":"Eu viajo em fevereiro.","options":["January","February","March"]},
+        {"t":"fill","pre":"I start in","post":".","answer":"March","pt":"Eu começo em março.","options":["January","February","March"]},
+        {"t":"fill","pre":"We travel in","post":".","answer":"January","pt":"Nós viajamos em janeiro.","options":["January","February","March"]},
+        {"t":"fill","pre":"My birthday is in","post":".","answer":"February","pt":"Meu aniversário é em fevereiro.","options":["January","February","March"]},
+        {"t":"fill","pre":"We start in","post":".","answer":"March","pt":"Nós começamos em março.","options":["January","February","March"]}
+      ]
+    },
+
+    {"id":"meses2","level":4,"icon":"📆","kind":"phrases","title":"As estações","tip":"Use in the antes das estações praticadas aqui.","example":{"en":"It is hot in the summer.","pt":"Faz calor no verão."},
+      "items": [
+        {"t":"fill","pre":"It is cold in the","post":".","answer":"winter","pt":"Faz frio no inverno.","options":["summer","winter","spring","autumn"]},
+        {"t":"fill","pre":"I travel in the","post":".","answer":"spring","pt":"Eu viajo na primavera.","options":["summer","winter","spring","autumn"]},
+        {"t":"fill","pre":"I travel in the","post":".","answer":"autumn","pt":"Eu viajo no outono.","options":["summer","winter","spring","autumn"]},
+        {"t":"fill","pre":"We work in the","post":".","answer":"summer","pt":"Nós trabalhamos no verão.","options":["summer","winter","spring","autumn"]},
+        {"t":"fill","pre":"We study in the","post":".","answer":"winter","pt":"Nós estudamos no inverno.","options":["summer","winter","spring","autumn"]}
+      ]
+    },
+
+    {"id":"horas","level":4,"icon":"🕐","kind":"phrases","title":"A que horas?","tip":"Use at para indicar o horário. Seven é sete e o’clock marca a hora cheia.","example":{"en":"I get up at seven.","pt":"Eu me levanto às sete."},
+      "items": [
+        {"t":"fill","pre":"I start","post":"eight.","answer":"at","pt":"Eu começo às oito.","options":["at","in","on"]},
+        {"t":"fill","pre":"I eat","post":"twelve.","answer":"at","pt":"Eu como ao meio-dia.","options":["at","in","on"]},
+        {"t":"fill","pre":"I work","post":"Monday.","answer":"on","pt":"Eu trabalho na segunda-feira.","options":["at","in","on"]},
+        {"t":"fill","pre":"I travel","post":"March.","answer":"in","pt":"Eu viajo em março.","options":["at","in","on"]},
+        {"t":"fill","pre":"I get home","post":"six.","answer":"at","pt":"Eu chego em casa às seis.","options":["at","in","on"]}
+      ]
+    },
+
+    {"id":"clima","level":4,"icon":"🌦️","kind":"phrases","title":"Como está o tempo?","tip":"Use It is para falar do tempo. Hot quer dizer quente e cold quer dizer frio.","example":{"en":"It is hot today.","pt":"Faz calor hoje."},
+      "items": [
+        {"t":"fill","pre":"It is","post":"today.","answer":"cold","pt":"Faz frio hoje.","options":["hot","cold","sunny","cloudy"]},
+        {"t":"fill","pre":"It is","post":"today.","answer":"sunny","pt":"Hoje está ensolarado.","options":["hot","cold","sunny","cloudy"]},
+        {"t":"fill","pre":"It is","post":"today.","answer":"cloudy","pt":"Hoje está nublado.","options":["hot","cold","sunny","cloudy"]},
+        {"t":"fill","pre":"It is","post":"here.","answer":"hot","pt":"Faz calor aqui.","options":["hot","cold","sunny","cloudy"]},
+        {"t":"fill","pre":"It is","post":"here.","answer":"cold","pt":"Faz frio aqui.","options":["hot","cold","sunny","cloudy"]}
+      ]
+    },
+
+    {"id":"acoes","level":4,"icon":"🏃","kind":"phrases","title":"Meu dia em ações","tip":"Get up é se levantar, work é trabalhar e study é estudar.","example":{"en":"I get up at seven.","pt":"Eu me levanto às sete."},
+      "items": [
+        {"t":"fill","pre":"I","post":"at home.","answer":"work","pt":"Eu trabalho em casa.","options":["get up","work","study"]},
+        {"t":"fill","pre":"I","post":"at night.","answer":"study","pt":"Eu estudo à noite.","options":["get up","work","study"]},
+        {"t":"fill","pre":"I","post":"at six.","answer":"get up","pt":"Eu me levanto às seis.","options":["get up","work","study"]},
+        {"t":"fill","pre":"I","post":"on Friday.","answer":"study","pt":"Eu estudo na sexta-feira.","options":["get up","work","study"]},
+        {"t":"fill","pre":"I","post":"on Tuesday.","answer":"work","pt":"Eu trabalho na terça-feira.","options":["get up","work","study"]}
+      ]
+    },
+
+    {"id":"rotina","level":4,"icon":"⏰","kind":"phrases","title":"Manhã, tarde e noite","tip":"Use in the morning para de manhã, in the afternoon para à tarde e at night para à noite.","example":{"en":"I drink coffee in the morning.","pt":"Eu tomo café de manhã."},
+      "items": [
+        {"t":"fill","pre":"I work","post":".","answer":"in the afternoon","pt":"Eu trabalho à tarde.","options":["in the morning","in the afternoon","at night"]},
+        {"t":"fill","pre":"I study","post":".","answer":"at night","pt":"Eu estudo à noite.","options":["in the morning","in the afternoon","at night"]},
+        {"t":"fill","pre":"I read","post":".","answer":"in the morning","pt":"Eu leio de manhã.","options":["in the morning","in the afternoon","at night"]},
+        {"t":"fill","pre":"I drink water","post":".","answer":"in the afternoon","pt":"Eu bebo água à tarde.","options":["in the morning","in the afternoon","at night"]},
+        {"t":"fill","pre":"I eat rice","post":".","answer":"at night","pt":"Eu como arroz à noite.","options":["in the morning","in the afternoon","at night"]}
+      ]
+    },
+
+    {"id":"dias-d","level":4,"icon":"✍️","kind":"phrases","title":"Revise on, in e at","tip":"Para os exemplos desta lição, use on com dias, in com meses e at com horários.","example":{"en":"I work on Friday.","pt":"Eu trabalho na sexta-feira."},
+      "items": [
+        {"t":"fill","pre":"I study","post":"eight.","answer":"at","pt":"Eu estudo às oito.","options":["on","in","at"]},
+        {"t":"fill","pre":"I travel","post":"March.","answer":"in","pt":"Eu viajo em março.","options":["on","in","at"]},
+        {"t":"fill","pre":"I work","post":"Monday.","answer":"on","pt":"Eu trabalho na segunda-feira.","mode":"type"},
+        {"t":"fill","pre":"I start","post":"seven.","answer":"at","pt":"Eu começo às sete.","mode":"type"},
+        {"t":"fill","pre":"I travel","post":"January.","answer":"in","pt":"Eu viajo em janeiro.","mode":"type"}
+      ]
+    },
+
+    {"id":"clima-f","level":4,"icon":"☔","kind":"phrases","title":"Frio ou calor","tip":"Pense em hot para calor e cold para frio. Use a dica se travar.","example":{"en":"It is cold here.","pt":"Faz frio aqui."},
+      "items": [
+        {"t":"fill","pre":"It is","post":"in the summer.","answer":"hot","pt":"Faz calor no verão.","options":["hot","cold"]},
+        {"t":"fill","pre":"It is","post":"in the winter.","answer":"cold","pt":"Faz frio no inverno.","options":["hot","cold"]},
+        {"t":"fill","pre":"It is","post":"here.","answer":"hot","pt":"Faz calor aqui.","mode":"type"},
+        {"t":"fill","pre":"It is","post":"today.","answer":"cold","pt":"Faz frio hoje.","mode":"type"},
+        {"t":"fill","pre":"It is","post":"today.","answer":"hot","pt":"Faz calor hoje.","mode":"type"}
+      ]
+    },
+
+    {"id":"montar4","level":4,"icon":"🧩","kind":"phrases","title":"Conte como é seu dia","tip":"Monte frases com as ações e os horários que você praticou.","example":{"en":"I get up at seven.","pt":"Eu me levanto às sete."},
+      "items": [
+        {"t":"order","words":["I","drink","coffee","in","the","morning."],"pt":"Eu tomo café de manhã."},
+        {"t":"order","words":["I","work","at","home."],"pt":"Eu trabalho em casa."},
+        {"t":"order","words":["I","study","at","night."],"pt":"Eu estudo à noite."},
+        {"t":"order","words":["I","work","on","Friday."],"pt":"Eu trabalho na sexta-feira.","alts":["on Friday I work."]},
+        {"t":"order","words":["It","is","sunny","today."],"pt":"Hoje está ensolarado."}
+      ]
+    },
+
+    {"id":"wh","level":5,"icon":"❓","kind":"phrases","title":"O quê, onde e quem","tip":"Use what para o que, where para onde e who para quem.","example":{"en":"Where is my book?","pt":"Onde está o meu livro?"},
+      "items": [
+        {"t":"fill","pre":"","post":"is this?","answer":"What","pt":"O que é isto?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is she?","answer":"Who","pt":"Quem é ela?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is your bag?","answer":"Where","pt":"Onde está a sua bolsa?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is your name?","answer":"What","pt":"Qual é o seu nome?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is he?","answer":"Who","pt":"Quem é ele?","options":["What","Where","Who"]}
+      ]
+    },
+
+    {"id":"isare","level":5,"icon":"🙋","kind":"phrases","title":"Pergunte com is ou are","tip":"Traga is ou are para o começo da pergunta. Use are com you e is com he ou she.","example":{"en":"Are you at home?","pt":"Você está em casa?"},
+      "items": [
+        {"t":"fill","pre":"","post":"she happy?","answer":"Is","pt":"Ela está feliz?","options":["Is","Are"]},
+        {"t":"fill","pre":"","post":"you here?","answer":"Are","pt":"Você está aqui?","options":["Is","Are"]},
+        {"t":"fill","pre":"","post":"he at home?","answer":"Is","pt":"Ele está em casa?","options":["Is","Are"]},
+        {"t":"fill","pre":"","post":"you happy?","answer":"Are","pt":"Você está feliz?","options":["Is","Are"]},
+        {"t":"fill","pre":"","post":"she here?","answer":"Is","pt":"Ela está aqui?","options":["Is","Are"]}
+      ]
+    },
+
+    {"id":"dodoes","level":5,"icon":"💬","kind":"phrases","title":"Pergunte com do ou does","tip":"Comece com do para you ou does para he e she. Depois, use o verbo na forma básica.","example":{"en":"Do you like coffee?","pt":"Você gosta de café?"},
+      "items": [
+        {"t":"fill","pre":"","post":"she like pizza?","answer":"Does","pt":"Ela gosta de pizza?","options":["Do","Does"]},
+        {"t":"fill","pre":"","post":"you have a bike?","answer":"Do","pt":"Você tem uma bicicleta?","options":["Do","Does"]},
+        {"t":"fill","pre":"","post":"he have a dog?","answer":"Does","pt":"Ele tem um cachorro?","options":["Do","Does"]},
+        {"t":"fill","pre":"","post":"you work at home?","answer":"Do","pt":"Você trabalha em casa?","options":["Do","Does"]},
+        {"t":"fill","pre":"","post":"she study at night?","answer":"Does","pt":"Ela estuda à noite?","options":["Do","Does"]}
+      ]
+    },
+
+    {"id":"can","level":5,"icon":"💪","kind":"phrases","title":"Você consegue?","tip":"Comece a pergunta com Can e escreva o verbo principal sem to.","example":{"en":"Can you help?","pt":"Você pode ajudar?"},
+      "items": [
+        {"t":"fill","pre":"","post":"you swim?","answer":"Can","pt":"Você sabe nadar?","options":["Can","Do","Does"]},
+        {"t":"fill","pre":"","post":"you swim?","answer":"Do","pt":"Você nada?","options":["Can","Do","Does"]},
+        {"t":"fill","pre":"","post":"she read?","answer":"Can","pt":"Ela sabe ler?","options":["Can","Do","Does"]},
+        {"t":"fill","pre":"","post":"she read at night?","answer":"Does","pt":"Ela lê à noite?","options":["Can","Do","Does"]},
+        {"t":"fill","pre":"","post":"he come?","answer":"Can","pt":"Ele pode vir?","options":["Can","Do","Does"]}
+      ]
+    },
+
+    {"id":"short","level":5,"icon":"👍","kind":"phrases","title":"Sim e não","tip":"Na resposta curta, use o verbo que abriu a pergunta. Para Are you?, responda com I am.","example":{"en":"Do you like tea? Yes, I do.","pt":"Você gosta de chá? Sim, gosto."},
+      "items": [
+        {"t":"fill","pre":"Are you at home? Yes, I","post":".","answer":"am","pt":"Você está em casa? Sim, estou.","options":["do","am","can"]},
+        {"t":"fill","pre":"Can you swim? Yes, I","post":".","answer":"can","pt":"Você sabe nadar? Sim, sei.","options":["do","am","can"]},
+        {"t":"fill","pre":"Do you work here? Yes, I","post":".","answer":"do","pt":"Você trabalha aqui? Sim, trabalho.","options":["do","am","can"]},
+        {"t":"fill","pre":"Can you help? Yes, I","post":".","answer":"can","pt":"Você pode ajudar? Sim, posso.","options":["do","am","can"]},
+        {"t":"fill","pre":"Are you happy? Yes, I","post":".","answer":"am","pt":"Você está feliz? Sim, estou.","options":["do","am","can"]}
+      ]
+    },
+
+    {"id":"familia","level":5,"icon":"👪","kind":"phrases","title":"Fale da sua família","tip":"Brother é irmão, sister é irmã e father é pai.","example":{"en":"Is he your brother?","pt":"Ele é seu irmão?"},
+      "items": [
+        {"t":"fill","pre":"Is she your","post":"?","answer":"sister","pt":"Ela é sua irmã?","options":["brother","sister","father","mother"]},
+        {"t":"fill","pre":"Where is your","post":"?","answer":"father","pt":"Onde está o seu pai?","options":["brother","sister","father","mother"]},
+        {"t":"fill","pre":"Is she your","post":"?","answer":"mother","pt":"Ela é sua mãe?","options":["brother","sister","father","mother"]},
+        {"t":"fill","pre":"Where is your","post":"?","answer":"sister","pt":"Onde está a sua irmã?","options":["brother","sister","father","mother"]},
+        {"t":"fill","pre":"Is he your","post":"?","answer":"father","pt":"Ele é seu pai?","options":["brother","sister","father","mother"]}
+      ]
+    },
+
+    {"id":"howmany","level":5,"icon":"🔢","kind":"phrases","title":"Quanto ou quantos?","tip":"Use how many para o que você conta e how much para quantidades como água.","example":{"en":"How many books do you have?","pt":"Quantos livros você tem?"},
+      "items": [
+        {"t":"fill","pre":"How","post":"water do you drink?","answer":"much","pt":"Quanta água você bebe?","options":["many","much"]},
+        {"t":"fill","pre":"How","post":"cats do you have?","answer":"many","pt":"Quantos gatos você tem?","options":["many","much"]},
+        {"t":"fill","pre":"How","post":"milk do you drink?","answer":"much","pt":"Quanto leite você bebe?","options":["many","much"]},
+        {"t":"fill","pre":"How","post":"apples do you eat?","answer":"many","pt":"Quantas maçãs você come?","options":["many","much"]},
+        {"t":"fill","pre":"How","post":"coffee do you drink?","answer":"much","pt":"Quanto café você bebe?","options":["many","much"]}
+      ]
+    },
+
+    {"id":"perg-d","level":5,"icon":"✏️","kind":"phrases","title":"Complete a pergunta","tip":"Use what para o que, where para onde e who para quem.","example":{"en":"Where is your phone?","pt":"Onde está o seu celular?"},
+      "items": [
+        {"t":"fill","pre":"","post":"is that?","answer":"What","pt":"O que é aquilo?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is he?","answer":"Who","pt":"Quem é ele?","options":["What","Where","Who"]},
+        {"t":"fill","pre":"","post":"is your book?","answer":"Where","pt":"Onde está o seu livro?","mode":"type"},
+        {"t":"fill","pre":"","post":"is your name?","answer":"What","pt":"Qual é o seu nome?","mode":"type"},
+        {"t":"fill","pre":"","post":"is she?","answer":"Who","pt":"Quem é ela?","mode":"type"}
+      ]
+    },
+
+    {"id":"montar5","level":5,"icon":"🧩","kind":"phrases","title":"Monte perguntas curtas","tip":"Comece pelo verbo que abre a pergunta ou pela palavra que pede a informação.","example":{"en":"Do you like milk?","pt":"Você gosta de leite?"},
+      "items": [
+        {"t":"order","words":["Are","you","at","home?"],"pt":"Você está em casa?"},
+        {"t":"order","words":["What","is","this?"],"pt":"O que é isto?"},
+        {"t":"order","words":["Can","you","help?"],"pt":"Você pode ajudar?"},
+        {"t":"order","words":["Does","she","like","coffee?"],"pt":"Ela gosta de café?"},
+        {"t":"order","words":["Where","is","my","key?"],"pt":"Onde está a minha chave?"}
+      ]
+    },
+
+    {"id":"montar5b","level":5,"icon":"🧠","kind":"phrases","title":"Pergunte sobre o dia a dia","tip":"Quando a pergunta começa com where ou how many, o restante também segue a ordem de pergunta.","example":{"en":"Where do you work?","pt":"Onde você trabalha?"},
+      "items": [
+        {"t":"order","words":["How","many","books","do","you","have?"],"pt":"Quantos livros você tem?"},
+        {"t":"order","words":["Where","does","she","study?"],"pt":"Onde ela estuda?"},
+        {"t":"order","words":["Is","he","your","brother?"],"pt":"Ele é seu irmão?"},
+        {"t":"order","words":["Do","you","work","on","Friday?"],"pt":"Você trabalha na sexta-feira?"},
+        {"t":"order","words":["How","much","water","do","you","drink?"],"pt":"Quanta água você bebe?"}
+      ]
+    },
+
+    {"id":"waswere","level":6,"icon":"⏪","kind":"phrases","title":"Estava ou estavam","tip":"Was é o passado de am ou is. Use were com you, we e they.","example":{"en":"I was at home.","pt":"Eu estava em casa."},
+      "items": [
+        {"t":"fill","pre":"She","post":"here.","answer":"was","pt":"Ela estava aqui.","options":["was","were"]},
+        {"t":"fill","pre":"You","post":"right.","answer":"were","pt":"Você estava certo.","options":["was","were"]},
+        {"t":"fill","pre":"We","post":"tired.","answer":"were","pt":"Nós estávamos cansados.","options":["was","were"]},
+        {"t":"fill","pre":"He","post":"happy.","answer":"was","pt":"Ele estava feliz.","options":["was","were"]},
+        {"t":"fill","pre":"They","post":"at home.","answer":"were","pt":"Eles estavam em casa.","options":["was","were"]}
+      ]
+    },
+
+    {"id":"regular","level":6,"icon":"📜","kind":"phrases","title":"Passado com -ed","tip":"Muitos verbos ganham -ed no passado. Work vira worked e play vira played.","example":{"en":"I worked yesterday.","pt":"Eu trabalhei ontem."},
+      "items": [
+        {"t":"fill","pre":"I","post":"soccer yesterday.","answer":"played","pt":"Eu joguei futebol ontem.","options":["played","play"]},
+        {"t":"fill","pre":"She","post":"TV yesterday.","answer":"watched","pt":"Ela assistiu à TV ontem.","options":["watched","watch"]},
+        {"t":"fill","pre":"We","post":"yesterday.","answer":"walked","pt":"Nós caminhamos ontem.","options":["walked","walk"]},
+        {"t":"fill","pre":"I","post":"on Monday.","answer":"worked","pt":"Eu trabalhei na segunda-feira.","options":["worked","work"]},
+        {"t":"fill","pre":"They","post":"last night.","answer":"cooked","pt":"Eles cozinharam ontem à noite.","options":["cooked","cook"]}
+      ]
+    },
+
+    {"id":"irr1","level":6,"icon":"🔀","kind":"phrases","title":"Fui, comi e bebi","tip":"Alguns verbos mudam de forma no passado. Go vira went, eat vira ate e drink vira drank.","example":{"en":"I went home yesterday.","pt":"Eu fui para casa ontem."},
+      "items": [
+        {"t":"fill","pre":"I","post":"rice yesterday.","answer":"ate","pt":"Eu comi arroz ontem.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"We","post":"milk yesterday.","answer":"drank","pt":"Nós bebemos leite ontem.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"I","post":"to work.","answer":"went","pt":"Eu fui trabalhar.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"She","post":"a banana.","answer":"ate","pt":"Ela comeu uma banana.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"He","post":"water.","answer":"drank","pt":"Ele bebeu água.","options":["went","ate","drank"]}
+      ]
+    },
+
+    {"id":"irr2","level":6,"icon":"🔁","kind":"phrases","title":"Tive, vi e comprei","tip":"No passado, have vira had, see vira saw e buy vira bought.","example":{"en":"I saw a bird.","pt":"Eu vi um pássaro."},
+      "items": [
+        {"t":"fill","pre":"She","post":"a book.","answer":"bought","pt":"Ela comprou um livro.","options":["had","saw","bought"]},
+        {"t":"fill","pre":"I","post":"a bike.","answer":"had","pt":"Eu tinha uma bicicleta.","options":["had","saw","bought"]},
+        {"t":"fill","pre":"We","post":"a dog.","answer":"saw","pt":"Nós vimos um cachorro.","options":["had","saw","bought"]},
+        {"t":"fill","pre":"He","post":"a bag.","answer":"bought","pt":"Ele comprou uma bolsa.","options":["had","saw","bought"]},
+        {"t":"fill","pre":"They","post":"a car.","answer":"had","pt":"Eles tinham um carro.","options":["had","saw","bought"]}
+      ]
+    },
+
+    {"id":"pas-d","level":6,"icon":"✏️","kind":"phrases","title":"Complete no passado","tip":"Relembre os pares go e went, eat e ate, drink e drank.","example":{"en":"She ate an apple.","pt":"Ela comeu uma maçã."},
+      "items": [
+        {"t":"fill","pre":"We","post":"home.","answer":"went","pt":"Nós fomos para casa.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"He","post":"milk.","answer":"drank","pt":"Ele bebeu leite.","options":["went","ate","drank"]},
+        {"t":"fill","pre":"I","post":"bread.","answer":"ate","pt":"Eu comi pão.","mode":"type"},
+        {"t":"fill","pre":"We","post":"water.","answer":"drank","pt":"Nós bebemos água.","mode":"type"},
+        {"t":"fill","pre":"She","post":"to work.","answer":"went","pt":"Ela foi trabalhar.","mode":"type"}
+      ]
+    },
+
+    {"id":"did","level":6,"icon":"❓","kind":"phrases","title":"Pergunte sobre ontem","tip":"Use did no início da pergunta e a forma básica do outro verbo.","example":{"en":"Did you work yesterday?","pt":"Você trabalhou ontem?"},
+      "items": [
+        {"t":"fill","pre":"Did she","post":"home?","answer":"go","pt":"Ela foi para casa?","options":["go","went"]},
+        {"t":"fill","pre":"Did you","post":"pizza?","answer":"eat","pt":"Você comeu pizza?","options":["eat","ate"]},
+        {"t":"fill","pre":"Did he","post":"a book?","answer":"buy","pt":"Ele comprou um livro?","options":["buy","bought"]},
+        {"t":"fill","pre":"Did you","post":"the bus?","answer":"see","pt":"Você viu o ônibus?","options":["see","saw"]},
+        {"t":"fill","pre":"Did they","post":"water?","answer":"drink","pt":"Eles beberam água?","options":["drink","drank"]}
+      ]
+    },
+
+    {"id":"neg","level":6,"icon":"🚫","kind":"phrases","title":"O que eu não fiz","tip":"Use didn't seguido da forma básica do verbo para negar uma ação no passado.","example":{"en":"I didn't work yesterday.","pt":"Eu não trabalhei ontem."},
+      "items": [
+        {"t":"fill","pre":"She didn't","post":"home.","answer":"go","pt":"Ela não foi para casa.","options":["go","went"]},
+        {"t":"fill","pre":"I didn't","post":"bread.","answer":"eat","pt":"Eu não comi pão.","options":["eat","ate"]},
+        {"t":"fill","pre":"We didn't","post":"the bus.","answer":"see","pt":"Nós não vimos o ônibus.","options":["see","saw"]},
+        {"t":"fill","pre":"He didn't","post":"a bike.","answer":"buy","pt":"Ele não comprou uma bicicleta.","options":["buy","bought"]},
+        {"t":"fill","pre":"They didn't","post":"soccer.","answer":"play","pt":"Eles não jogaram futebol.","options":["play","played"]}
+      ]
+    },
+
+    {"id":"ago","level":6,"icon":"🕰️","kind":"phrases","title":"Ontem e há dois dias","tip":"Yesterday é ontem. Em two days ago, ago vem depois da quantidade de tempo.","example":{"en":"I worked yesterday.","pt":"Eu trabalhei ontem."},
+      "items": [
+        {"t":"fill","pre":"She left","post":".","answer":"two days ago","pt":"Ela saiu há dois dias.","options":["yesterday","two days ago","last week"]},
+        {"t":"fill","pre":"I bought a bike","post":".","answer":"last week","pt":"Eu comprei uma bicicleta na semana passada.","options":["yesterday","two days ago","last week"]},
+        {"t":"fill","pre":"We cooked","post":".","answer":"yesterday","pt":"Nós cozinhamos ontem.","options":["yesterday","two days ago","last week"]},
+        {"t":"fill","pre":"They moved","post":".","answer":"two days ago","pt":"Eles se mudaram há dois dias.","options":["yesterday","two days ago","last week"]},
+        {"t":"fill","pre":"He played soccer","post":".","answer":"last week","pt":"Ele jogou futebol na semana passada.","options":["yesterday","two days ago","last week"]}
+      ]
+    },
+
+    {"id":"montar6","level":6,"icon":"🧩","kind":"phrases","title":"Conte o que passou","tip":"As frases afirmativas trazem o verbo no passado. Nas perguntas, did marca o tempo.","example":{"en":"I worked yesterday.","pt":"Eu trabalhei ontem."},
+      "items": [
+        {"t":"order","words":["We","went","home."],"pt":"Nós fomos para casa."},
+        {"t":"order","words":["She","bought","a","book."],"pt":"Ela comprou um livro."},
+        {"t":"order","words":["Did","you","eat","pizza?"],"pt":"Você comeu pizza?"},
+        {"t":"order","words":["He","didn't","go","home."],"pt":"Ele não foi para casa."},
+        {"t":"order","words":["I","saw","a","bird","yesterday."],"pt":"Eu vi um pássaro ontem.","alts":["yesterday I saw a bird."]}
+      ]
+    },
+
+    {"id":"montar6b","level":6,"icon":"🧠","kind":"phrases","title":"O que aconteceu?","tip":"Junte ações e tempos que você já praticou para contar o que aconteceu.","example":{"en":"We walked to the park.","pt":"Nós fomos a pé até o parque."},
+      "items": [
+        {"t":"order","words":["I","watched","TV","last","night."],"pt":"Eu assisti à TV ontem à noite.","alts":["last night I watched TV."]},
+        {"t":"order","words":["They","worked","last","week."],"pt":"Eles trabalharam na semana passada.","alts":["last week They worked."]},
+        {"t":"order","words":["Did","she","see","the","dog?"],"pt":"Ela viu o cachorro?"},
+        {"t":"order","words":["I","didn't","buy","the","bag."],"pt":"Eu não comprei a bolsa."},
+        {"t":"order","words":["We","drank","coffee","at","home."],"pt":"Nós tomamos café em casa."}
+      ]
+    },
+
+    {"id":"cidade","level":7,"icon":"🏙️","kind":"phrases","title":"Lugares na cidade","tip":"Use Where is the…? para perguntar onde fica um lugar.","example":{"en":"Where is the park?","pt":"Onde fica o parque?"},
+      "items": [
+        {"t":"fill","pre":"Where is the","post":"?","answer":"bank","pt":"Onde fica o banco?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Where is the","post":"?","answer":"station","pt":"Onde fica a estação?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Is the","post":"near here?","answer":"park","pt":"O parque fica perto daqui?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Is the","post":"near here?","answer":"bank","pt":"O banco fica perto daqui?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Is the","post":"open?","answer":"station","pt":"A estação está aberta?","options":["park","bank","station"]}
+      ]
+    },
+
+    {"id":"viagem","level":7,"icon":"🧳","kind":"phrases","title":"Na hora de viajar","tip":"Ticket é passagem. Passport é passaporte. Airport é aeroporto.","example":{"en":"I have a ticket.","pt":"Eu tenho uma passagem."},
+      "items": [
+        {"t":"fill","pre":"I have my","post":".","answer":"passport","pt":"Eu estou com o meu passaporte.","options":["ticket","passport","airport"]},
+        {"t":"fill","pre":"Where is the","post":"?","answer":"airport","pt":"Onde fica o aeroporto?","options":["ticket","passport","airport"]},
+        {"t":"fill","pre":"I need a","post":".","answer":"ticket","pt":"Eu preciso de uma passagem.","options":["ticket","passport","airport"]},
+        {"t":"fill","pre":"Here is my","post":".","answer":"passport","pt":"Aqui está o meu passaporte.","options":["ticket","passport","airport"]},
+        {"t":"fill","pre":"I am at the","post":".","answer":"airport","pt":"Eu estou no aeroporto.","options":["ticket","passport","airport"]}
+      ]
+    },
+
+    {"id":"rest","level":7,"icon":"🍽️","kind":"phrases","title":"No restaurante","tip":"Menu é cardápio e table é mesa. Em restaurantes, the bill é a conta.","example":{"en":"A table for two, please.","pt":"Uma mesa para duas pessoas, por favor."},
+      "items": [
+        {"t":"fill","pre":"Can I see the","post":"?","answer":"menu","pt":"Posso ver o cardápio?","options":["menu","table","bill"]},
+        {"t":"fill","pre":"Can I have the","post":"?","answer":"bill","pt":"Pode trazer a conta?","options":["menu","table","bill"]},
+        {"t":"fill","pre":"I need a","post":"for three.","answer":"table","pt":"Eu preciso de uma mesa para três pessoas.","options":["menu","table","bill"]},
+        {"t":"fill","pre":"Here is the","post":".","answer":"menu","pt":"Aqui está o cardápio.","options":["menu","table","bill"]},
+        {"t":"fill","pre":"The","post":", please.","answer":"bill","pt":"A conta, por favor.","options":["menu","table","bill"]}
+      ]
+    },
+
+    {"id":"dir","level":7,"icon":"🧭","kind":"phrases","title":"Vire à esquerda ou à direita","tip":"Turn left é vire à esquerda. Turn right é vire à direita. Go straight é siga em frente.","example":{"en":"Turn left here.","pt":"Vire à esquerda aqui."},
+      "items": [
+        {"t":"fill","pre":"Turn","post":"here.","answer":"right","pt":"Vire à direita aqui.","options":["right","left"]},
+        {"t":"fill","pre":"Go","post":".","answer":"straight","pt":"Siga em frente.","options":["straight","left","right"]},
+        {"t":"fill","pre":"Turn","post":"at the bank.","answer":"left","pt":"Vire à esquerda no banco.","options":["left","right"]},
+        {"t":"fill","pre":"Turn","post":"at the park.","answer":"right","pt":"Vire à direita no parque.","options":["right","left"]},
+        {"t":"fill","pre":"Go","post":"past the bank.","answer":"straight","pt":"Continue em frente depois do banco.","options":["straight","left","right"]}
+      ]
+    },
+
+    {"id":"compras","level":7,"icon":"🛍️","kind":"phrases","title":"Quanto custa?","tip":"Comece com How much para perguntar o preço. This é este aqui e that é aquele ali.","example":{"en":"How much is this?","pt":"Quanto custa isto aqui?"},
+      "items": [
+        {"t":"fill","pre":"How much is","post":"?","answer":"that","pt":"Quanto custa aquilo ali?","options":["that","this"]},
+        {"t":"fill","pre":"Do you have a","post":"bag?","answer":"blue","pt":"Você tem uma bolsa azul?","options":["blue","red","green"]},
+        {"t":"fill","pre":"How","post":"is this shirt?","answer":"much","pt":"Quanto custa esta camiseta?","options":["much","many"]},
+        {"t":"fill","pre":"I need a","post":"bag.","answer":"small","pt":"Eu preciso de uma bolsa pequena.","options":["small","large"]},
+        {"t":"fill","pre":"I need a","post":"shirt.","answer":"large","pt":"Eu preciso de uma camiseta grande.","options":["large","small"]}
+      ]
+    },
+
+    {"id":"pedir","level":7,"icon":"🍰","kind":"phrases","title":"Faça um pedido","tip":"I'd like quer dizer eu gostaria. Termine com please para acrescentar por favor.","example":{"en":"I'd like water, please.","pt":"Eu gostaria de água, por favor."},
+      "items": [
+        {"t":"fill","pre":"I'd like","post":", please.","answer":"coffee","pt":"Eu gostaria de café, por favor.","options":["water","coffee","tea"]},
+        {"t":"fill","pre":"I'd like","post":", please.","answer":"tea","pt":"Eu gostaria de chá, por favor.","options":["water","coffee","tea"]},
+        {"t":"fill","pre":"Can I have some","post":"?","answer":"water","pt":"Pode trazer um pouco de água?","options":["water","coffee","tea"]},
+        {"t":"fill","pre":"Can I have some","post":"?","answer":"tea","pt":"Pode trazer um pouco de chá?","options":["water","coffee","tea"]},
+        {"t":"fill","pre":"Can I have some","post":"?","answer":"coffee","pt":"Pode trazer um pouco de café?","options":["water","coffee","tea"]}
+      ]
+    },
+
+    {"id":"lugares-d","level":7,"icon":"✏️","kind":"phrases","title":"Encontre o lugar","tip":"Pratique os nomes park, bank e station em frases que você já viu.","example":{"en":"Where is the bank?","pt":"Onde fica o banco?"},
+      "items": [
+        {"t":"fill","pre":"Is the","post":"open?","answer":"station","pt":"A estação está aberta?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Is the","post":"near here?","answer":"park","pt":"O parque fica perto daqui?","options":["park","bank","station"]},
+        {"t":"fill","pre":"Where is the","post":"?","answer":"park","pt":"Onde fica o parque?","mode":"type"},
+        {"t":"fill","pre":"Is the","post":"open?","answer":"bank","pt":"O banco está aberto?","mode":"type"},
+        {"t":"fill","pre":"Where is the","post":"?","answer":"station","pt":"Onde fica a estação?","mode":"type"}
+      ]
+    },
+
+    {"id":"viajar-d","level":7,"icon":"🛂","kind":"phrases","title":"Peça ajuda na viagem","tip":"Ticket é passagem e passport é passaporte. Para perguntar o lugar, use where.","example":{"en":"Where is my ticket?","pt":"Onde está a minha passagem?"},
+      "items": [
+        {"t":"fill","pre":"","post":"is my passport?","answer":"Where","pt":"Onde está o meu passaporte?","options":["Where","What"]},
+        {"t":"fill","pre":"","post":"is this?","answer":"What","pt":"O que é isto?","options":["Where","What"]},
+        {"t":"fill","pre":"","post":"is the airport?","answer":"Where","pt":"Onde fica o aeroporto?","mode":"type"},
+        {"t":"fill","pre":"","post":"is the station?","answer":"Where","pt":"Onde fica a estação?","mode":"type"},
+        {"t":"fill","pre":"","post":"is your name?","answer":"What","pt":"Qual é o seu nome?","mode":"type"}
+      ]
+    },
+
+    {"id":"montar7","level":7,"icon":"🧩","kind":"phrases","title":"Na rua e no aeroporto","tip":"Leia a tradução inteira antes de montar o pedido ou a pergunta.","example":{"en":"Where is the station?","pt":"Onde fica a estação?"},
+      "items": [
+        {"t":"order","words":["Turn","left","at","the","bank."],"pt":"Vire à esquerda no banco."},
+        {"t":"order","words":["Can","you","help","me?"],"pt":"Você pode me ajudar?"},
+        {"t":"order","words":["I","need","a","ticket."],"pt":"Eu preciso de uma passagem."},
+        {"t":"order","words":["Here","is","my","passport."],"pt":"Aqui está o meu passaporte."},
+        {"t":"order","words":["How","much","is","this","ticket?"],"pt":"Quanto custa esta passagem?"}
+      ]
+    },
+
+    {"id":"montar7b","level":7,"icon":"🧠","kind":"phrases","title":"Da mesa à conta","tip":"Pratique a chegada, o pedido e a hora de pagar.","example":{"en":"A table for two, please.","pt":"Uma mesa para duas pessoas, por favor."},
+      "items": [
+        {"t":"order","words":["Can","I","see","the","menu?"],"pt":"Posso ver o cardápio?"},
+        {"t":"order","words":["I'd","like","water,","please."],"pt":"Eu gostaria de água, por favor."},
+        {"t":"order","words":["Can","I","have","some","coffee?"],"pt":"Pode trazer um pouco de café?"},
+        {"t":"order","words":["I'd","like","some","bread,","please."],"pt":"Eu gostaria de um pouco de pão, por favor."},
+        {"t":"order","words":["Can","I","have","the","bill?"],"pt":"Pode trazer a conta?"}
+      ]
+    },
+
+    {"id":"will","level":8,"icon":"🔮","kind":"phrases","title":"Use will para falar do futuro","tip":"Depois de will, use o verbo na forma básica.","example":{"en":"I will call you.","pt":"Eu vou ligar para você."},
+      "items": [
+        {"t":"fill","pre":"I will","post":"you.","answer":"help","pt":"Eu vou ajudar você.","options":["call","go","help"]},
+        {"t":"fill","pre":"I will","post":"home.","answer":"go","pt":"Eu vou para casa.","options":["call","go","help"]},
+        {"t":"fill","pre":"She will","post":"me.","answer":"call","pt":"Ela vai me ligar.","options":["call","go","help"]},
+        {"t":"fill","pre":"We will","post":"you.","answer":"help","pt":"Nós vamos ajudar você.","options":["call","go","help"]},
+        {"t":"fill","pre":"They will","post":"to the park.","answer":"go","pt":"Eles vão ao parque.","options":["call","go","help"]}
+      ]
+    },
+
+    {"id":"goingto","level":8,"icon":"🚀","kind":"phrases","title":"Conte o que você planeja fazer","tip":"Use am, is ou are antes de going to.","example":{"en":"I am going to study.","pt":"Eu vou estudar."},
+      "items": [
+        {"t":"fill","pre":"She","post":"going to travel.","answer":"is","pt":"Ela vai viajar.","options":["am","is","are"]},
+        {"t":"fill","pre":"We","post":"going to cook.","answer":"are","pt":"Nós vamos cozinhar.","options":["am","is","are"]},
+        {"t":"fill","pre":"He","post":"going to work.","answer":"is","pt":"Ele vai trabalhar.","options":["am","is","are"]},
+        {"t":"fill","pre":"They","post":"going to play.","answer":"are","pt":"Eles vão jogar.","options":["am","is","are"]},
+        {"t":"fill","pre":"I","post":"going to read.","answer":"am","pt":"Eu vou ler.","options":["am","is","are"]}
+      ]
+    },
+
+    {"id":"wantto","level":8,"icon":"🎯","kind":"phrases","title":"Diga o que você quer fazer","tip":"Use want to com I ou you e wants to com he ou she.","example":{"en":"I want to travel.","pt":"Eu quero viajar."},
+      "items": [
+        {"t":"fill","pre":"She","post":"to read.","answer":"wants","pt":"Ela quer ler.","options":["want","wants"]},
+        {"t":"fill","pre":"You","post":"to cook.","answer":"want","pt":"Você quer cozinhar.","options":["want","wants"]},
+        {"t":"fill","pre":"He","post":"to eat.","answer":"wants","pt":"Ele quer comer.","options":["want","wants"]},
+        {"t":"fill","pre":"I","post":"to learn English.","answer":"want","pt":"Eu quero aprender inglês.","options":["want","wants"]},
+        {"t":"fill","pre":"She","post":"to go home.","answer":"wants","pt":"Ela quer ir para casa.","options":["want","wants"]}
+      ]
+    },
+
+    {"id":"planos-d","level":8,"icon":"✏️","kind":"phrases","title":"Complete o plano","tip":"Para dizer o que já planeja fazer, comece com am, is ou are antes de going to.","example":{"en":"We are going to travel.","pt":"Nós vamos viajar."},
+      "items": [
+        {"t":"fill","pre":"I","post":"going to cook.","answer":"am","pt":"Eu vou cozinhar.","options":["am","is","are"]},
+        {"t":"fill","pre":"He","post":"going to read.","answer":"is","pt":"Ele vai ler.","options":["am","is","are"]},
+        {"t":"fill","pre":"They","post":"going to play.","answer":"are","pt":"Eles vão jogar.","mode":"type"},
+        {"t":"fill","pre":"She","post":"going to study.","answer":"is","pt":"Ela vai estudar.","mode":"type"},
+        {"t":"fill","pre":"I","post":"going to work.","answer":"am","pt":"Eu vou trabalhar.","mode":"type"}
+      ]
+    },
+
+    {"id":"hobbies","level":8,"icon":"🎸","kind":"phrases","title":"O que você gosta de fazer","tip":"Para falar de atividades, você pode usar like seguido de um verbo em -ing.","example":{"en":"I like reading.","pt":"Eu gosto de ler."},
+      "items": [
+        {"t":"fill","pre":"I like","post":".","answer":"swimming","pt":"Eu gosto de nadar.","options":["reading","swimming","cooking"]},
+        {"t":"fill","pre":"She likes","post":".","answer":"cooking","pt":"Ela gosta de cozinhar.","options":["reading","swimming","cooking"]},
+        {"t":"fill","pre":"He likes","post":".","answer":"reading","pt":"Ele gosta de ler.","options":["reading","swimming","cooking"]},
+        {"t":"fill","pre":"We like","post":".","answer":"swimming","pt":"Nós gostamos de nadar.","options":["reading","swimming","cooking"]},
+        {"t":"fill","pre":"They like","post":".","answer":"cooking","pt":"Eles gostam de cozinhar.","options":["reading","swimming","cooking"]}
+      ]
+    },
+
+    {"id":"prof","level":8,"icon":"🧑‍⚕️","kind":"phrases","title":"Fale de profissões","tip":"Use a ou an antes da profissão quando fala de uma pessoa.","example":{"en":"I am a teacher.","pt":"Eu sou professor."},
+      "items": [
+        {"t":"fill","pre":"She is a","post":".","answer":"doctor","pt":"Ela é médica.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"He is a bus","post":".","answer":"driver","pt":"Ele é motorista de ônibus.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"She is an","post":".","answer":"artist","pt":"Ela é artista.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"You are a","post":".","answer":"teacher","pt":"Você é professor.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"He is a","post":".","answer":"doctor","pt":"Ele é médico.","options":["teacher","doctor","driver","artist"]}
+      ]
+    },
+
+    {"id":"prof-f","level":8,"icon":"💼","kind":"phrases","title":"O que você quer ser?","tip":"Want to be serve para falar do que você quer ser.","example":{"en":"I want to be a teacher.","pt":"Eu quero ser professor."},
+      "items": [
+        {"t":"fill","pre":"She wants to be a","post":".","answer":"doctor","pt":"Ela quer ser médica.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"He wants to be a bus","post":".","answer":"driver","pt":"Ele quer ser motorista de ônibus.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"I want to be an","post":".","answer":"artist","pt":"Eu quero ser artista.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"She wants to be a","post":".","answer":"teacher","pt":"Ela quer ser professora.","options":["teacher","doctor","driver","artist"]},
+        {"t":"fill","pre":"He wants to be an","post":".","answer":"artist","pt":"Ele quer ser artista.","options":["teacher","doctor","driver","artist"]}
+      ]
+    },
+
+    {"id":"amanha-d","level":8,"icon":"🌅","kind":"phrases","title":"Amanhã e semana que vem","tip":"Tomorrow é amanhã. Next week significa na semana que vem.","example":{"en":"I will call you tomorrow.","pt":"Eu vou ligar para você amanhã."},
+      "items": [
+        {"t":"fill","pre":"We will travel","post":".","answer":"next week","pt":"Nós vamos viajar na semana que vem.","options":["tomorrow","next week","today"]},
+        {"t":"fill","pre":"I will help you","post":".","answer":"today","pt":"Eu vou ajudar você hoje.","options":["tomorrow","next week","today"]},
+        {"t":"fill","pre":"She will cook","post":".","answer":"tomorrow","pt":"Ela vai cozinhar amanhã.","mode":"type"},
+        {"t":"fill","pre":"We will work","post":".","answer":"tomorrow","pt":"Nós vamos trabalhar amanhã.","mode":"type"},
+        {"t":"fill","pre":"I will study","post":".","answer":"today","pt":"Eu vou estudar hoje.","mode":"type"}
+      ]
+    },
+
+    {"id":"montar8","level":8,"icon":"🧩","kind":"phrases","title":"Monte seus planos","tip":"Use as formas que você praticou para falar do que quer fazer ou vai fazer.","example":{"en":"I want to learn English.","pt":"Eu quero aprender inglês."},
+      "items": [
+        {"t":"order","words":["I","will","call","you","tomorrow."],"pt":"Eu vou ligar para você amanhã.","alts":["tomorrow I will call you."]},
+        {"t":"order","words":["She","is","going","to","study."],"pt":"Ela vai estudar."},
+        {"t":"order","words":["We","will","travel","next","week."],"pt":"Nós vamos viajar na semana que vem.","alts":["next week We will travel."]},
+        {"t":"order","words":["He","wants","to","be","a","teacher."],"pt":"Ele quer ser professor."},
+        {"t":"order","words":["They","are","going","to","cook."],"pt":"Eles vão cozinhar."}
+      ]
+    },
+
+    {"id":"montar8b","level":8,"icon":"🧠","kind":"phrases","title":"Convide e combine","tip":"Comece com Can we? para sugerir algo e use Will nas perguntas desta lição.","example":{"en":"Can we meet on Friday?","pt":"Podemos nos encontrar na sexta-feira?"},
+      "items": [
+        {"t":"order","words":["Will","you","be","at","home?"],"pt":"Você estará em casa?"},
+        {"t":"order","words":["Can","we","meet","at","eight?"],"pt":"Podemos nos encontrar às oito?"},
+        {"t":"order","words":["I","will","call","you","tonight."],"pt":"Eu vou ligar para você hoje à noite.","alts":["tonight I will call you."]},
+        {"t":"order","words":["We","are","going","to","eat","at","home."],"pt":"Nós vamos comer em casa."},
+        {"t":"order","words":["I","want","to","see","you","tomorrow."],"pt":"Eu quero ver você amanhã.","alts":["tomorrow I want to see you."]}
+      ]
+    },
+
+    {"id":"expr","level":9,"icon":"👋","kind":"phrases","title":"Peça para repetir ou falar devagar","tip":"Please torna o pedido mais gentil. Use repeat para repetir e slowly para devagar.","example":{"en":"Please speak slowly.","pt":"Por favor, fale devagar."},
+      "items": [
+        {"t":"fill","pre":"Can you","post":"that?","answer":"repeat","pt":"Você pode repetir isso?","options":["repeat","read"]},
+        {"t":"fill","pre":"I don't","post":".","answer":"understand","pt":"Eu não entendo.","options":["understand","know"]},
+        {"t":"fill","pre":"Please speak","post":".","answer":"slowly","pt":"Por favor, fale devagar.","options":["slowly","louder"]},
+        {"t":"fill","pre":"Can you","post":"me?","answer":"help","pt":"Você pode me ajudar?","options":["help","call"]},
+        {"t":"fill","pre":"I don't","post":".","answer":"know","pt":"Eu não sei.","options":["know","understand"]}
+      ]
+    },
+
+    {"id":"cump","level":9,"icon":"🌅","kind":"phrases","title":"Cumprimentos","tip":"Good evening é um cumprimento à noite. Use good night ao se despedir à noite.","example":{"en":"Good morning!","pt":"Bom dia!"},
+      "items": [
+        {"t":"fill","pre":"Good","post":"!","answer":"afternoon","pt":"Boa tarde!","options":["morning","afternoon","evening","night"]},
+        {"t":"fill","pre":"Good","post":"!","answer":"evening","pt":"Boa noite! (ao chegar)","options":["morning","afternoon","evening","night"]},
+        {"t":"fill","pre":"Good","post":"!","answer":"night","pt":"Boa noite! (ao se despedir)","options":["morning","afternoon","evening","night"]},
+        {"t":"fill","pre":"Good","post":", Ana.","answer":"morning","pt":"Bom dia, Ana.","options":["morning","afternoon","evening","night"]},
+        {"t":"fill","pre":"Good","post":", Leo.","answer":"evening","pt":"Boa noite, Leo. (ao chegar)","options":["morning","afternoon","evening","night"]}
+      ]
+    },
+
+    {"id":"apres","level":9,"icon":"🤝","kind":"phrases","title":"Apresente-se","tip":"My name is serve para dizer seu nome e Nice to meet you é prazer em conhecer você.","example":{"en":"My name is Ana.","pt":"Meu nome é Ana."},
+      "items": [
+        {"t":"fill","pre":"","post":"name is Leo.","answer":"My","pt":"Meu nome é Leo.","options":["My","Your"]},
+        {"t":"fill","pre":"Nice to","post":"you.","answer":"meet","pt":"Prazer em conhecer você.","options":["meet","call"]},
+        {"t":"fill","pre":"What is your","post":"?","answer":"name","pt":"Qual é o seu nome?","options":["name","job"]},
+        {"t":"fill","pre":"This is my","post":".","answer":"friend","pt":"Este é meu amigo.","options":["friend","brother"]},
+        {"t":"fill","pre":"Where are you","post":"?","answer":"from","pt":"De onde você é?","options":["from","now"]}
+      ]
+    },
+
+    {"id":"agrad","level":9,"icon":"🙏","kind":"phrases","title":"Agradeça e peça desculpa","tip":"Thank you é obrigado. Sorry é desculpe e Excuse me ajuda a chamar a atenção.","example":{"en":"Thank you for your help.","pt":"Obrigado pela ajuda."},
+      "items": [
+        {"t":"fill","pre":"","post":", I'm late.","answer":"Sorry","pt":"Desculpe, estou atrasado.","options":["Sorry","Thanks"]},
+        {"t":"fill","pre":"","post":", is this seat free?","answer":"Excuse me","pt":"Com licença, este lugar está livre?","options":["Excuse me","Thank you"]},
+        {"t":"fill","pre":"","post":"for the coffee.","answer":"Thank you","pt":"Obrigado pelo café.","options":["Thank you","Excuse me"]},
+        {"t":"fill","pre":"You're","post":".","answer":"welcome","pt":"De nada.","options":["welcome","sorry"]},
+        {"t":"fill","pre":"","post":", I forgot.","answer":"Sorry","pt":"Desculpe, eu esqueci.","options":["Sorry","Thanks"]}
+      ]
+    },
+
+    {"id":"tel","level":9,"icon":"📞","kind":"phrases","title":"Ao telefone","tip":"Ao telefone, This is seguido de um nome identifica quem está falando.","example":{"en":"Hi, this is Ana.","pt":"Oi, aqui é a Ana."},
+      "items": [
+        {"t":"fill","pre":"Can I","post":"to Leo?","answer":"speak","pt":"Posso falar com o Leo?","options":["speak","write"]},
+        {"t":"fill","pre":"Please call me","post":".","answer":"back","pt":"Por favor, me ligue de volta.","options":["back","later"]},
+        {"t":"fill","pre":"Can you call me","post":"?","answer":"later","pt":"Você pode me ligar mais tarde?","options":["later","now"]},
+        {"t":"fill","pre":"","post":"is Ana.","answer":"This","pt":"Aqui é a Ana.","options":["This","That"]},
+        {"t":"fill","pre":"Can you hear","post":"?","answer":"me","pt":"Você consegue me ouvir?","options":["me","him"]}
+      ]
+    },
+
+    {"id":"opin","level":9,"icon":"💭","kind":"phrases","title":"O que você acha?","tip":"Comece com I think para dizer eu acho e use I agree para concordar.","example":{"en":"I think it's good.","pt":"Eu acho que é bom."},
+      "items": [
+        {"t":"fill","pre":"I","post":"it's easy.","answer":"think","pt":"Eu acho que é fácil.","options":["think","know"]},
+        {"t":"fill","pre":"I","post":"with you.","answer":"agree","pt":"Eu concordo com você.","options":["agree","disagree"]},
+        {"t":"fill","pre":"I","post":"with you.","answer":"disagree","pt":"Eu discordo de você.","options":["disagree","agree"]},
+        {"t":"fill","pre":"I think it's","post":".","answer":"difficult","pt":"Eu acho que é difícil.","options":["difficult","easy"]},
+        {"t":"fill","pre":"What do you","post":"?","answer":"think","pt":"O que você acha?","options":["think","want"]}
+      ]
+    },
+
+    {"id":"conv-d","level":9,"icon":"✏️","kind":"phrases","title":"Respostas de conversa","tip":"Pratique thank you, nice to meet you e excuse me em frases curtas.","example":{"en":"Nice to meet you.","pt":"Prazer em conhecer você."},
+      "items": [
+        {"t":"fill","pre":"Thank","post":"for your help.","answer":"you","pt":"Obrigado pela ajuda.","options":["you","me"]},
+        {"t":"fill","pre":"Excuse","post":", where is the bank?","answer":"me","pt":"Com licença, onde fica o banco?","options":["me","you"]},
+        {"t":"fill","pre":"Nice to meet","post":".","answer":"you","pt":"Prazer em conhecer você.","mode":"type"},
+        {"t":"fill","pre":"Thank","post":"for the coffee.","answer":"you","pt":"Obrigado pelo café.","mode":"type"},
+        {"t":"fill","pre":"Excuse","post":", is this seat free?","answer":"me","pt":"Com licença, este lugar está livre?","mode":"type"}
+      ]
+    },
+
+    {"id":"origem-d","level":9,"icon":"🌎","kind":"phrases","title":"Idade e origem","tip":"Use I am com a idade e I am from para dizer de onde você é.","example":{"en":"I am from Brazil.","pt":"Eu sou do Brasil."},
+      "items": [
+        {"t":"fill","pre":"I am ten years","post":".","answer":"old","pt":"Eu tenho dez anos.","options":["old","from"]},
+        {"t":"fill","pre":"I am","post":"Brazil.","answer":"from","pt":"Eu sou do Brasil.","options":["from","in"]},
+        {"t":"fill","pre":"How old","post":"you?","answer":"are","pt":"Quantos anos você tem?","mode":"type"},
+        {"t":"fill","pre":"How","post":"is she?","answer":"old","pt":"Quantos anos ela tem?","mode":"type"},
+        {"t":"fill","pre":"Where are you","post":"?","answer":"from","pt":"De onde você é?","mode":"type"}
+      ]
+    },
+
+    {"id":"montar9","level":9,"icon":"🧩","kind":"phrases","title":"Comece uma conversa","tip":"Leia a tradução como se estivesse conhecendo alguém pela primeira vez.","example":{"en":"My name is Ana.","pt":"Meu nome é Ana."},
+      "items": [
+        {"t":"order","words":["What","is","your","name?"],"pt":"Qual é o seu nome?"},
+        {"t":"order","words":["Nice","to","meet","you."],"pt":"Prazer em conhecer você."},
+        {"t":"order","words":["Where","are","you","from?"],"pt":"De onde você é?"},
+        {"t":"order","words":["I","am","from","Brazil."],"pt":"Eu sou do Brasil."},
+        {"t":"order","words":["Sorry,","I","don't","understand."],"pt":"Desculpe, eu não entendo."}
+      ]
+    },
+
+    {"id":"montar9b","level":9,"icon":"🧠","kind":"phrases","title":"Mantenha a conversa","tip":"Pratique pedidos para ouvir melhor e frases para encerrar a conversa.","example":{"en":"Can you repeat that, please?","pt":"Você pode repetir isso, por favor?"},
+      "items": [
+        {"t":"order","words":["Please","speak","slowly."],"pt":"Por favor, fale devagar."},
+        {"t":"order","words":["Can","you","call","me","later?"],"pt":"Você pode me ligar mais tarde?"},
+        {"t":"order","words":["I","think","you're","right."],"pt":"Eu acho que você está certo."},
+        {"t":"order","words":["Thank","you","for","your","help."],"pt":"Obrigado pela ajuda."},
+        {"t":"order","words":["See","you","tomorrow."],"pt":"Até amanhã.","alts":["tomorrow See you."]}
+      ]
+    },
+
+    {"id":"comp","level":10,"icon":"⚖️","kind":"phrases","title":"Compare duas coisas","tip":"Em comparações, than equivale a que. Pratique adjetivos curtos que ganham -er.","example":{"en":"This bag is bigger than mine.","pt":"Esta bolsa é maior que a minha."},
+      "items": [
+        {"t":"fill","pre":"My bike is","post":"than yours.","answer":"faster","pt":"Minha bicicleta é mais rápida que a sua.","options":["faster","fast"]},
+        {"t":"fill","pre":"She is","post":"than me.","answer":"taller","pt":"Ela é mais alta do que eu.","options":["taller","tall"]},
+        {"t":"fill","pre":"This book is","post":"than that one.","answer":"shorter","pt":"Este livro é mais curto que aquele.","options":["shorter","short"]},
+        {"t":"fill","pre":"Today is","post":"than yesterday.","answer":"colder","pt":"Hoje está mais frio que ontem.","options":["colder","cold"]},
+        {"t":"fill","pre":"This room is","post":"than mine.","answer":"smaller","pt":"Este quarto é menor que o meu.","options":["smaller","small"]}
+      ]
+    },
+
+    {"id":"sup","level":10,"icon":"🏆","kind":"phrases","title":"O maior, o menor e o melhor","tip":"Use the com as formas desta lição. Big vira biggest e good vira best.","example":{"en":"This is the best pizza here.","pt":"Esta é a melhor pizza daqui."},
+      "items": [
+        {"t":"fill","pre":"It is the","post":"room here.","answer":"biggest","pt":"É o maior quarto daqui.","options":["biggest","bigger"]},
+        {"t":"fill","pre":"That is the","post":"bag.","answer":"smallest","pt":"Aquela é a menor bolsa.","options":["smallest","smaller"]},
+        {"t":"fill","pre":"She is the","post":"in the class.","answer":"tallest","pt":"Ela é a mais alta da turma.","options":["tallest","taller"]},
+        {"t":"fill","pre":"This is the","post":"book here.","answer":"best","pt":"Este é o melhor livro daqui.","options":["best","better"]},
+        {"t":"fill","pre":"That is the","post":"car.","answer":"fastest","pt":"Aquele é o carro mais rápido.","options":["fastest","faster"]}
+      ]
+    },
+
+    {"id":"cont","level":10,"icon":"▶️","kind":"phrases","title":"O que está acontecendo agora?","tip":"Use am, is ou are com um verbo terminado em -ing para falar do que está acontecendo.","example":{"en":"I am reading now.","pt":"Eu estou lendo agora."},
+      "items": [
+        {"t":"fill","pre":"She","post":"working now.","answer":"is","pt":"Ela está trabalhando agora.","options":["am","is","are"]},
+        {"t":"fill","pre":"They","post":"cooking now.","answer":"are","pt":"Eles estão cozinhando agora.","options":["am","is","are"]},
+        {"t":"fill","pre":"He","post":"eating now.","answer":"is","pt":"Ele está comendo agora.","options":["am","is","are"]},
+        {"t":"fill","pre":"We","post":"studying now.","answer":"are","pt":"Nós estamos estudando agora.","options":["am","is","are"]},
+        {"t":"fill","pre":"You","post":"talking now.","answer":"are","pt":"Você está falando agora.","options":["am","is","are"]}
+      ]
+    },
+
+    {"id":"perf","level":10,"icon":"✅","kind":"phrases","title":"Já fez isso?","tip":"Para falar de experiências, use have ou has mais a forma do verbo que aparece aqui, como seen, tried ou been.","example":{"en":"I have never tried sushi.","pt":"Eu nunca experimentei sushi."},
+      "items": [
+        {"t":"fill","pre":"She","post":"seen this movie before.","answer":"has","pt":"Ela já viu este filme.","options":["have","has"]},
+        {"t":"fill","pre":"We","post":"been here before.","answer":"have","pt":"Nós já estivemos aqui.","options":["have","has"]},
+        {"t":"fill","pre":"He","post":"never been to Japan.","answer":"has","pt":"Ele nunca foi ao Japão.","options":["have","has"]},
+        {"t":"fill","pre":"I","post":"tried this tea before.","answer":"have","pt":"Eu já experimentei este chá.","options":["have","has"]},
+        {"t":"fill","pre":"They","post":"never seen snow.","answer":"have","pt":"Eles nunca viram neve.","options":["have","has"]}
+      ]
+    },
+
+    {"id":"should","level":10,"icon":"⚠️","kind":"phrases","title":"Conselho ou obrigação","tip":"Use should para um conselho e must para uma obrigação.","example":{"en":"You should drink more water.","pt":"Você deveria beber mais água."},
+      "items": [
+        {"t":"fill","pre":"You","post":"show your passport.","answer":"must","pt":"Você tem que mostrar o passaporte.","options":["should","must"]},
+        {"t":"fill","pre":"You","post":"call her.","answer":"should","pt":"Você deveria ligar para ela.","options":["should","must"]},
+        {"t":"fill","pre":"You","post":"wear a seat belt.","answer":"must","pt":"Você precisa usar o cinto de segurança.","options":["should","must"]},
+        {"t":"fill","pre":"You","post":"rest today.","answer":"should","pt":"Você deveria descansar hoje.","options":["should","must"]},
+        {"t":"fill","pre":"You","post":"pay now.","answer":"must","pt":"Você tem que pagar agora.","options":["should","must"]}
+      ]
+    },
+
+    {"id":"cond","level":10,"icon":"🔀","kind":"phrases","title":"Se isso acontecer","tip":"Use if para apresentar a condição. No modelo desta lição, a consequência vem com will.","example":{"en":"If it rains, we will stay home.","pt":"Se chover, nós vamos ficar em casa."},
+      "items": [
+        {"t":"fill","pre":"I will call you","post":"I arrive early.","answer":"if","pt":"Vou te ligar se eu chegar cedo.","options":["if","will"]},
+        {"t":"fill","pre":"If you study, you","post":"learn.","answer":"will","pt":"Se você estudar, vai aprender.","options":["if","will"]},
+        {"t":"fill","pre":"We will walk","post":"it is sunny.","answer":"if","pt":"Vamos caminhar se fizer sol.","options":["if","will"]},
+        {"t":"fill","pre":"If you call, I","post":"answer.","answer":"will","pt":"Se você ligar, vou atender.","options":["if","will"]},
+        {"t":"fill","pre":"She will come","post":"you ask.","answer":"if","pt":"Ela vai vir se você pedir.","options":["if","will"]}
+      ]
+    },
+
+    {"id":"phrasal","level":10,"icon":"🔧","kind":"phrases","title":"Ligue, desligue e volte","tip":"Turn on é ligar, turn off é desligar e come back é voltar.","example":{"en":"Please turn on the light.","pt":"Por favor, acenda a luz."},
+      "items": [
+        {"t":"fill","pre":"Please turn","post":"the TV.","answer":"off","pt":"Por favor, desligue a TV.","options":["on","off","back"]},
+        {"t":"fill","pre":"Come","post":"tomorrow.","answer":"back","pt":"Volte amanhã.","options":["on","off","back"]},
+        {"t":"fill","pre":"Turn","post":"the radio.","answer":"on","pt":"Ligue o rádio.","options":["on","off","back"]},
+        {"t":"fill","pre":"Turn","post":"your phone.","answer":"off","pt":"Desligue o celular.","options":["on","off","back"]},
+        {"t":"fill","pre":"Please come","post":"at eight.","answer":"back","pt":"Por favor, volte às oito.","options":["on","off","back"]}
+      ]
+    },
+
+    {"id":"misto-d","level":10,"icon":"✏️","kind":"phrases","title":"Complete e revise","tip":"Relembre than em comparações, if em condições e off na expressão turn off.","example":{"en":"My dog is bigger than yours.","pt":"Meu cachorro é maior que o seu."},
+      "items": [
+        {"t":"fill","pre":"I will call","post":"I can.","answer":"if","pt":"Eu vou ligar se eu puder.","options":["than","if","off"]},
+        {"t":"fill","pre":"Turn","post":"the radio.","answer":"off","pt":"Desligue o rádio.","options":["than","if","off"]},
+        {"t":"fill","pre":"This bag is smaller","post":"mine.","answer":"than","pt":"Esta bolsa é menor que a minha.","mode":"type"},
+        {"t":"fill","pre":"I will walk","post":"it is sunny.","answer":"if","pt":"Vou caminhar se fizer sol.","mode":"type"},
+        {"t":"fill","pre":"Please turn","post":"the light.","answer":"off","pt":"Por favor, apague a luz.","mode":"type"}
+      ]
+    },
+
+    {"id":"montar10","level":10,"icon":"🧩","kind":"phrases","title":"Combine o que aprendeu","tip":"Observe o sentido da frase para decidir como começar.","example":{"en":"She is reading right now.","pt":"Ela está lendo neste momento."},
+      "items": [
+        {"t":"order","words":["This","bag","is","smaller","than","mine."],"pt":"Esta bolsa é menor que a minha."},
+        {"t":"order","words":["You","should","drink","more","water."],"pt":"Você deveria beber mais água."},
+        {"t":"order","words":["Please","turn","off","the","TV."],"pt":"Por favor, desligue a TV."},
+        {"t":"order","words":["I","have","never","tried","sushi."],"pt":"Eu nunca experimentei sushi."},
+        {"t":"order","words":["If","it","rains,","we","will","stay","home."],"pt":"Se chover, nós vamos ficar em casa."}
+      ]
+    },
+
+    {"id":"montar10b","level":10,"icon":"🎓","kind":"phrases","title":"Revisão final","tip":"Volte às frases de rotina, viagem e conversa antes de terminar.","example":{"en":"Can you speak slowly, please?","pt":"Você pode falar devagar, por favor?"},
+      "items": [
+        {"t":"order","words":["I","worked","at","home","yesterday."],"pt":"Eu trabalhei em casa ontem.","alts":["at home yesterday I worked."]},
+        {"t":"order","words":["I'd","like","a","table","for","two."],"pt":"Eu gostaria de uma mesa para duas pessoas."},
+        {"t":"order","words":["We","are","going","to","travel","tomorrow."],"pt":"Nós vamos viajar amanhã.","alts":["tomorrow We are going to travel."]},
+        {"t":"order","words":["Have","you","seen","this","movie","before?"],"pt":"Você já viu este filme?"},
+        {"t":"order","words":["Call","me","if","you","need","help."],"pt":"Me ligue se precisar de ajuda."}
+      ]
+    }
+  ]
 };
