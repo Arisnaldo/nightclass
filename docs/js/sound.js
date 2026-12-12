@@ -1,4 +1,4 @@
-/* Sons de acerto e de erro (Web Audio, sem arquivos de áudio). */
+/* Sons de acerto, erro e digitação (sem arquivos de áudio). */
 window.NCSound = (function(){
 var actx=null,SNDURL={},SNDEL={},sndUnlocked=false;
 /* Notas: [frequência, início, duração]. Os sons são gerados como arquivos WAV em memória e tocados
@@ -7,12 +7,23 @@ var CHIME_NOTES=[[880,0,.14],[1319,.11,.34]];
 var BUZZ_NOTES=[[330,0,.16],[247,.13,.3]];
 function makeWav(name){
   var parts=[],total=.5,sr=22050;
-  if(name==='chime'){
+  if(name==='tap'){
+    total=.043;
+  }else if(name==='chime'){
     CHIME_NOTES.forEach(function(n){[[1,.2],[2,.05]].forEach(function(h){parts.push({f:n[0]*h[0],s:n[1],d:n[2],k:h[1],a:.015,tri:false})})});
   }else{
     BUZZ_NOTES.forEach(function(n){parts.push({f:n[0],s:n[1],d:n[2],k:.16,a:.02,tri:true})});
   }
   var len=Math.ceil(sr*total),data=new Float32Array(len);
+  if(name==='tap'){
+    var previous=0;
+    for(var i=0;i<len;i++){
+      var t=i/sr,noise=Math.random()*2-1;
+      var attack=Math.min(1,t/.0015);
+      data[i]=attack*Math.exp(-t/.006)*(.065*(noise-previous)+.075*Math.sin(2*Math.PI*410*t));
+      previous=noise;
+    }
+  }
   parts.forEach(function(p){
     var i0=Math.floor(p.s*sr),i1=Math.min(len,Math.floor((p.s+p.d+.03)*sr));
     for(var i=i0;i<i1;i++){
@@ -116,5 +127,9 @@ function buzz(muted){
   if(muted)return;
   playSnd('buzz',buzzWA);
 }
-return {chime:chime, buzz:buzz};
+function tap(muted){
+  if(muted)return;
+  playSnd('tap',function(){});
+}
+return {chime:chime, buzz:buzz, tap:tap};
 })();
