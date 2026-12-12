@@ -1,0 +1,89 @@
+.anatomy-layout { max-width: 1140px; }
+.anatomy { --highlight: #f7a277; padding: 22px 0 34px; }
+.anatomy-intro { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px; }
+.anatomy-intro .kicker { margin:0 0 8px; color:var(--accent); }
+.anatomy-intro .kicker a { color:inherit; text-decoration:none; }
+.anatomy-intro .kicker a:hover { text-decoration:underline; }
+.anatomy-intro h1 { font-size:clamp(37px,6vw,66px); margin:0 0 8px; text-wrap:pretty; }
+.anatomy-lead { font-size:15px; color:var(--muted); margin:0; line-height:1.5; }
+.anatomy button, .anatomy select { color:var(--fg); font:inherit; }
+.anatomy button { cursor:pointer; }
+.anatomy-language { display:flex; flex:none; padding:3px; gap:3px; border:1px solid var(--line); border-radius:10px; background:var(--surface); align-self:flex-start; }
+.anatomy-language button { min-width:37px; min-height:31px; border:0; border-radius:7px; color:var(--muted); background:transparent; font:500 12px var(--mono); }
+.anatomy-language button[aria-pressed=true] { background:var(--accent); color:var(--accent-ink); }
+.anatomy-language button:hover:not([aria-pressed=true]) { background:var(--surface-2); color:var(--fg); }
+.anatomy-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.anatomy-categories { display:flex; flex-wrap:wrap; align-items:center; gap:5px; min-width:0; }
+.anatomy-categories button { background:var(--surface); border:1px solid var(--line); border-radius:9px; min-height:39px; padding:6px 12px; color:var(--muted); font-size:13px; white-space:nowrap; }
+.anatomy-categories button[aria-pressed=true] { background:var(--accent-soft); color:var(--accent); border-color:#f4b86072; }
+.anatomy-categories button:hover:not([aria-pressed=true]) { color:var(--fg); border-color:#52576b; }
+.anatomy-picker { display:flex; align-items:center; gap:10px; color:var(--muted); font:500 12px var(--mono); }
+.anatomy-picker select { min-height:38px; width:min(220px,55vw); cursor:pointer; padding:5px 8px; font:500 13px var(--body); background:var(--surface-2); border:1px solid var(--line); border-radius:9px; text-overflow:ellipsis; }
+.anatomy-stage { position:relative; height:clamp(290px,45vh,420px); isolation:isolate; overflow:hidden; border:1px solid #343643; border-radius:18px; background:radial-gradient(ellipse at 50% 48%, #30313d, #191c28 48%, #10121b 78%); }
+.anatomy-stage::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(#b2b3d015 1px, transparent 1px), linear-gradient(90deg,#b2b3d015 1px, transparent 1px); background-size:32px 32px; mask-image:radial-gradient(ellipse at center,black,transparent 82%); }
+.anatomy-stage::after { content:""; z-index:-1; position:absolute; aspect-ratio:1; width:min(64%,305px); top:50%; left:50%; transform:translate(-50%,-50%); border:1px solid #e4be9131; border-radius:50%; box-shadow:0 0 0 17px #e4be9107, 0 0 0 18px #e4be9112; pointer-events:none; }
+.anatomy-stage canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; }
+.anatomy-stage canvas:active { cursor:grabbing; }
+.anatomy-stage canvas:focus-visible { outline-offset:-4px; border-radius:inherit; }
+.stage-top,.stage-bottom { position:absolute; inset-inline:16px; display:flex; align-items:center; justify-content:space-between; gap:7px; color:var(--muted); font:500 11px/1.3 var(--mono); pointer-events:none; }
+.stage-top { top:12px; }
+.stage-bottom { bottom:13px; }
+.stage-label,.anatomy-highlight { display:flex; align-items:center; gap:7px; }
+.stage-label::before,.anatomy-highlight::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:#b6c4e7; }
+.anatomy-highlight::before { background:var(--highlight); box-shadow:0 0 10px #f7a27766; }
+.anatomy .anatomy-reset-view { pointer-events:auto; font:inherit; background:#151823; color:var(--muted); padding:7px 9px; border:1px solid #3d4251; border-radius:7px; }
+.anatomy .anatomy-reset-view:hover { color:var(--fg); border-color:var(--accent); }
+.anatomy .anatomy-arrow { display:grid; place-items:center; position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; padding:0 0 4px; border:1px solid #45495b; border-radius:50%; background:#191c28; font:28px/1 var(--body); }
+.anatomy .anatomy-arrow:hover { border-color:var(--accent); background:#342c2b; }
+.anatomy-arrow.previous { left:16px; }
+.anatomy-arrow.next { right:16px; }
+.anatomy-model-message { position:absolute; inset:44% 15% auto; margin:0; text-align:center; color:var(--fg); font-size:13px; pointer-events:none; }
+.anatomy-practice { margin-top:13px; display:grid; grid-template-columns:minmax(185px,.8fr) minmax(310px,1.2fr); align-items:center; gap:20px; padding:18px 26px; border:1px solid var(--line); background:var(--surface); border-radius:16px; }
+.anatomy-instruction { margin:0 0 4px; font:500 11px/1.3 var(--mono); color:var(--accent); letter-spacing:.12em; }
+.anatomy-prompt h2 { font:700 clamp(24px,3.8vw,47px)/1.08 var(--display); letter-spacing:-.035em; margin:0; text-wrap:pretty; overflow-wrap:anywhere; }
+.anatomy-state { color:var(--good); font-size:13px; margin:4px 0 0; }
+.anatomy-state:empty { display:none; }
+.anatomy-entry { min-width:0; }
+.anatomy-answer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:3px 9px; margin-bottom:10px; }
+.anatomy-word { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; max-width:100%; }
+.anatomy-slot { width:clamp(8px,2.2vw,25px); min-height:23px; padding:0 1px; border-bottom:1px solid #556077; display:grid; place-items:center; font:500 clamp(9px,1.65vw,15px)/1 var(--mono); }
+.anatomy-slot.space { width:10px; border-bottom-color:#373d4b; }
+.anatomy-slot.current { border-color:var(--accent); border-bottom-width:2px; }
+.anatomy-slot.filled { color:var(--good); border-color:var(--good); }
+.anatomy-slot.wrong { color:var(--bad); border-color:var(--bad); animation:anatomy-shake .22s ease-out; }
+.anatomy-keyboard { display:grid; gap:4px; }
+.anatomy-key-row { display:flex; justify-content:center; gap:4px; }
+.anatomy .anatomy-key { width:min(9%,45px); height:32px; border:1px solid #343949; border-radius:5px; background:var(--surface-2); color:var(--fg); padding:0; font:500 11px var(--mono); }
+.anatomy .anatomy-key.space-key { min-width:84px; }
+.anatomy .anatomy-key.erase-key { min-width:40px; }
+.anatomy .anatomy-key:hover { border-color:var(--accent); }
+.anatomy .anatomy-key.right { background:#24463b; border-color:var(--good); }
+.anatomy .anatomy-key.wrong { background:#5a2e3c; border-color:var(--bad); }
+.anatomy-progress { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px; color:var(--muted); font:500 11px var(--mono); }
+.anatomy-meter { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.anatomy-meter progress { width:90px; height:5px; accent-color:var(--accent); }
+.anatomy-progress button { background:transparent; border:0; border-radius:4px; color:var(--muted); padding:6px 4px; white-space:nowrap; }
+.anatomy-progress button:hover { color:var(--fg); }
+@keyframes anatomy-shake { 30% { transform:translateX(-3px); } 65% { transform:translateX(3px); } }
+@media(max-width:760px) {
+  .anatomy { padding-top:12px; }
+  .anatomy-practice { grid-template-columns:1fr; gap:11px; padding:14px; }
+  .anatomy-entry { width:min(100%,490px); justify-self:center; }
+  .anatomy .anatomy-key { height:34px; }
+}
+@media(max-width:480px) {
+  .anatomy-intro { margin-bottom:17px; }
+  .anatomy-tools { gap:8px; }
+  .anatomy-categories { width:100%; }
+  .anatomy-categories button { flex:1; min-height:37px; padding-inline:5px; font-size:11px; }
+  .anatomy-picker { width:100%; }
+  .anatomy-picker select { flex:1; max-width:100%; min-width:0; }
+  .anatomy-stage { height:275px; }
+  .stage-top, .stage-bottom { inset-inline:11px; font-size:9px; }
+  .anatomy .anatomy-arrow { width:34px; height:34px; }
+  .anatomy-arrow.previous { left:9px; }
+  .anatomy-arrow.next { right:9px; }
+}
+@media(prefers-reduced-motion:reduce) { .anatomy-slot.wrong { animation:none; } }
+.anatomy-unavailable canvas { visibility:hidden; } .anatomy-reset-view:disabled { opacity:.55; cursor:default; }
+.anatomy-prompt { align-self:start; padding-top:7px; }
