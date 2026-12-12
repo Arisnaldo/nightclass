@@ -4672,8 +4672,8 @@ const anatomyCatalog = {
   "entries": [
    {
     "name": {
-     "en": "Temporal bone",
-     "pt": "Osso temporal"
+     "en": "Temporal",
+     "pt": "Temporal"
     },
     "meshes": [
      "right-temporal-bone",
@@ -4690,8 +4690,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Nasal bone",
-     "pt": "Osso nasal"
+     "en": "Nasal",
+     "pt": "Nasal"
     },
     "meshes": [
      "right-nasal-bone",
@@ -4708,8 +4708,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Zygomatic bone",
-     "pt": "Osso zigomático"
+     "en": "Zygomatic",
+     "pt": "Zigomático"
     },
     "meshes": [
      "right-zygomatic-bone",
@@ -4726,8 +4726,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Frontal bone",
-     "pt": "Osso frontal"
+     "en": "Frontal",
+     "pt": "Frontal"
     },
     "meshes": [
      "frontal-bone"
@@ -4743,8 +4743,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Parietal bone",
-     "pt": "Osso parietal"
+     "en": "Parietal",
+     "pt": "Parietal"
     },
     "meshes": [
      "right-parietal-bone",
@@ -4761,8 +4761,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Occipital bone",
-     "pt": "Osso occipital"
+     "en": "Occipital",
+     "pt": "Occipital"
     },
     "meshes": [
      "occipital-bone"
@@ -4778,7 +4778,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Sphenoid bone",
+     "en": "Sphenoid",
      "pt": "Esfenoide"
     },
     "meshes": [
@@ -4795,7 +4795,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Ethmoid bone",
+     "en": "Ethmoid",
      "pt": "Etmoide"
     },
     "meshes": [
@@ -4812,8 +4812,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Lacrimal bone",
-     "pt": "Osso lacrimal"
+     "en": "Lacrimal",
+     "pt": "Lacrimal"
     },
     "meshes": [
      "right-lacrimal-bone",
@@ -4848,8 +4848,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Palatine bone",
-     "pt": "Osso palatino"
+     "en": "Palatine",
+     "pt": "Palatino"
     },
     "meshes": [
      "right-palatine-bone",
@@ -4918,8 +4918,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Hyoid bone",
-     "pt": "Osso hioide"
+     "en": "Hyoid",
+     "pt": "Hioide"
     },
     "meshes": [
      "hyoid-bone"
@@ -6396,7 +6396,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "First metacarpal bone",
+     "en": "First metacarpal",
      "pt": "Primeiro metacarpo"
     },
     "meshes": [
@@ -6414,7 +6414,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Second metacarpal bone",
+     "en": "Second metacarpal",
      "pt": "Segundo metacarpo"
     },
     "meshes": [
@@ -6432,7 +6432,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Third metacarpal bone",
+     "en": "Third metacarpal",
      "pt": "Terceiro metacarpo"
     },
     "meshes": [
@@ -6450,7 +6450,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Fourth metacarpal bone",
+     "en": "Fourth metacarpal",
      "pt": "Quarto metacarpo"
     },
     "meshes": [
@@ -6468,7 +6468,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Fifth metacarpal bone",
+     "en": "Fifth metacarpal",
      "pt": "Quinto metacarpo"
     },
     "meshes": [
@@ -6738,8 +6738,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Hip bone",
-     "pt": "Osso do quadril"
+     "en": "Coxal",
+     "pt": "Coxal"
     },
     "meshes": [
      "right-hip-bone",
@@ -6954,7 +6954,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "First metatarsal bone",
+     "en": "First metatarsal",
      "pt": "Primeiro metatarso"
     },
     "meshes": [
@@ -6972,7 +6972,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Second metatarsal bone",
+     "en": "Second metatarsal",
      "pt": "Segundo metatarso"
     },
     "meshes": [
@@ -6990,7 +6990,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Third metatarsal bone",
+     "en": "Third metatarsal",
      "pt": "Terceiro metatarso"
     },
     "meshes": [
@@ -7008,7 +7008,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Fourth metatarsal bone",
+     "en": "Fourth metatarsal",
      "pt": "Quarto metatarso"
     },
     "meshes": [
@@ -7026,7 +7026,7 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Fifth metatarsal bone",
+     "en": "Fifth metatarsal",
      "pt": "Quinto metatarso"
     },
     "meshes": [
@@ -7296,8 +7296,8 @@ const anatomyCatalog = {
    },
    {
     "name": {
-     "en": "Sesamoid bones of the foot",
-     "pt": "Ossos sesamoides do pé"
+     "en": "Sesamoids of the foot",
+     "pt": "Sesamoides do pé"
     },
     "meshes": [
      "right-sesamoid-bones-of-the-foot",
