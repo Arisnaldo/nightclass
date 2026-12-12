@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomia 3D em inglês | Nightclass</title>
+<meta name="description" content="Pratique a digitação de nomes de partes do corpo, músculos, órgãos e ossos em inglês com um visualizador 3D interativo.">
+<link rel="canonical" href="https://nightclass.com.br/anatomia.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#05060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/anatomia.css">
+<link rel="stylesheet" href="css/aviso.css">
+</head>
+<body>
+<div class="wrap anatomy-layout">
+  <header class="site">
+    <a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>
+    <nav class="nav" aria-label="Páginas do site"><a href="index.html">Início</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a aria-current="page" href="anatomia.html">Anatomia 3D</a></nav>
+  </header>
+  <main class="anatomy" id="anatomy" lang="en">
+    <div class="anatomy-intro">
+      <div>
+        <p class="kicker"><a href="vocabulario.html" data-text="breadcrumb">Vocabulary</a><span aria-hidden="true"> / </span><span data-text="kicker">3D practice</span></p>
+        <h1 data-text="title">Human anatomy</h1>
+        <p class="anatomy-lead" data-text="intro">Rotate the model and type the name of the highlighted structure.</p>
+      </div>
+      <div class="anatomy-language" id="language" role="group" aria-label="Practice language">
+        <button type="button" id="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" id="pt" lang="pt-BR" aria-label="Português" aria-pressed="false">PT</button>
+      </div>
+    </div>
+    <noscript><p>Ative o JavaScript para praticar anatomia 3D.</p></noscript>
+    <div class="anatomy-tools">
+      <div class="anatomy-categories" id="categories" role="group" aria-label="Categories"></div>
+      <label class="anatomy-picker"><span data-text="pick">Structure</span><select id="item"></select></label>
+    </div>
+    <div class="anatomy-stage" id="stage">
+      <canvas id="model" aria-label="Rotate the model with the arrow keys after focusing it." tabindex="0"></canvas>
+      <div class="stage-top"><span class="stage-label" data-text="model">3D model</span><button type="button" class="anatomy-reset-view" id="reset-view" data-text="resetView">Reset view</button></div>
+      <button type="button" class="anatomy-arrow previous" id="prev" aria-label="Previous structure"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="anatomy-arrow next" id="next" aria-label="Next structure"><span aria-hidden="true">›</span></button>
+      <p class="anatomy-model-message" id="model-message" role="status"></p>
+      <div class="stage-bottom"><span class="anatomy-highlight" data-text="highlight">Highlighted structure</span><span data-text="drag">Drag to rotate</span></div>
+    </div>
+    <section class="anatomy-practice" aria-labelledby="term">
+      <div class="anatomy-prompt">
+        <p class="anatomy-instruction" data-text="instruction">TYPE THIS NAME</p>
+        <h2 id="term"></h2>
+        <p class="anatomy-state" id="feedback" aria-live="polite"></p>
+      </div>
+      <div class="anatomy-entry">
+        <div class="anatomy-answer" id="answer" role="group" aria-label="Answer progress" tabindex="0"></div>
+        <div class="anatomy-keyboard" id="keyboard" role="group" aria-label="On-screen keyboard"></div>
+      </div>
+    </section>
+    <div class="anatomy-progress">
+      <div class="anatomy-meter"><progress id="progress" max="1" value="0" aria-label="Category progress"></progress><span id="progress-label"></span></div>
+      <button type="button" id="restart" data-text="restart">Restart category</button>
+    </div>
+  </main>
+  <footer class="pf">
+    <nav aria-label="Rodapé"><a href="vocabulario/partes-do-corpo-em-ingles.html">Vocabulário do corpo</a><a href="anatomy/creditos.html">Créditos dos modelos 3D</a><a href="privacidade.html">Privacidade</a></nav>
+    <span>&copy; 2026 Nightclass</span>
+  </footer>
+</div>
+<script src="anatomy/catalog.js" defer></script>
+<script src="js/anatomy-viewer.js" defer></script>
+<script src="js/anatomia.js" defer></script>
+<script src="js/aviso.js" data-privacy="privacidade.html" defer></script>
+</body>
+</html>
