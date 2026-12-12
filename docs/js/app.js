@@ -244,7 +244,7 @@ function home(followLink){
   var nd=Object.keys(S.done).length,ne=errCount();
   var streak=liveStreak();
   var h='<header class="top"><a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>'+
-    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a></nav><div class="stats">'+
+    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a></nav><div class="stats">'+
     '<button class="pill snd" data-act="snd" aria-pressed="'+(S.mute?'false':'true')+'" aria-label="Som de acerto">'+sndLabel()+'</button>'+
     '<span class="pill" title="Dias seguidos"><span class="fl">'+ICONS.flame+'</span>'+streak+(streak===1?' dia':' dias')+'</span>'+
     '<span class="pill" title="Pontos de XP"><span class="fl">'+ICONS.bolt+'</span>'+S.xp+' XP</span></div></header>';
@@ -252,7 +252,8 @@ function home(followLink){
     '<h1>Inglês <em>do zero</em></h1>'+
     '<p class="lede">Ouça palavras do dia a dia e pratique com exercícios curtos. É grátis e dá para começar sem cadastro.</p>'+
     '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(nd?'Continuar a estudar':'Começar a primeira lição')+'</button>':'<a class="cta" href="#licoes">Rever as lições</a>')+
-    '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a></div></div>'+
+    '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a>'+
+    '<a class="ghost" href="anatomia.html">Explorar Anatomia 3D</a></div></div>'+
     '<div class="hero-sample"><p class="sample-label">'+(nx?(nd?'Próxima lição':'Primeira lição')+' · '+esc(nx.title):'Você concluiu as 100 lições')+'</p>'+
     '<div class="sample-body">'+(word?'<span class="sample-picture" aria-hidden="true">'+vis(word)+'</span>':'')+
     '<div class="sample-text"><strong lang="en">'+esc(example.en)+'</strong><span>'+esc(example.pt)+'</span></div>'+

@@ -12,6 +12,7 @@
       prev: "Previous structure", next: "Next structure", keyboard: "On-screen keyboard",
       rotate: "Rotate the model with the arrow keys after focusing it.",
       instruction: "TYPE THIS NAME", restart: "Restart category", correct: "Correct!",
+      typingSound: "Typing sound", soundOn: "Sound on", soundOff: "Sound off",
       complete: "Category complete!", space: "Space", erase: "Delete character",
       progress: "Category progress", loading: "Loading 3D model…",
       modelError: "The 3D model could not load. Typing is still available.",
@@ -27,6 +28,7 @@
       prev: "Estrutura anterior", next: "Próxima estrutura", keyboard: "Teclado virtual",
       rotate: "Com o foco no modelo, use as setas para girar.",
       instruction: "DIGITE ESTE NOME", restart: "Reiniciar categoria", correct: "Correto!",
+      typingSound: "Som de digitação", soundOn: "Som ligado", soundOff: "Som desligado",
       complete: "Categoria concluída!", space: "Espaço", erase: "Apagar caractere",
       progress: "Progresso na categoria", loading: "Carregando modelo 3D…",
       modelError: "O modelo 3D não carregou. Você pode continuar digitando.",
@@ -52,6 +54,11 @@
   let modelStatus = "";
   let request = 0;
   let viewer;
+  const muteKey = "nightclass-anatomy-muted";
+  let muted = false;
+  try {
+    muted = localStorage.getItem(muteKey) === "true";
+  } catch (error) { /* Typing works when local storage is unavailable. */ }
 
   try {
     viewer = createAnatomyViewer($("model"));
@@ -76,6 +83,14 @@
     $("model-message").textContent = text[language][modelStatus] || "";
     $("stage").classList.toggle("anatomy-unavailable", !!modelStatus);
     $("reset-view").disabled = !!modelStatus;
+  }
+
+  function refreshSound() {
+    const button = $("typing-sound");
+    const copy = text[language];
+    button.setAttribute("aria-label", copy.typingSound);
+    button.setAttribute("aria-pressed", String(!muted));
+    button.textContent = muted ? copy.soundOff : copy.soundOn;
   }
 
   async function showModel(direction) {
@@ -211,6 +226,7 @@
     keyButtons.get("Backspace").setAttribute("aria-label", copy.erase);
     refreshPicker();
     refreshModelStatus();
+    refreshSound();
   }
 
   function advance() {
@@ -236,6 +252,7 @@
   function type(character) {
     const done = currentProgress();
     if (done.has(index)) return;
+    window.NCSound?.tap?.(muted);
     clearTimeout(errorTimer);
     if (character === "Backspace") {
       if (incorrect) incorrect = "";
@@ -302,6 +319,13 @@
 
   choose("en", () => applyLanguage("en"));
   choose("pt", () => applyLanguage("pt"));
+  choose("typing-sound", () => {
+    muted = !muted;
+    try {
+      localStorage.setItem(muteKey, String(muted));
+    } catch (error) { /* Keep the preference for the current page. */ }
+    refreshSound();
+  });
   $("item").addEventListener("change", event => {
     selectItem(Number(event.target.value));
     focusTyping();
