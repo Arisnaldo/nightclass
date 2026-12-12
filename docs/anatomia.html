@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/anatomia.css">
+<link rel="stylesheet" href="css/anatomia.css?v=digitar">
 <link rel="stylesheet" href="css/aviso.css">
 </head>
 <body>
@@ -50,7 +50,10 @@
     </div>
     <section class="anatomy-practice" aria-labelledby="term">
       <div class="anatomy-prompt">
-        <p class="anatomy-instruction" data-text="instruction">TYPE THIS NAME</p>
+        <div class="anatomy-prompt-top">
+          <p class="anatomy-instruction" data-text="instruction">TYPE THIS NAME</p>
+          <button class="anatomy-sound" type="button" id="typing-sound" aria-label="Typing sound" aria-pressed="true">Sound on</button>
+        </div>
         <h2 id="term"></h2>
         <p class="anatomy-state" id="feedback" aria-live="polite"></p>
       </div>
@@ -65,13 +68,14 @@
     </div>
   </main>
   <footer class="pf">
-    <nav aria-label="Rodapé"><a href="vocabulario/partes-do-corpo-em-ingles.html">Vocabulário do corpo</a><a href="anatomy/creditos.html">Créditos dos modelos 3D</a><a href="privacidade.html">Privacidade</a></nav>
+    <nav aria-label="Rodapé"><a href="vocabulario/partes-do-corpo-em-ingles.html">Vocabulário do corpo</a><a href="anatomy/creditos.html">Créditos dos modelos 3D</a><a href="privacidade.html">Privacidade</a><a class="apoie" href="doar.html">Apoie o projeto</a></nav>
     <span>&copy; 2026 Nightclass</span>
   </footer>
 </div>
-<script src="anatomy/catalog.js" defer></script>
+<script src="anatomy/catalog.js?v=digitar" defer></script>
+<script src="js/sound.js?v=digitar" defer></script>
 <script src="js/anatomy-viewer.js" defer></script>
-<script src="js/anatomia.js" defer></script>
+<script src="js/anatomia.js?v=digitar" defer></script>
 <script src="js/aviso.js" data-privacy="privacidade.html" defer></script>
 </body>
 </html>
