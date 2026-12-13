@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bandeiras dos países em inglês | Nightclass</title>
+<meta name="description" content="Veja as bandeiras e digite o nome de 195 países em inglês. Pratique de graça no Nightclass.">
+<link rel="canonical" href="https://nightclass.com.br/bandeiras.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#05060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site-navigation.css">
+<link rel="stylesheet" href="css/bandeiras.css">
+<link rel="stylesheet" href="css/aviso.css">
+</head>
+<body>
+<div class="wrap flags-layout">
+  <header class="site">
+    <a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>
+    <nav class="nav" aria-label="Páginas do site"><a href="index.html">Início</a><a href="anatomia.html">Anatomia 3D</a><a href="estados-unidos.html">Estados dos EUA</a><a aria-current="page" href="bandeiras.html">Bandeiras</a></nav>
+  </header>
+  <main class="flags-main">
+    <section class="flags-intro" aria-labelledby="flags-title">
+      <div>
+        <p class="kicker">Geografia em inglês</p>
+        <h1 id="flags-title">Bandeiras <span>dos países</span></h1>
+        <p class="flags-lede">Veja a bandeira e digite o nome do país em inglês.</p>
+      </div>
+      <div class="flags-progress">
+        <div><span>Países acertados</span><span class="flags-tally"><strong id="flag-count">0</strong> / 195</span></div>
+        <progress id="flag-progress" value="0" max="195" aria-label="Países acertados"></progress>
+      </div>
+    </section>
+    <noscript><p>Ative o JavaScript para jogar.</p></noscript>
+    <div id="flag-quiz" class="flags-grid" hidden>
+      <figure class="flags-stage">
+        <img id="quiz-flag" alt="Bandeira a identificar">
+        <figcaption id="flag-asset-error" hidden>
+          <p>A bandeira não carregou.</p>
+          <button class="flags-action" id="flag-retry" type="button">Carregar novamente</button>
+        </figcaption>
+      </figure>
+      <section class="flags-panel" aria-labelledby="flag-question">
+        <h2 id="flag-question">De qual país é esta bandeira?</h2>
+        <form id="flag-form">
+          <label for="flag-answer">Nome do país em inglês</label>
+          <div class="flags-input-row">
+            <input id="flag-answer" type="text" lang="en" maxlength="80" placeholder="Digite sua resposta" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+            <button class="cta" type="submit">Confirmar</button>
+          </div>
+        </form>
+        <div class="flags-actions">
+          <button class="flags-action" id="flag-hint" type="button">Dica</button>
+          <button class="flags-action" id="flag-skip" type="button">Pular</button>
+        </div>
+        <p id="flag-feedback" class="flags-feedback" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+    <section id="flag-complete" class="flags-panel flags-complete" aria-labelledby="flag-complete-title" hidden>
+      <h2 id="flag-complete-title" tabindex="-1">Você acertou as 195 bandeiras!</h2>
+      <p>Quer praticar de novo? Reinicie para jogar em outra ordem.</p>
+    </section>
+    <div class="flags-meta">
+      <a href="https://flagpedia.net/download/vector">Bandeiras do Flagpedia</a>
+      <button class="flags-action" id="flag-reset" type="button" hidden>Reiniciar</button>
+    </div>
+  </main>
+  <footer class="pf">
+    <nav aria-label="Rodapé"><a href="estados-unidos.html">Estados dos EUA</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav>
+    <span>&copy; 2026 Nightclass</span>
+  </footer>
+</div>
+<script src="js/bandeiras-dados.js" defer></script>
+<script src="js/bandeiras.js" defer></script>
+<script src="js/aviso.js" data-privacy="privacidade.html" defer></script>
+<script src="js/site-navigation.js?v=bandeiras" defer></script>
+</body>
+</html>
