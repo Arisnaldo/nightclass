@@ -1,0 +1,75 @@
+.states-layout { max-width: 1180px; }
+.states-main { padding: 24px 0 42px; }
+.states-intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.states-intro .kicker { color: var(--accent); margin-bottom: 8px; }
+.states-intro h1 { margin: 0 0 9px; font-size: clamp(36px, 6vw, 68px); letter-spacing: -.05em; text-wrap: pretty; }
+.states-intro h1 span { color: var(--accent); }
+.states-lede { margin: 0; max-width: 55ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.states-progress { width: min(239px, 38%); padding-bottom: 5px; flex: none; }
+.states-progress-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 7px; color: var(--muted); font-size: 12px; }
+.states-tally { white-space: nowrap; font: 12px var(--mono); }
+.states-tally strong { color: var(--accent); font-size: 23px; letter-spacing: -.07em; }
+.states-progress progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 10px; overflow: hidden; background: #303344; accent-color: var(--accent); }
+.states-progress progress::-webkit-progress-bar { background: #303344; }
+.states-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 10px; transition: width .24s ease; }
+.states-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 10px; }
+
+.states-grid { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(265px, 1fr); gap: 14px; align-items: start; }
+.states-panel { grid-column: 2; grid-row: 1; min-width: 0; padding: 17px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.states-panel label { display: block; margin-bottom: 9px; color: var(--fg); font: 700 18px/1.2 var(--display); }
+.states-input-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.states-input-row input { flex: 1 1 126px; min-width: 0; padding: 9px 10px; border: 1px solid #3c4053; border-radius: 9px; background: var(--surface-2); color: var(--fg); font: 500 16px var(--body); }
+.states-input-row input::placeholder { color: var(--muted); }
+.states-input-row input[aria-invalid=true] { border-color: var(--bad); }
+.states-input-row .cta { padding: 8px 10px; min-height: 43px; border-radius: 9px; font-size: 13px; }
+.states-input-row .cta:disabled { opacity: .55; cursor: default; }
+.states-feedback { margin: 8px 0 0; min-height: 1.5em; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.states-feedback[data-kind=correct] { color: var(--good); }
+.states-feedback[data-kind=error] { color: var(--bad); }
+.states-log { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.states-log-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.states-log-header h2 { margin: 0; font: 700 16px var(--display); }
+.states-reset { padding: 3px 0; border: 0; background: transparent; color: var(--muted); font: 12px var(--mono); cursor: pointer; }
+.states-reset:hover { color: var(--accent); }
+.states-reset:disabled { opacity: .45; cursor: default; }
+.states-empty,.states-noscript { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.states-found { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 0; padding: 0 2px 4px 0; max-height: 15rem; overflow: auto; list-style: none; }
+.states-found:empty { display: none; }
+.states-found li { margin: 0; padding: 3px 7px; background: var(--accent-soft); color: var(--accent); border: 1px solid #f4b86035; border-radius: 6px; font: 500 12px/1.4 var(--body); }
+
+.states-map { position: relative; grid-column: 1; grid-row: 1; isolation: isolate; overflow: hidden; margin: 0; border: 1px solid #343643; border-radius: 18px; background: radial-gradient(ellipse at 48% 47%, #20263a, #141824 57%, #10121a 88%); }
+.states-map::before { position: absolute; z-index: -1; inset: 0; pointer-events: none; content: ""; background: linear-gradient(#bec9ea12 1px,transparent 1px),linear-gradient(90deg,#bec9ea12 1px,transparent 1px); background-size: 29px 29px; mask-image: radial-gradient(ellipse at center,#000,transparent 82%); }
+.states-map-meta { display: flex; flex-wrap: wrap; gap: 6px 15px; padding: 14px 16px 0; color: var(--muted); font: 11px/1.45 var(--mono); }
+.states-map-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.states-map-meta i { width: 7px; height: 7px; border-radius: 2px; background: #444c67; }
+.states-map-meta span:last-child i { background: var(--accent); }
+.states-geography { display: block; width: 100%; height: auto; }
+.states-insets { fill: #15203555; stroke: #7789ae64; stroke-dasharray: 4 5; }
+.states-shapes path { fill: #273047; stroke: #8292b5; stroke-width: .9; transition: fill .28s, stroke .28s; }
+.states-shapes path.is-found { fill: #edaf59; stroke: #262131; stroke-width: 1.15; }
+.states-shapes path.is-new { animation: states-fill .75s ease-out; }
+.states-labels text { opacity: 0; pointer-events: none; text-anchor: middle; dominant-baseline: central; fill: #291b0f; font: 600 12px var(--mono); transition: opacity .22s; }
+.states-labels text.is-found { opacity: 1; }
+.states-map figcaption { padding: 0 15px 12px; color: var(--muted); font: 11px/1.4 var(--mono); text-align: right; }
+.states-map figcaption a { color: inherit; text-underline-offset: 2px; }
+.states-map.is-complete { border-color: #edaf5999; }
+@keyframes states-fill { from { fill: #fff0bd; } to { fill: #edaf59; } }
+
+@media(max-width: 780px) {
+  .states-main { padding-top: 12px; }
+  .states-grid { grid-template-columns: minmax(0, 1fr); }
+  .states-panel { grid-column: 1; grid-row: 1; }
+  .states-map { grid-column: 1; grid-row: 2; }
+  .states-found { max-height: 7.5rem; }
+}
+@media(max-width: 510px) {
+  .states-intro { display: block; margin-bottom: 16px; }
+  .states-progress { width: 100%; margin-top: 14px; }
+  .states-tally strong { font-size: 20px; }
+  .states-panel { padding: 13px; }
+  .states-map-meta { padding: 11px 11px 0; }
+  .states-map figcaption { padding: 0 11px 10px; font-size: 9px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .states-shapes path,.states-labels text,.states-progress progress::-webkit-progress-value { animation: none; transition: none; }
+}
