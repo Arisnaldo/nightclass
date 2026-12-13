@@ -57,7 +57,6 @@ button { font: inherit; color: inherit; }
 }
 .top-nav a { text-decoration: none; }
 .top-nav a:hover, .quiet-link:hover { color: var(--accent); }
-.stats { display: flex; gap: 10px; margin-left: auto; }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -320,10 +319,8 @@ button { font: inherit; color: inherit; }
 .result { justify-items: center; text-align: center; }
 .result .kicker, .result .lede { margin: 0; }
 .bigstars .star { width: 29px; height: 29px; }
-.tiles { display: flex; width: 100%; gap: 8px; justify-content: center; }
-.tiles div { display: grid; flex: 1; justify-items: center; padding: 11px 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.tiles b { color: var(--accent); font: 800 24px var(--display); }
-.tiles span { color: var(--muted); font-size: 13px; }
+.result-score { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--muted); padding: 10px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+.result-score b { color: var(--accent); font: 800 22px var(--display); }
 .toast { position: fixed; z-index: 40; inset: auto 14px 18px; max-width: 520px; margin-inline: auto; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; opacity: 0; pointer-events: none; }
 .toast.on { opacity: 1; }
 #app ~ #ccb { z-index: 19; }
@@ -332,7 +329,6 @@ button { font: inherit; color: inherit; }
   .top { flex-wrap: wrap; min-height: 0; gap: 4px 9px; padding-block: 13px 8px; }
   .top-nav { order: 1; width: 100%; }
   .top-nav a { padding-block: 5px; }
-  .stats { gap: 7px; }
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 24px; padding-block: 32px 22px; }
   .hero::before { inset: 0; background: radial-gradient(ellipse at 65% 55%, rgba(244, 184, 96, .12), transparent 70%); }
   .hero h1 { margin-bottom: 11px; }
@@ -344,7 +340,6 @@ button { font: inherit; color: inherit; }
   .shell { padding-inline: max(15px, env(safe-area-inset-left)) max(15px, env(safe-area-inset-right)); }
   .brand { gap: 6px; font-size: 20px; }
   .brand img { width: 26px; height: 26px; }
-  .stats { gap: 3px; }
   .pill { font-size: 11px; padding: 5px 6px; }
   .pill svg { width: 13px; height: 13px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
