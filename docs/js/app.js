@@ -233,13 +233,14 @@ function home(followLink){
   var nd=Object.keys(S.done).length,ne=errCount();
   var h='<header class="top"><a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>'+
     '<button class="pill snd nc-header-sound" data-act="snd" aria-pressed="'+(S.mute?'false':'true')+'" aria-label="Som de acerto">'+sndLabel()+'</button>'+
-    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a><a href="estados-unidos.html">Estados dos EUA</a></nav></header>';
+    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a><a href="estados-unidos.html">Estados dos EUA</a><a href="bandeiras.html">Bandeiras</a></nav></header>';
   h+='<main><section class="hero"><div>'+
     '<h1>Inglês <em>do zero</em></h1>'+
     '<p class="lede">Ouça palavras do dia a dia e pratique com exercícios curtos. É grátis e dá para começar sem cadastro.</p>'+
     '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(nd?'Continuar a estudar':'Começar a primeira lição')+'</button>':'<a class="cta" href="#licoes">Rever as lições</a>')+
     '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a>'+
-    '<a class="ghost" href="anatomia.html">Explorar Anatomia 3D</a></div></div>'+
+    '<a class="ghost" href="anatomia.html">Explorar Anatomia 3D</a>'+
+    '<a class="ghost" href="bandeiras.html">Praticar bandeiras</a></div></div>'+
     '<div class="hero-sample"><p class="sample-label">'+(nx?(nd?'Próxima lição':'Primeira lição')+' · '+esc(nx.title):'Você concluiu as 100 lições')+'</p>'+
     '<div class="sample-body">'+(word?'<span class="sample-picture" aria-hidden="true">'+vis(word)+'</span>':'')+
     '<div class="sample-text"><strong lang="en">'+esc(example.en)+'</strong><span>'+esc(example.pt)+'</span></div>'+

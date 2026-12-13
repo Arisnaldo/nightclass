@@ -8,7 +8,8 @@
     ["ingles-do-zero-em-7-dias.html", "Guia de 7 dias"],
     ["complete-o-dialogo.html", "Jogo"],
     ["anatomia.html", "Anatomia 3D", "anatomy/"],
-    ["estados-unidos.html", "Estados dos EUA"]
+    ["estados-unidos.html", "Estados dos EUA"],
+    ["bandeiras.html", "Bandeiras"]
   ];
   const moreLinks = [
     ["como-funciona.html", "Como funciona"],
