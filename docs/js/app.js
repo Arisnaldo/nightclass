@@ -25,7 +25,7 @@ function phrase(q){
 
 /* ---------- storage ---------- */
 var KEY='nightclass-v1';
-function fresh(){return {done:{},open:{},xp:0,streak:0,last:'',mute:false,err:{}}}
+function fresh(){return {done:{},open:{},mute:false,err:{}}}
 function load(){
   try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);var f=fresh();for(var k in f){if(o&&o[k]!==undefined)f[k]=o[k]}return f}}catch(e){}
   return fresh();
@@ -76,7 +76,7 @@ function startMix(){
     }
     queue.push(q);
   }
-  sess={L:{id:'mix',title:'Modo misturado',kind:'mix',words:[]},mix:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
+  sess={L:{id:'mix',title:'Modo misturado',kind:'mix',words:[]},mix:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,answered:false,sel:null,bank:[],ans:[],opts:[]};
   renderQ();
 }
 function startReview(){
@@ -93,19 +93,8 @@ function startReview(){
     }else{queue.push(Object.assign({},currentItems[k],{ek:k}))}
   });
   queue=shuffle(queue);
-  sess={L:{id:'review',title:'Revisão de erros'},review:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
+  sess={L:{id:'review',title:'Revisão de erros'},review:true,phase:'quiz',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,answered:false,sel:null,bank:[],ans:[],opts:[]};
   renderQ();
-}
-function dayStr(d){return d.toLocaleDateString('en-CA')}
-function liveStreak(){
-  if(!S.last)return 0;
-  var t=dayStr(new Date());var y=new Date();y.setDate(y.getDate()-1);
-  return (S.last===t||S.last===dayStr(y))?S.streak:0;
-}
-function bumpStreak(){
-  var t=dayStr(new Date());if(S.last===t)return;
-  var y=new Date();y.setDate(y.getDate()-1);
-  S.streak=(S.last===dayStr(y))?S.streak+1:1;S.last=t;
 }
 
 /* ---------- speech ---------- */
@@ -230,9 +219,9 @@ function footer(){
 }
 var justReset=false;
 function resetHtml(ask){
-  if(ask)return '<p><b>Apagar todo o progresso?</b> Estrelas, XP, sequência de dias e níveis liberados. Não dá para desfazer.</p>'+
+  if(ask)return '<p><b>Apagar o progresso das lições?</b> Você vai apagar as estrelas, os níveis liberados e a lista de revisão deste navegador.</p>'+
     '<div class="reset-row"><button class="ghost" data-act="reset-no">Cancelar</button><button class="cta danger-cta" data-act="reset-yes">Sim, apagar tudo</button></div>';
-  return '<p>'+(justReset?'<b>Progresso zerado.</b> Você pode recomeçar do Nível 1.':'Quer recomeçar do zero? Isso apaga seu progresso só neste aparelho.')+'</p>'+
+  return '<p>'+(justReset?'<b>Progresso zerado.</b> Você pode recomeçar do Nível 1.':'Quer recomeçar do zero? Isso apaga o progresso das lições neste navegador.')+'</p>'+
     '<button class="ghost danger" data-act="reset-ask">Zerar progresso</button>';
 }
 function home(followLink){
@@ -242,12 +231,9 @@ function home(followLink){
   var word=current.kind==='words'?current.words[0]:null;
   var example=word||current.example;
   var nd=Object.keys(S.done).length,ne=errCount();
-  var streak=liveStreak();
   var h='<header class="top"><a class="brand" href="index.html"><img src="img/icon.svg" width="30" height="30" alt="">Nightclass</a>'+
-    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a></nav><div class="stats">'+
-    '<button class="pill snd" data-act="snd" aria-pressed="'+(S.mute?'false':'true')+'" aria-label="Som de acerto">'+sndLabel()+'</button>'+
-    '<span class="pill" title="Dias seguidos"><span class="fl">'+ICONS.flame+'</span>'+streak+(streak===1?' dia':' dias')+'</span>'+
-    '<span class="pill" title="Pontos de XP"><span class="fl">'+ICONS.bolt+'</span>'+S.xp+' XP</span></div></header>';
+    '<button class="pill snd nc-header-sound" data-act="snd" aria-pressed="'+(S.mute?'false':'true')+'" aria-label="Som de acerto">'+sndLabel()+'</button>'+
+    '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a><a href="estados-unidos.html">Estados dos EUA</a></nav></header>';
   h+='<main><section class="hero"><div>'+
     '<h1>Inglês <em>do zero</em></h1>'+
     '<p class="lede">Ouça palavras do dia a dia e pratique com exercícios curtos. É grátis e dá para começar sem cadastro.</p>'+
@@ -287,10 +273,11 @@ function home(followLink){
   if(ne)h+='<section class="review" id="revisao"><div><h2>Revisão de erros</h2><p>'+ne+(ne===1?' item para rever':' itens para rever')+'</p></div><button class="ghost" data-act="review">Revisar</button></section>';
   if(nd>=MIX_MIN||MIX_FORCE)h+='<section class="review"><div><h2>Modo misturado</h2><p>'+MIX_SIZE+' exercícios de lições que você já fez</p></div><button class="ghost" data-act="mix">Misturar</button></section>';
   else h+='<section class="review lock"><div><h2>'+ICONS.lock+'Modo misturado</h2><p>Conclua '+MIX_MIN+' lições para liberar · '+nd+'/'+MIX_MIN+'</p></div></section>';
-  h+='<p class="saved">O progresso é salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section></main>';
+  h+='<p class="saved">Seu progresso nas lições fica salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section></main>';
   justReset=false;
   h+=footer();
   app.innerHTML=h;
+  if(window.NCNavigation)window.NCNavigation.mount(app.querySelector('header.top'));
   var target=followLink&&(linkedLevel?$('#nivel-'+linkedLevel):location.hash==='#licoes'&&$('#licoes'));
   if(target)target.scrollIntoView();else window.scrollTo(0,0);
 }
@@ -304,7 +291,7 @@ function buildWordQuiz(L){
 function startLesson(id){
   var L=LESSONS[idx(id)];if(!L)return;
   var queue=L.kind==='words'?buildWordQuiz(L):L.items.map(function(x){return Object.assign({},x)});
-  sess={L:L,phase:L.kind==='words'?'learn':'example',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,xp:0,answered:false,hinted:false,sel:null,bank:[],ans:[],opts:[]};
+  sess={L:L,phase:L.kind==='words'?'learn':'example',li:0,queue:queue,qi:0,base:queue.length,mistakes:0,firstTry:0,answered:false,sel:null,bank:[],ans:[],opts:[]};
   window.scrollTo(0,0);
   if(sess.phase==='learn')renderLearn();else renderExample();
 }
@@ -338,7 +325,7 @@ function renderExample(){
 function cur(){return sess.queue[sess.qi]}
 function renderQ(){
   if(sess.qi>=sess.queue.length){finish();return}
-  var q=cur();sess.answered=false;sess.hinted=false;sess.sel=null;sess.ans=[];sess.bank=[];sess.opts=[];
+  var q=cur();sess.answered=false;sess.sel=null;sess.ans=[];sess.bank=[];sess.opts=[];
   var b='',title='';
   var tb=topbar(sess.qi/sess.queue.length,(sess.qi+1)+'/'+sess.queue.length);
   if(q.t==='pick'){
@@ -404,7 +391,7 @@ function showFb(ok,msg){
 function conclude(ok,msg){
   var q=cur();sess.answered=true;
   if(ok){
-    if(!q.retried){sess.firstTry++;sess.xp+=sess.hinted?5:10}else sess.xp+=3;
+    if(!q.retried)sess.firstTry++;
     if(sess.review&&!q.retried&&S.err){delete S.err[errKey(q)];save()}
     chime();
   }else{
@@ -443,21 +430,20 @@ function check(){
 }
 function hint(){
   var q=cur(),el=$('#hintline');if(!el||sess.answered)return;
-  sess.hinted=true;
   el.textContent=q.answer.length+' letras · começa com "'+q.answer[0]+'"';
 }
 function finish(){
   var L=sess.L,total=sess.base,rv=!!(sess.review||sess.mix);
   var mistakes=sess.mistakes,n=mistakes===0?3:(mistakes<=2?2:1);
-  var gain=sess.xp+20;
-  S.xp+=gain;if(!rv)S.done[L.id]=Math.max(S.done[L.id]||0,n);bumpStreak();save();
+  if(!rv)S.done[L.id]=Math.max(S.done[L.id]||0,n);
+  save();
   var nxI=idx(L.id)+1,nx=rv?null:LESSONS[nxI];
   var titles=sess.mix?['Mistura concluída','Mistura concluída','Mistura perfeita']:rv?['Revisão concluída','Revisão concluída','Revisão perfeita']:['Lição concluída','Muito bem','Lição perfeita'];
   app.innerHTML='<main class="lesson-screen">'+topbar(1,'Fim')+
    '<section class="result"><p class="kicker">'+esc(L.title)+'</p>'+
    '<h1 class="screen-title" tabindex="-1">'+titles[n-1]+'</h1><div class="bigstars" aria-label="'+n+' de 3 estrelas">'+stars(n)+'</div>'+
    (sess.review?'<p class="lede">'+(errCount()?'Ainda há '+errCount()+' para rever.':'Você acertou tudo o que estava na lista.')+'</p>':'')+
-   '<div class="tiles"><div><b>+'+gain+'</b><span>XP</span></div><div><b>'+sess.firstTry+'/'+total+'</b><span>de primeira</span></div><div><b>'+liveStreak()+'</b><span>dias seguidos</span></div></div>'+
+   '<p class="result-score"><b>'+sess.firstTry+'/'+total+'</b> acertos de primeira</p>'+
    '<div class="actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">Próxima: '+esc(nx.title)+'</button>':'')+
    '<button class="ghost" data-act="exit">Voltar ao mapa</button></div></section></main>';
   window.scrollTo(0,0);
