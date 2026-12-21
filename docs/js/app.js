@@ -203,6 +203,8 @@ function drawSky(){
 
 /* ---------- state ---------- */
 var app=$('#app');
+var studyPaths=$('#paths-heading')?.parentElement.outerHTML || '';
+var studyGuide=$('#study-guide')?.outerHTML || '';
 var sess=null;
 var openLv={};
 var linkedLevel=Number(new URLSearchParams(location.search).get('nivel'));
@@ -236,15 +238,15 @@ function home(followLink){
     '<nav class="top-nav" aria-label="Material de estudo"><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="ingles-do-zero-em-7-dias.html">Guia de 7 dias</a><a href="complete-o-dialogo.html">Jogo</a><a href="anatomia.html">Anatomia 3D</a><a href="estados-unidos.html">Estados dos EUA</a><a href="bandeiras.html">Bandeiras</a></nav></header>';
   h+='<main><section class="hero"><div>'+
     '<h1>Inglês <em>do zero</em></h1>'+
-    '<p class="lede">Ouça palavras do dia a dia e pratique com exercícios curtos. É grátis e dá para começar sem cadastro.</p>'+
+    '<p class="lede">Comece com uma palavra, ouça a pronúncia e use o que aprendeu em uma conversa. São 100 lições gratuitas, sem cadastro.</p>'+
     '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(nd?'Continuar a estudar':'Começar a primeira lição')+'</button>':'<a class="cta" href="#licoes">Rever as lições</a>')+
     '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a>'+
-    '<a class="ghost" href="anatomia.html">Explorar Anatomia 3D</a>'+
-    '<a class="ghost" href="bandeiras.html">Praticar bandeiras</a></div></div>'+
+    '</div></div>'+
     '<div class="hero-sample"><p class="sample-label">'+(nx?(nd?'Próxima lição':'Primeira lição')+' · '+esc(nx.title):'Você concluiu as 100 lições')+'</p>'+
     '<div class="sample-body">'+(word?'<span class="sample-picture" aria-hidden="true">'+vis(word)+'</span>':'')+
     '<div class="sample-text"><strong lang="en">'+esc(example.en)+'</strong><span>'+esc(example.pt)+'</span></div>'+
     '<button class="icon-btn sample-audio" data-act="play-example" data-text="'+esc(example.en)+'"'+(word?'':' data-synth')+' aria-label="Ouvir '+esc(example.en)+'">'+ICONS.speaker+'</button></div></div></section>';
+  h+=studyPaths;
   h+='<section id="licoes" class="map" aria-labelledby="map-title"><div class="map-head"><h2 id="map-title" tabindex="-1">Lições</h2>'+
     '<p>'+nd+' de '+LESSONS.length+' concluídas</p></div>';
   if(nx&&(!followLink||!linkedLevel))openLv[nx.level]=true;
@@ -274,7 +276,7 @@ function home(followLink){
   if(ne)h+='<section class="review" id="revisao"><div><h2>Revisão de erros</h2><p>'+ne+(ne===1?' item para rever':' itens para rever')+'</p></div><button class="ghost" data-act="review">Revisar</button></section>';
   if(nd>=MIX_MIN||MIX_FORCE)h+='<section class="review"><div><h2>Modo misturado</h2><p>'+MIX_SIZE+' exercícios de lições que você já fez</p></div><button class="ghost" data-act="mix">Misturar</button></section>';
   else h+='<section class="review lock"><div><h2>'+ICONS.lock+'Modo misturado</h2><p>Conclua '+MIX_MIN+' lições para liberar · '+nd+'/'+MIX_MIN+'</p></div></section>';
-  h+='<p class="saved">Seu progresso nas lições fica salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section></main>';
+  h+='<p class="saved">Seu progresso nas lições fica salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section>'+studyGuide+'</main>';
   justReset=false;
   h+=footer();
   app.innerHTML=h;

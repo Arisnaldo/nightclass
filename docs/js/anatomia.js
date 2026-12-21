@@ -151,6 +151,10 @@
     const done = currentProgress();
     const length = entries().length;
     $("term").textContent = name();
+    const pair = entries()[index].name;
+    $("term-en").textContent = pair.en;
+    $("term-pt").textContent = pair.pt;
+    $("term-pair").querySelector("button").dataset.say = pair.en;
     $("item").value = String(index);
     $("progress").max = length;
     $("progress").value = done.size;
@@ -349,7 +353,7 @@
   document.addEventListener("keydown", event => {
     const { key, target } = event;
     if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
-        target.matches("select,input,textarea,[contenteditable]") ||
+        target.closest(".study-notes, .place-result") || target.matches("select,input,textarea,[contenteditable]") ||
         (target !== document.body && !page.contains(target))) return;
     if (target === $("model") && key.startsWith("Arrow")) {
       event.preventDefault();
