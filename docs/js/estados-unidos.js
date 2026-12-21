@@ -57,6 +57,7 @@
       labels.get(code)?.classList.toggle("is-found", known);
     }
 
+    showPlace(justFound || [...found].pop());
     const items = [...found].reverse().map(code => {
       const item = document.createElement("li");
       item.textContent = states.get(code);

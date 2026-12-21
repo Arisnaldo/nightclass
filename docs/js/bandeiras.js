@@ -104,7 +104,8 @@
       input.focus();
       return;
     }
-    pending.shift();
+    const solved = pending.shift();
+    showPlace(solved);
     saveRound();
     render();
     if (!pending.length) {
@@ -144,6 +145,7 @@
 
   reset.addEventListener("click", () => {
     if (pending.length !== codes.length && !window.confirm("Reiniciar e apagar os acertos desta rodada?")) return;
+    showPlace();
     pending = shuffledCodes();
     saveRound();
     render();
