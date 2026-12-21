@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=portal1">
 <link rel="stylesheet" href="css/site-navigation.css">
 <link rel="stylesheet" href="css/estados-unidos.css">
 <link rel="stylesheet" href="css/aviso.css">
@@ -47,7 +47,8 @@
           </div>
           <p class="states-feedback" id="state-feedback" role="status"></p>
         </form>
-        <div class="states-log">
+        <div class="place-result" aria-live="polite" id="last-place" hidden></div>
+<div class="states-log">
           <div class="states-log-header">
             <h2>Seus acertos</h2>
             <button type="button" id="state-reset" class="states-reset" disabled>Reiniciar</button>
@@ -165,13 +166,86 @@
         <figcaption>Limites cartográficos do <a href="https://vega.github.io/vega-datasets/datasets/us_10m/">U.S. Census Bureau</a></figcaption>
       </figure>
     </div>
-  </main>
+    <section class="study-notes">
+    <h2>Como falar de cidades e estados</h2>
+    <p>Em um endereço americano, a cidade vem antes da sigla do estado. Ao ler <i lang="en">Portland, OR</i>, diga <i lang="en">Portland, Oregon</i>. Existe outra Portland no Maine. A sigla <i lang="en">ME</i> diferencia os dois destinos.</p>
+    <div class="kinds">
+      <div class="kind"><h3>Onde você mora?</h3><p lang="en">I live in Austin, Texas.</p><p>Use <i lang="en">in</i> para localizar a cidade ou o estado. Austin é a capital do Texas. Para perguntar, diga <i lang="en">Which state do you live in?</i></p></div>
+      <div class="kind"><h3>De onde você vem?</h3><p lang="en">I’m from New York State, near Albany.</p><p>Albany é a capital do estado de Nova York. Acrescente <i lang="en">State</i> para distinguir o estado de <i lang="en">New York City</i>.</p></div>
+      <div class="kind"><h3>Para onde você vai?</h3><p lang="en">We’re driving from Salem to Olympia.</p><p>O ponto de partida vem depois de <i lang="en">from</i> e o destino, depois de <i lang="en">to</i>. Nesse trajeto, você sai do Oregon e chega ao estado de Washington.</p></div>
+    </div>
+    <details><summary>Por que Washington, D.C. não entra no mapa?</summary><p>A capital federal fica no Distrito de Columbia. O estado de Washington fica na costa oeste e tem Olympia como capital. Digite apenas <i lang="en">Washington</i> para marcar o estado.</p></details>
+    <details>
+      <summary>Conferir os 50 estados, siglas e capitais</summary>
+      <label for="lookup">Filtrar por nome ou capital</label>
+      <input type="search" id="lookup" autocomplete="off" placeholder="Digite para filtrar">
+      <p id="no-match" hidden role="status">Nenhum resultado. Tente outra grafia.</p>
+      <ul class="directory">
+        <li id="place-AL"><button type="button" class="read-name" data-say="Alabama" aria-label="Ouvir Alabama">Ouvir</button><strong lang="en">Alabama</strong><span>AL · Montgomery</span></li>
+        <li id="place-AK"><button type="button" class="read-name" data-say="Alaska" aria-label="Ouvir Alaska">Ouvir</button><strong lang="en">Alaska</strong><span>AK · Juneau</span></li>
+        <li id="place-AZ"><button type="button" class="read-name" data-say="Arizona" aria-label="Ouvir Arizona">Ouvir</button><strong lang="en">Arizona</strong><span>AZ · Phoenix</span></li>
+        <li id="place-AR"><button type="button" class="read-name" data-say="Arkansas" aria-label="Ouvir Arkansas">Ouvir</button><strong lang="en">Arkansas</strong><span>AR · Little Rock</span></li>
+        <li id="place-CA"><button type="button" class="read-name" data-say="California" aria-label="Ouvir California">Ouvir</button><strong lang="en">California</strong><span>CA · Sacramento</span></li>
+        <li id="place-CO"><button type="button" class="read-name" data-say="Colorado" aria-label="Ouvir Colorado">Ouvir</button><strong lang="en">Colorado</strong><span>CO · Denver</span></li>
+        <li id="place-CT"><button type="button" class="read-name" data-say="Connecticut" aria-label="Ouvir Connecticut">Ouvir</button><strong lang="en">Connecticut</strong><span>CT · Hartford</span></li>
+        <li id="place-DE"><button type="button" class="read-name" data-say="Delaware" aria-label="Ouvir Delaware">Ouvir</button><strong lang="en">Delaware</strong><span>DE · Dover</span></li>
+        <li id="place-FL"><button type="button" class="read-name" data-say="Florida" aria-label="Ouvir Florida">Ouvir</button><strong lang="en">Florida</strong><span>FL · Tallahassee</span></li>
+        <li id="place-GA"><button type="button" class="read-name" data-say="Georgia" aria-label="Ouvir Georgia">Ouvir</button><strong lang="en">Georgia</strong><span>GA · Atlanta</span></li>
+        <li id="place-HI"><button type="button" class="read-name" data-say="Hawaii" aria-label="Ouvir Hawaii">Ouvir</button><strong lang="en">Hawaii</strong><span>HI · Honolulu</span></li>
+        <li id="place-ID"><button type="button" class="read-name" data-say="Idaho" aria-label="Ouvir Idaho">Ouvir</button><strong lang="en">Idaho</strong><span>ID · Boise</span></li>
+        <li id="place-IL"><button type="button" class="read-name" data-say="Illinois" aria-label="Ouvir Illinois">Ouvir</button><strong lang="en">Illinois</strong><span>IL · Springfield</span></li>
+        <li id="place-IN"><button type="button" class="read-name" data-say="Indiana" aria-label="Ouvir Indiana">Ouvir</button><strong lang="en">Indiana</strong><span>IN · Indianapolis</span></li>
+        <li id="place-IA"><button type="button" class="read-name" data-say="Iowa" aria-label="Ouvir Iowa">Ouvir</button><strong lang="en">Iowa</strong><span>IA · Des Moines</span></li>
+        <li id="place-KS"><button type="button" class="read-name" data-say="Kansas" aria-label="Ouvir Kansas">Ouvir</button><strong lang="en">Kansas</strong><span>KS · Topeka</span></li>
+        <li id="place-KY"><button type="button" class="read-name" data-say="Kentucky" aria-label="Ouvir Kentucky">Ouvir</button><strong lang="en">Kentucky</strong><span>KY · Frankfort</span></li>
+        <li id="place-LA"><button type="button" class="read-name" data-say="Louisiana" aria-label="Ouvir Louisiana">Ouvir</button><strong lang="en">Louisiana</strong><span>LA · Baton Rouge</span></li>
+        <li id="place-ME"><button type="button" class="read-name" data-say="Maine" aria-label="Ouvir Maine">Ouvir</button><strong lang="en">Maine</strong><span>ME · Augusta</span></li>
+        <li id="place-MD"><button type="button" class="read-name" data-say="Maryland" aria-label="Ouvir Maryland">Ouvir</button><strong lang="en">Maryland</strong><span>MD · Annapolis</span></li>
+        <li id="place-MA"><button type="button" class="read-name" data-say="Massachusetts" aria-label="Ouvir Massachusetts">Ouvir</button><strong lang="en">Massachusetts</strong><span>MA · Boston</span></li>
+        <li id="place-MI"><button type="button" class="read-name" data-say="Michigan" aria-label="Ouvir Michigan">Ouvir</button><strong lang="en">Michigan</strong><span>MI · Lansing</span></li>
+        <li id="place-MN"><button type="button" class="read-name" data-say="Minnesota" aria-label="Ouvir Minnesota">Ouvir</button><strong lang="en">Minnesota</strong><span>MN · Saint Paul</span></li>
+        <li id="place-MS"><button type="button" class="read-name" data-say="Mississippi" aria-label="Ouvir Mississippi">Ouvir</button><strong lang="en">Mississippi</strong><span>MS · Jackson</span></li>
+        <li id="place-MO"><button type="button" class="read-name" data-say="Missouri" aria-label="Ouvir Missouri">Ouvir</button><strong lang="en">Missouri</strong><span>MO · Jefferson City</span></li>
+        <li id="place-MT"><button type="button" class="read-name" data-say="Montana" aria-label="Ouvir Montana">Ouvir</button><strong lang="en">Montana</strong><span>MT · Helena</span></li>
+        <li id="place-NE"><button type="button" class="read-name" data-say="Nebraska" aria-label="Ouvir Nebraska">Ouvir</button><strong lang="en">Nebraska</strong><span>NE · Lincoln</span></li>
+        <li id="place-NV"><button type="button" class="read-name" data-say="Nevada" aria-label="Ouvir Nevada">Ouvir</button><strong lang="en">Nevada</strong><span>NV · Carson City</span></li>
+        <li id="place-NH"><button type="button" class="read-name" data-say="New Hampshire" aria-label="Ouvir New Hampshire">Ouvir</button><strong lang="en">New Hampshire</strong><span>NH · Concord</span></li>
+        <li id="place-NJ"><button type="button" class="read-name" data-say="New Jersey" aria-label="Ouvir New Jersey">Ouvir</button><strong lang="en">New Jersey</strong><span>NJ · Trenton</span></li>
+        <li id="place-NM"><button type="button" class="read-name" data-say="New Mexico" aria-label="Ouvir New Mexico">Ouvir</button><strong lang="en">New Mexico</strong><span>NM · Santa Fe</span></li>
+        <li id="place-NY"><button type="button" class="read-name" data-say="New York" aria-label="Ouvir New York">Ouvir</button><strong lang="en">New York</strong><span>NY · Albany</span></li>
+        <li id="place-NC"><button type="button" class="read-name" data-say="North Carolina" aria-label="Ouvir North Carolina">Ouvir</button><strong lang="en">North Carolina</strong><span>NC · Raleigh</span></li>
+        <li id="place-ND"><button type="button" class="read-name" data-say="North Dakota" aria-label="Ouvir North Dakota">Ouvir</button><strong lang="en">North Dakota</strong><span>ND · Bismarck</span></li>
+        <li id="place-OH"><button type="button" class="read-name" data-say="Ohio" aria-label="Ouvir Ohio">Ouvir</button><strong lang="en">Ohio</strong><span>OH · Columbus</span></li>
+        <li id="place-OK"><button type="button" class="read-name" data-say="Oklahoma" aria-label="Ouvir Oklahoma">Ouvir</button><strong lang="en">Oklahoma</strong><span>OK · Oklahoma City</span></li>
+        <li id="place-OR"><button type="button" class="read-name" data-say="Oregon" aria-label="Ouvir Oregon">Ouvir</button><strong lang="en">Oregon</strong><span>OR · Salem</span></li>
+        <li id="place-PA"><button type="button" class="read-name" data-say="Pennsylvania" aria-label="Ouvir Pennsylvania">Ouvir</button><strong lang="en">Pennsylvania</strong><span>PA · Harrisburg</span></li>
+        <li id="place-RI"><button type="button" class="read-name" data-say="Rhode Island" aria-label="Ouvir Rhode Island">Ouvir</button><strong lang="en">Rhode Island</strong><span>RI · Providence</span></li>
+        <li id="place-SC"><button type="button" class="read-name" data-say="South Carolina" aria-label="Ouvir South Carolina">Ouvir</button><strong lang="en">South Carolina</strong><span>SC · Columbia</span></li>
+        <li id="place-SD"><button type="button" class="read-name" data-say="South Dakota" aria-label="Ouvir South Dakota">Ouvir</button><strong lang="en">South Dakota</strong><span>SD · Pierre</span></li>
+        <li id="place-TN"><button type="button" class="read-name" data-say="Tennessee" aria-label="Ouvir Tennessee">Ouvir</button><strong lang="en">Tennessee</strong><span>TN · Nashville</span></li>
+        <li id="place-TX"><button type="button" class="read-name" data-say="Texas" aria-label="Ouvir Texas">Ouvir</button><strong lang="en">Texas</strong><span>TX · Austin</span></li>
+        <li id="place-UT"><button type="button" class="read-name" data-say="Utah" aria-label="Ouvir Utah">Ouvir</button><strong lang="en">Utah</strong><span>UT · Salt Lake City</span></li>
+        <li id="place-VT"><button type="button" class="read-name" data-say="Vermont" aria-label="Ouvir Vermont">Ouvir</button><strong lang="en">Vermont</strong><span>VT · Montpelier</span></li>
+        <li id="place-VA"><button type="button" class="read-name" data-say="Virginia" aria-label="Ouvir Virginia">Ouvir</button><strong lang="en">Virginia</strong><span>VA · Richmond</span></li>
+        <li id="place-WA"><button type="button" class="read-name" data-say="Washington" aria-label="Ouvir Washington">Ouvir</button><strong lang="en">Washington</strong><span>WA · Olympia</span></li>
+        <li id="place-WV"><button type="button" class="read-name" data-say="West Virginia" aria-label="Ouvir West Virginia">Ouvir</button><strong lang="en">West Virginia</strong><span>WV · Charleston</span></li>
+        <li id="place-WI"><button type="button" class="read-name" data-say="Wisconsin" aria-label="Ouvir Wisconsin">Ouvir</button><strong lang="en">Wisconsin</strong><span>WI · Madison</span></li>
+        <li id="place-WY"><button type="button" class="read-name" data-say="Wyoming" aria-label="Ouvir Wyoming">Ouvir</button><strong lang="en">Wyoming</strong><span>WY · Cheyenne</span></li>
+      </ul>
+    </details>
+    <p><a href="blog/de-onde-voce-e-em-ingles.html">Como falar da sua origem e de onde você mora</a></p>
+    <small>Consulta de capitais e siglas em <a href="https://statesymbolsusa.org/symbol-official-item/national-us/state-capital/state-capitals-and-websites">State Symbols USA</a>.</small>
+    <p><a href="bandeiras.html">Treinar países e nacionalidades pelas bandeiras</a></p>
+  </section>
+<p class="note" id="voice-note" hidden role="status">Não foi possível reproduzir a pronúncia neste navegador.</p>
+</main>
   <footer class="pf">
     <nav aria-label="Rodapé"><a href="anatomia.html">Anatomia 3D</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav>
     <span>&copy; 2026 Nightclass</span>
   </footer>
 </div>
-<script src="js/estados-unidos.js" defer></script>
+<script src="js/estudo.js" defer></script>
+<script src="js/estados-unidos.js?v=portal1" defer></script>
 <script src="js/aviso.js" data-privacy="privacidade.html" defer></script>
 <script src="js/site-navigation.js" defer></script>
 <!-- Map source: https://vega.github.io/vega-datasets/datasets/us_10m/

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=portal1">
 <link rel="stylesheet" href="css/site-navigation.css">
 <link rel="stylesheet" href="css/anatomia.css?v=digitar">
 <link rel="stylesheet" href="css/aviso.css">
@@ -67,7 +67,33 @@
       <div class="anatomy-meter"><progress id="progress" max="1" value="0" aria-label="Category progress"></progress><span id="progress-label"></span></div>
       <button type="button" id="restart" data-text="restart">Restart category</button>
     </div>
-  </main>
+      <div class="place-result" id="term-pair" lang="pt-BR">
+      <button type="button" class="read-name" aria-label="Ouvir o termo em inglês">Ouvir</button>
+      <strong lang="en" id="term-en"></strong><span id="term-pt"></span>
+    </div>
+    <section class="study-notes" lang="pt-BR">
+      <h2>Como descrever o corpo em inglês</h2>
+      <p>Escolha uma estrutura no seletor. Leia o nome em voz alta, gire o modelo até localizar a área destacada e descreva onde ela fica. Experimente estes quatro percursos.</p>
+      <div class="kinds">
+        <div class="kind"><h3><a href="?category=body">Da cabeça ao rosto</a></h3>
+          <p><i lang="en">Head</i> é a cabeça inteira. <i lang="en">Face</i> é o rosto. Encontre a testa, <i lang="en">forehead</i>, e os olhos, <i lang="en">eyes</i>.</p>
+          <p lang="en">My forehead is above my eyes.</p><p>Minha testa fica acima dos meus olhos. Inverta a frase com <i lang="en">below</i> e passe o verbo para o plural.</p></div>
+        <div class="kind"><h3><a href="?category=muscles">Do ombro ao braço</a></h3>
+          <p>O deltoide cobre o ombro. O bíceps ajuda a dobrar o cotovelo e o tríceps ajuda a estendê-lo. Compare a frente e a parte de trás do braço no modelo.</p>
+          <p lang="en">Bend your elbow, then straighten your arm.</p><p>Dobre o cotovelo e depois estique o braço. Observe que <i lang="en">bend</i> e <i lang="en">straighten</i> descrevem ações opostas.</p></div>
+        <div class="kind"><h3><a href="?category=organs">Dentro do tórax</a></h3>
+          <p>O coração bombeia sangue. Os pulmões permitem a troca de oxigênio e gás carbônico. Localize o coração e descreva a posição dele em relação aos pulmões.</p>
+          <p lang="en">The heart is between the lungs.</p><p>O coração fica entre os pulmões. O seletor usa <i lang="en">lung</i> no singular. Aqui falamos dos dois, então usamos <i lang="en">lungs</i>.</p></div>
+        <div class="kind"><h3><a href="?category=bones">Os nomes do crânio</a></h3>
+          <p>O temporal fica na lateral do crânio, perto do ouvido. O frontal forma a testa. Gire o crânio de perfil para ver o encontro entre os ossos.</p>
+          <p lang="en">The skull protects the brain.</p><p>O crânio protege o cérebro. Para digitar, use a forma curta do seletor. Em uma descrição completa, <i lang="en">temporal bone</i> significa osso temporal.</p></div>
+      </div>
+      <details><summary>Como inverter a frase sobre a testa?</summary><p lang="en">My eyes are below my forehead.</p><p>Os olhos passaram a ser o sujeito. Por isso, <i lang="en">is</i> virou <i lang="en">are</i>.</p></details>
+      <small>Continue com <a href="vocabulario/partes-do-corpo-em-ingles.html">partes do corpo em inglês</a>. Para consultar a anatomia, veja o <a href="https://medlineplus.gov/anatomy.html">MedlinePlus</a>.</small>
+    </section>
+
+<p class="note" id="voice-note" hidden role="status">Não foi possível reproduzir a pronúncia neste navegador.</p>
+</main>
   <footer class="pf">
     <nav aria-label="Rodapé"><a href="vocabulario/partes-do-corpo-em-ingles.html">Vocabulário do corpo</a><a href="anatomy/creditos.html">Créditos dos modelos 3D</a><a href="privacidade.html">Privacidade</a><a class="apoie" href="doar.html">Apoie o projeto</a></nav>
     <span>&copy; 2026 Nightclass</span>
@@ -76,7 +102,8 @@
 <script src="anatomy/catalog.js?v=digitar" defer></script>
 <script src="js/sound.js?v=digitar" defer></script>
 <script src="js/anatomy-viewer.js" defer></script>
-<script src="js/anatomia.js?v=digitar" defer></script>
+<script src="js/estudo.js" defer></script>
+<script src="js/anatomia.js?v=portal1" defer></script>
 <script src="js/aviso.js" data-privacy="privacidade.html" defer></script>
 <script src="js/site-navigation.js" defer></script>
 </body>
