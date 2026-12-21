@@ -14,6 +14,17 @@
 .nc-more-links a { padding: 8px 9px; border-radius: 6px; }
 .nc-more-links a:hover,.nc-more-links a[aria-current] { background: var(--surface-2); }
 
+@media (min-width: 881px) {
+  .wrap:not(.flags-layout,.anatomy-layout,.states-layout) .site.nc-header .nc-nav {
+    gap: 4px 9px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 881px) and (max-width: 980px) {
+  .top.nc-header { gap: 10px; }
+  .top.nc-header .nc-nav { gap: 4px 8px; font-size: 12px; }
+}
+
 @media (max-width: 880px) {
   .site.nc-header,.top.nc-header { flex-wrap: wrap; padding-block: 12px 10px; gap: 8px; }
   .nc-header .nc-menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 7px 10px; margin-inline-start: auto; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--fg); font: 600 13px var(--body); cursor: pointer; }

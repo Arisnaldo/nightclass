@@ -88,7 +88,7 @@ button { font: inherit; color: inherit; }
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -26% -5% -15%;
+  inset: -26% -16px -15%;
   pointer-events: none;
   background: radial-gradient(ellipse 29% 46% at 70% 50%, rgba(244, 184, 96, .12), transparent),
     radial-gradient(ellipse 38% 45% at 37% 48%, rgba(53, 60, 112, .22), transparent);
