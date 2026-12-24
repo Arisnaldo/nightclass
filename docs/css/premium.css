@@ -1,0 +1,234 @@
+body {
+  background: radial-gradient(ellipse at 75% 19%,#221c16 0,transparent
+    34%),var(--bg);
+  min-height: 100vh;
+}
+.top {
+  justify-content: space-between;
+}
+.top > a:last-child,
+footer a {
+  color: var(--soft);
+  font-size: 14px;
+}
+.note {
+  color: var(--muted);
+  margin-top: 22px;
+  font-size: 14px;
+}
+.intro,
+.columns,
+.metrics {
+  display: grid;
+  gap: clamp(24px,6vw,80px);
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+}
+.intro {
+  padding: 42px 0 16px;
+}
+.intro h1 {
+  font: 800 clamp(45px,6vw,70px)/1 var(--display);
+  letter-spacing: -.055em;
+  margin: 14px 0;
+}
+.intro p,
+.benefits li {
+  color: var(--soft);
+  max-width: 460px;
+}
+em,
+small,
+#status {
+  color: var(--accent);
+  font-style: normal;
+}
+small {
+  font: 500 12px var(--mono);
+  letter-spacing: .08em;
+}
+.orbit {
+  width: 100%;
+  max-height: 254px;
+  filter: drop-shadow(0 4px 38px #f4b8601a);
+}
+.columns {
+  align-items: start;
+  grid-template-columns: 1.05fr 1fr;
+  padding: 12px 0 40px;
+}
+h2 {
+  font: 700 25px/1.25 var(--display);
+  letter-spacing: -.03em;
+  margin: 0 0 20px;
+}
+.panel {
+  padding: clamp(18px,3vw,28px);
+  border: 1px solid #393429;
+  border-radius: 20px;
+  background: linear-gradient(160deg,#19181a,var(--surface));
+}
+.benefits {
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+.benefits li {
+  position: relative;
+  padding-left: 44px;
+  margin: 0 0 24px;
+  font-size: 15px;
+}
+.benefits li:before {
+  counter-increment: item;
+  content: '0'counter(item);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--accent);
+  font: 15px var(--mono);
+}
+.benefits b {
+  display: block;
+  color: var(--fg);
+  font-size: 17px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 12px;
+  margin: 9px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.option:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.option b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.option small {
+  display: block;
+  letter-spacing: 0;
+}
+input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+input[type=email] {
+  display: block;
+  width: 100%;
+  margin: 6px 0 14px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid #55525b;
+  border-radius: 10px;
+  padding: 10px;
+}
+.consent,
+.fine,
+footer {
+  font-size: 14px;
+  color: var(--muted);
+}
+.consent {
+  display: block;
+  margin-bottom: 12px;
+}
+.cta,
+#import {
+  width: 100%;
+  margin-top: 12px;
+  text-align: center;
+}
+#status:empty {
+  display: none;
+}
+#status {
+  margin: 6px 0 24px;
+}
+.metrics {
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 6px 0 32px;
+}
+.metrics > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.metrics strong {
+  display: block;
+  font: 700 clamp(20px,3vw,32px) var(--display);
+}
+#levels div,
+#review a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  padding: 9px 0;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#review a {
+  color: var(--fg);
+}
+#review span {
+  color: var(--accent);
+}
+progress {
+  width: 30%;
+  accent-color: var(--accent);
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 44px;
+  overflow-wrap: anywhere;
+}
+@media (max-width:720px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    display: block;
+    position: relative;
+    padding-top: 26px;
+  }
+  .orbit {
+    position: absolute;
+    width: 22%;
+    top: 4px;
+    right: 0;
+    z-index: -1;
+    opacity: .55;
+  }
+  .metrics > div {
+    padding: 12px 8px;
+  }
+  .metrics small {
+    font-size: 10px;
+    letter-spacing: 0;
+    display: block;
+    min-height: 30px;
+  }
+  .top {
+    gap: 6px;
+  }
+  .top > a:last-child {
+    font-size: 12px;
+  }
+  .intro h1 {
+    font-size: clamp(36px,10vw,55px);
+  }
+}

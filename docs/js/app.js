@@ -24,14 +24,21 @@ function phrase(q){
 }
 
 /* ---------- storage ---------- */
-var KEY='nightclass-v1';
+var KEY='nightclass-v1', cloudId=null, cloudMsg='Sincronizando estrelas…';
+try{
+  var activeId=localStorage.getItem('nc-test-active');
+  var activeSession=JSON.parse(localStorage.getItem('nc-test-auth'));
+  if(activeId&&activeId===activeSession?.user?.id){
+    cloudId=activeId;KEY='nightclass-test:'+cloudId;
+  }
+}catch(e){}
 function fresh(){return {done:{},open:{},mute:false,err:{}}}
 function load(){
   try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);var f=fresh();for(var k in f){if(o&&o[k]!==undefined)f[k]=o[k]}return f}}catch(e){}
   return fresh();
 }
 var S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{if(cloudId&&cloudId!==localStorage.getItem('nc-test-active'))return;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- revisão de erros ---------- */
 function errKey(q){
@@ -241,6 +248,7 @@ function home(followLink){
     '<p class="lede">Comece com uma palavra, ouça a pronúncia e use o que aprendeu em uma conversa. São 100 lições gratuitas, sem cadastro.</p>'+
     '<div class="hero-actions">'+(nx?'<button class="cta" data-start="'+nx.id+'">'+(nd?'Continuar a estudar':'Começar a primeira lição')+'</button>':'<a class="cta" href="#licoes">Rever as lições</a>')+
     '<a class="quiet-link" href="'+(ne?'#revisao':'como-funciona.html')+'">'+(ne?'Revisar erros':'Como funciona')+'</a>'+
+    '<a class="quiet-link" style="color:var(--accent)" href="premium.html">'+(cloudId?'Meu painel':'Nightclass Premium')+'</a>'+
     '</div></div>'+
     '<div class="hero-sample"><p class="sample-label">'+(nx?(nd?'Próxima lição':'Primeira lição')+' · '+esc(nx.title):'Você concluiu as 100 lições')+'</p>'+
     '<div class="sample-body">'+(word?'<span class="sample-picture" aria-hidden="true">'+vis(word)+'</span>':'')+
@@ -276,7 +284,8 @@ function home(followLink){
   if(ne)h+='<section class="review" id="revisao"><div><h2>Revisão de erros</h2><p>'+ne+(ne===1?' item para rever':' itens para rever')+'</p></div><button class="ghost" data-act="review">Revisar</button></section>';
   if(nd>=MIX_MIN||MIX_FORCE)h+='<section class="review"><div><h2>Modo misturado</h2><p>'+MIX_SIZE+' exercícios de lições que você já fez</p></div><button class="ghost" data-act="mix">Misturar</button></section>';
   else h+='<section class="review lock"><div><h2>'+ICONS.lock+'Modo misturado</h2><p>Conclua '+MIX_MIN+' lições para liberar · '+nd+'/'+MIX_MIN+'</p></div></section>';
-  h+='<p class="saved">Seu progresso nas lições fica salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section>'+studyGuide+'</main>';
+  if(cloudId)h+='<p class="saved" id="nc-cloud-status" role="status">'+cloudMsg+'</p>'+studyGuide+'</main>';
+  else h+='<p class="saved">Seu progresso nas lições fica salvo neste navegador.</p><section class="reset" id="resetbox">'+resetHtml(false)+'</section>'+studyGuide+'</main>';
   justReset=false;
   h+=footer();
   app.innerHTML=h;
@@ -440,6 +449,7 @@ function finish(){
   var mistakes=sess.mistakes,n=mistakes===0?3:(mistakes<=2?2:1);
   if(!rv)S.done[L.id]=Math.max(S.done[L.id]||0,n);
   save();
+  if(!rv&&cloudId)window.dispatchEvent(new Event('nc-finish'));
   var nxI=idx(L.id)+1,nx=rv?null:LESSONS[nxI];
   var titles=sess.mix?['Mistura concluída','Mistura concluída','Mistura perfeita']:rv?['Revisão concluída','Revisão concluída','Revisão perfeita']:['Lição concluída','Muito bem','Lição perfeita'];
   app.innerHTML='<main class="lesson-screen">'+topbar(1,'Fim')+
@@ -544,4 +554,18 @@ app.addEventListener('keydown',function(e){
 drawSky();
 window.addEventListener('resize',drawSky);
 home(true);
+if(cloudId){
+  window.addEventListener('nc-cloud',function(e){
+    if(e.detail.id===cloudId){
+      Object.keys(e.detail.done).forEach(function(k){S.done[k]=Math.max(S.done[k]||0,e.detail.done[k])});
+      cloudMsg='Estrelas sincronizadas. A lista de erros fica neste aparelho.';
+      if(!sess&&!justReset)home();
+    }else cloudMsg='Sincronização pausada. Confira a conexão e a conta no painel.';
+    var status=$('#nc-cloud-status');if(status)status.textContent=cloudMsg;
+  });
+  import('./premium-sync.js').catch(function(){window.dispatchEvent(new CustomEvent('nc-cloud',{detail:{error:true}}))});
+  var redo=new URLSearchParams(location.search).get('praticar');
+  if(redo&&S.done[redo]&&idx(redo)>=0)startLesson(redo);
+}
+window.addEventListener('storage',function(e){if(e.key==='nc-test-active'&&cloudId!==e.newValue)location.reload()});
 })();

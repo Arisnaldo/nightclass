@@ -12,6 +12,7 @@
     ["bandeiras.html", "Bandeiras"]
   ];
   const moreLinks = [
+    ["premium.html", "Nightclass Premium"],
     ["como-funciona.html", "Como funciona"],
     ["blog.html", "Blog", "blog/"],
     ["sobre.html", "Sobre"],
