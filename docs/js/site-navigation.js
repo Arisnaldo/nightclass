@@ -12,6 +12,7 @@
     ["bandeiras.html", "Bandeiras"]
   ];
   const moreLinks = [
+    ["trilha-de-palavras.html", "Trilha de palavras"],
     ["como-funciona.html", "Como funciona"],
     ["blog.html", "Blog", "blog/"],
     ["sobre.html", "Sobre"],
