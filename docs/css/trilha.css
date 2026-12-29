@@ -110,3 +110,60 @@
   #caption { font-size: 10px; }
   #tip, #restart { bottom: 4%; }
 }
+
+.trail-practice {
+  margin-top: clamp(30px, 6vw, 64px);
+  padding: clamp(18px, 4vw, 40px);
+  border: 1px solid #383a50;
+  border-radius: 22px;
+  background: #151723;
+}
+.trail-practice h2 {
+  margin: 0;
+  font: 800 clamp(25px, 4vw, 36px)/1.12 var(--display);
+  letter-spacing: -.035em;
+}
+.trail-practice p { max-width: 70ch; line-height: 1.6; }
+.trail-practice a { color: var(--accent); text-underline-offset: .2em; }
+.trail-practice .trail-kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font: 600 13px var(--mono);
+}
+.trail-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 18px 0;
+  list-style: none;
+}
+.trail-examples li {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid #383a50;
+  border-radius: 12px;
+  background: #101321;
+}
+.trail-examples strong, .trail-challenge summary { color: var(--accent); }
+.trail-examples strong span + span, .trail-examples small { color: var(--soft); }
+.trail-challenge { margin-top: 22px; padding-left: 14px; border-left: 2px solid var(--accent); }
+.trail-challenge h3 { margin: 0; font: 700 21px var(--display); }
+.trail-challenge p { margin: 8px 0; }
+.trail-challenge summary { cursor: pointer; width: fit-content; }
+.trail-next { margin-bottom: 0; }
+
+.trail-sound {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid #806036;
+  border-radius: 12px;
+  background: #191a29;
+  color: var(--accent);
+  font: 600 14px var(--display);
+  cursor: pointer;
+}
+.trail-sound:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.trail-sound[aria-pressed="false"] { color: var(--soft); }

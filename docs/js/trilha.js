@@ -133,6 +133,27 @@ remember lembrar`.split("\n").map((row) => row.split(" ")),
     record = document.querySelector("#best"),
     caption = document.querySelector("#caption");
   const storageKey = "nightclass-trilha-recorde";
+  const soundKey = "nightclass-trilha-sem-som";
+  const soundButton = document.querySelector("#trail-sound");
+  let muted = false;
+  try {
+    muted = localStorage.getItem(soundKey) === "1";
+  } catch {}
+  function showSoundState() {
+    soundButton.setAttribute("aria-pressed", String(!muted));
+    soundButton.textContent = muted ? "Som desligado" : "Som ligado";
+  }
+  if (soundButton && window.NCSound) {
+    soundButton.hidden = false;
+    showSoundState();
+    soundButton.addEventListener("click", () => {
+      muted = !muted;
+      try {
+        localStorage.setItem(soundKey, muted ? "1" : "0");
+      } catch {}
+      showSoundState();
+    });
+  }
   let points = 0, best = 0;
   try {
     best = Number(localStorage.getItem(storageKey)) || 0;
@@ -220,11 +241,13 @@ remember lembrar`.split("\n").map((row) => row.split(" ")),
     if (!lives) return;
     if (c === "Backspace") {
       if (i > 0) {
+        window.NCSound?.tap(muted);
         if (line[i] === " ") points--;
         birth.delete(--i);
       }
       wrong = -1000;
     } else if (c.toLowerCase() === line[i]) {
+      window.NCSound?.tap(muted);
       birth.set(i++, performance.now());
       if (line[i] === " ") points++;
       wrong = -1000;
@@ -241,6 +264,7 @@ remember lembrar`.split("\n").map((row) => row.split(" ")),
     } else {
       wrong = performance.now();
       lives--;
+      window.NCSound?.buzz(muted);
       if (!lives) {
         field.blur();
         restart.hidden = false;
@@ -428,6 +452,7 @@ remember lembrar`.split("\n").map((row) => row.split(" ")),
       }
       return;
     }
+    if (e.key === " " && document.activeElement !== field && i === 0) return;
     if (e.repeat && e.key.length === 1) {
       e.preventDefault();
       return;

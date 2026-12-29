@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="css/app.css?v=portal2">
 <link rel="stylesheet" href="css/site-navigation.css?v=portal2">
 <link rel="stylesheet" href="css/aviso.css">
-<link rel="stylesheet" href="css/trilha.css?v=1">
+<link rel="stylesheet" href="css/trilha.css?v=3">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5165360207303935" crossorigin="anonymous"></script>
 </head>
 <body class="trail-page">
 <div class="shell">
@@ -31,6 +32,7 @@
     <div class="trail-heading">
       <h1>Trilha de <span>palavras</span></h1>
       <p>Digite as palavras em inglês e use a barra de espaço entre elas. Cada erro custa uma vida.</p>
+      <button class="trail-sound" id="trail-sound" type="button" aria-label="Sons do jogo" aria-pressed="true" hidden>Som ligado</button>
     </div>
     <section class="trail-stage" aria-label="Jogo de digitação">
       <div class="trail-score">
@@ -48,12 +50,30 @@
       <button class="cta" id="restart" type="button" hidden>Jogar novamente <span aria-hidden="true">↵</span></button>
       <noscript>Ative o JavaScript para jogar.</noscript>
     </section>
+    <section class="trail-practice" aria-labelledby="trail-practice-title">
+      <p class="trail-kicker">Prática para iniciantes</p>
+      <h2 id="trail-practice-title">Da palavra à frase</h2>
+      <p>Na Trilha, você pratica a grafia. Para lembrar a palavra depois, use-a numa frase que faria sentido no seu dia. Comece com três palavras que aparecem no jogo:</p>
+      <ul class="trail-examples">
+        <li><strong><span lang="en">read</span> <span>· ler</span></strong><span lang="en">I read at night.</span><small>Eu leio à noite.</small></li>
+        <li><strong><span lang="en">listen</span> <span>· escutar</span></strong><span lang="en">I listen to music.</span><small>Eu escuto música.</small></li>
+        <li><strong><span lang="en">speak</span> <span>· falar</span></strong><span lang="en">I speak a little English.</span><small>Eu falo um pouco de inglês.</small></li>
+      </ul>
+      <p>Repare em <b lang="en">listen to</b>: quando você diz <em>o que</em> escuta, use <b lang="en">to</b> antes. Esse <b lang="en">to</b> não aparece na tradução de “eu escuto música”.</p>
+      <div class="trail-challenge">
+        <h3>Teste sem olhar</h3>
+        <p>Como você diria “Eu escuto você” usando <b lang="en">you</b>? Fale a frase antes de abrir a resposta.</p>
+        <details><summary>Ver resposta</summary><p><b lang="en">I listen to you.</b> Troque <b lang="en">music</b> por <b lang="en">you</b> e mantenha <b lang="en">listen to</b>.</p></details>
+      </div>
+      <p class="trail-next">Quer começar pelo básico? Siga o <a href="ingles-do-zero-em-7-dias.html">guia de 7 dias</a>. Se já quiser praticar escuta e resposta, jogue <a href="complete-o-dialogo.html">Complete o diálogo</a>.</p>
+    </section>
     <a class="trail-back" href="index.html">← Voltar ao início</a>
   </main>
   <footer class="foot"><nav aria-label="Rodapé"><a href="como-funciona.html">Como funciona</a><a href="vocabulario.html">Vocabulário</a><a href="frases.html">Frases</a><a href="blog.html">Blog</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="doar.html" class="apoie">Apoie o projeto</a></nav></footer>
 </div>
 <script src="js/site-navigation.js?v=trilha1"></script>
-<script src="js/trilha.js"></script>
+<script src="js/sound.js?v=digitar" defer></script>
+<script src="js/trilha.js?v=3" defer></script>
 <script src="js/aviso.js" data-privacy="privacidade.html"></script>
 </body>
 </html>
