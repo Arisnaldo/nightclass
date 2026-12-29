@@ -1,0 +1,21 @@
+/* Bloco manual em páginas de leitura, fora de menus e exercícios. */
+.nc-editorial-ad {
+  min-width: 0;
+  max-width: 100%;
+}
+.nc-editorial-ad-label {
+  display: none;
+  margin: 0 0 .5rem;
+  color: var(--muted, #aeb4c2);
+  font-size: .75rem;
+  text-align: center;
+}
+.nc-editorial-ad:has(> ins[data-ad-status="filled"]) {
+  margin-block: clamp(2.75rem, 6vw, 4rem);
+}
+.nc-editorial-ad:has(> ins[data-ad-status="filled"]) > .nc-editorial-ad-label {
+  display: block;
+}
+.nc-editorial-ad > ins[data-ad-status="unfilled"] {
+  display: none !important;
+}
